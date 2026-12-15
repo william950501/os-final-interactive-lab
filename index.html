@@ -1,0 +1,2282 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OS 期末互動實驗室 · Monitor · Banker · Page Replacement · TLB</title>
+<style>
+:root{
+  --ink:#14201e;
+  --ink-2:#3d4c48;
+  --muted:#5f6f69;
+  --paper:#e9eeea;
+  --surface:#f8faf6;
+  --surface-2:#e0e7e0;
+  --line:#b6c4bc;
+  --line-strong:#7d9188;
+  --teal:#0e625b;
+  --teal-soft:#d8ebe6;
+  --amber:#a85a00;
+  --amber-soft:#f6e5c8;
+  --red:#a3271f;
+  --red-soft:#f4dcd8;
+  --blue:#1d4f7c;
+  --blue-soft:#dbe7f2;
+  --mono:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,"Courier New",monospace;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --shadow:4px 4px 0 rgba(20,32,30,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(20,32,30,.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,32,30,.045) 1px, transparent 1px);
+  background-size:28px 28px;
+  line-height:1.65;
+  -webkit-text-size-adjust:100%;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+[hidden]{display:none !important}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{left:12px;top:12px}
+.top{
+  background:var(--ink);
+  color:#f4f7f2;
+  padding:34px clamp(18px,4vw,56px) 30px;
+  border-bottom:6px solid var(--teal);
+}
+.top-inner{max-width:1360px;margin:0 auto}
+.kicker{margin:0 0 6px;font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;color:#9ecfc5}
+.top h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.2;margin:0 0 10px;letter-spacing:.02em}
+.top .sub{margin:0;max-width:72ch;color:#cfdcd6;font-size:1rem}
+.top .rule-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pill{display:inline-block;padding:3px 10px;border:1px solid #54736b;color:#d8e9e3;font-size:.78rem;border-radius:2px}
+.pill.accent{border-color:#d69a4a;color:#ffd9a3}
+.shell{
+  max-width:1360px;
+  margin:0 auto;
+  padding:22px clamp(14px,3vw,32px) 60px;
+  display:grid;
+  grid-template-columns:236px minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.rail{position:sticky;top:16px}
+.tablist{display:flex;flex-direction:column;gap:4px}
+[role="tab"]{
+  position:relative;
+  display:block;
+  width:100%;
+  text-align:left;
+  border:1px solid var(--line);
+  background:var(--surface);
+  padding:11px 14px 11px 18px;
+  font-weight:600;
+  font-size:.95rem;
+  line-height:1.35;
+  color:var(--ink-2);
+}
+[role="tab"] span{display:block;font-family:var(--mono);font-size:.72rem;font-weight:400;color:var(--muted);margin-top:2px}
+[role="tab"]:hover{background:#fff}
+[role="tab"][aria-selected="true"]{color:var(--ink);background:#fff}
+[role="tab"][aria-selected="true"]::after{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  border-inline-start:5px solid var(--teal);
+}
+.rail-note{margin-top:14px;padding:12px;border:1px dashed var(--line-strong);background:rgba(248,250,246,.7);font-size:.82rem;color:var(--ink-2)}
+.rail-note strong{display:block;font-size:.86rem;margin-bottom:2px}
+main{min-width:0}
+.mod-head{margin-bottom:16px}
+.source-line{margin:0 0 5px;font-family:var(--mono);font-size:.78rem;color:var(--teal);font-weight:600}
+.mod-head h2{font-family:var(--serif);font-size:clamp(1.45rem,2.8vw,2.05rem);line-height:1.25;margin:0 0 8px}
+.lead{margin:0;max-width:78ch;color:var(--ink-2)}
+.paper{
+  background:var(--surface);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  padding:clamp(14px,2.2vw,24px);
+  margin-bottom:18px;
+}
+.paper h3{font-family:var(--serif);font-size:1.22rem;line-height:1.35;margin:0 0 10px}
+.paper h4{font-size:1rem;margin:18px 0 6px}
+.paper p{margin:0 0 10px}
+.paper ul,.paper ol{margin:0 0 10px;padding-left:1.4em}
+.paper li{margin-bottom:4px}
+.section-kicker{font-family:var(--mono);font-size:.76rem;color:var(--amber);font-weight:700;margin:0 0 4px}
+.two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:14px}
+.banner{border-left:5px solid var(--teal);background:var(--teal-soft);padding:12px 14px;margin:0 0 14px}
+.banner.warn{border-left-color:var(--amber);background:var(--amber-soft)}
+.banner strong{display:block}
+.q-en,.q-zh{margin:0 0 8px}
+.q-en{font-family:Georgia,"Times New Roman",serif;font-size:1.04rem;background:#fff;border:1px solid var(--line);padding:12px 14px}
+.q-zh{color:var(--ink-2);padding-left:12px;border-left:3px solid var(--line-strong)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:6px;
+  border:1px solid var(--ink);
+  background:var(--surface);
+  padding:7px 12px;
+  border-radius:5px;
+  font-weight:600;
+  font-size:.9rem;
+  line-height:1.3;
+  min-height:38px;
+}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:#0a504a}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#263734}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn.ghost{border-color:var(--line-strong);background:transparent}
+.btn.active{background:var(--amber-soft);border-color:var(--amber)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.field{display:inline-flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:600;color:var(--ink-2)}
+.field input[type="number"],.field select,.field input[type="text"]{
+  border:1px solid var(--line-strong);
+  background:#fff;
+  padding:6px 8px;
+  border-radius:4px;
+  font-family:var(--mono);
+  font-size:.92rem;
+  min-height:36px;
+}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.toolbar .field input[type="number"]{width:92px}
+.toolbar .field select{min-width:120px}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);background:#fff;max-width:100%}
+table.data{border-collapse:collapse;width:100%;font-size:.9rem}
+table.data caption{caption-side:top;text-align:left;font-weight:700;padding:8px 10px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+table.data th,table.data td{border:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+table.data th{background:var(--surface-2);font-weight:700}
+table.data td.num,table.data th.num{font-family:var(--mono)}
+table.data input{width:44px;border:1px solid var(--line-strong);border-radius:3px;padding:3px 4px;text-align:center;font-family:var(--mono);font-size:.88rem;background:#fff}
+table.data input.wide{width:56px}
+table.data tr.current td{background:var(--amber-soft)}
+table.data td.fault{color:var(--red);font-weight:700}
+table.data td.hit{color:var(--teal);font-weight:700}
+table.data td.newpage{background:var(--teal-soft)}
+table.data td.victim{background:var(--red-soft);text-decoration:line-through}
+.term-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+details.term{border:1px solid var(--line);background:#fff;padding:0}
+details.term summary{cursor:pointer;padding:9px 11px;font-weight:700;font-size:.92rem;list-style-position:inside}
+details.term summary:hover{background:var(--surface-2)}
+details.term[open] summary{border-bottom:1px solid var(--line);background:var(--surface-2)}
+details.term .term-body{padding:10px 11px;font-size:.9rem}
+details.term .term-body p{margin:0 0 6px}
+.term-en{font-family:var(--mono);font-size:.8rem;color:var(--teal);display:block;font-weight:600}
+.origin{font-size:.84rem;color:var(--ink-2);background:var(--amber-soft);padding:6px 8px;margin-top:6px}
+details.handCard{border:2px solid var(--ink);background:var(--surface);margin:12px 0;box-shadow:var(--shadow)}
+details.handCard > summary{cursor:pointer;padding:12px 14px;font-family:var(--serif);font-size:1.08rem;font-weight:700;background:var(--ink);color:#fff}
+details.handCard .card-inner{padding:16px}
+details.layer{border:1px solid var(--line);background:#fff;margin-bottom:8px}
+details.layer > summary{cursor:pointer;padding:8px 11px;font-weight:700;font-size:.93rem;background:var(--surface-2)}
+details.layer .layer-body{padding:11px 13px}
+.tag{display:inline-block;font-size:.75rem;padding:1px 8px;border:1px solid var(--line-strong);border-radius:2px;margin:0 4px 4px 0;font-family:var(--mono);background:#fff}
+.tag.a{background:var(--teal-soft);border-color:var(--teal)}
+.tag.b{background:var(--blue-soft);border-color:var(--blue)}
+.tag.c{background:var(--amber-soft);border-color:var(--amber)}
+.feedback{border:1px solid var(--line);background:#fff;padding:10px 12px;margin-top:10px;min-height:46px;font-size:.92rem}
+.feedback.ok{border-color:var(--teal);background:var(--teal-soft)}
+.feedback.bad{border-color:var(--red);background:var(--red-soft)}
+.feedback.wait{border-color:var(--amber);background:var(--amber-soft)}
+.feedback strong{display:block;margin-bottom:3px}
+.matrix-scroll{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
+.matrix-scroll .table-wrap{flex:1 1 260px}
+/* Dining */
+.monitor-diagram{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff;margin:8px 0 12px}
+.dining-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;align-items:start}
+.stage{background:#fff;border:1px solid var(--line);padding:6px}
+#diningSvg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.82rem;margin:8px 0 2px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;border:1px solid var(--ink)}
+.dot.think{background:#d5ddd7}
+.dot.hungry{background:#f2c97d}
+.dot.eating{background:#7fc7bb}
+.dot.wait{background:#e9a7a0}
+.mode-row{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 10px;font-size:.9rem}
+.mode-row label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.queue-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.queue-box{border:1px solid var(--line);background:#fff;padding:8px 10px;font-size:.84rem;min-height:64px}
+.queue-box strong{display:block;font-size:.8rem;color:var(--ink-2);margin-bottom:3px}
+.qchip{display:inline-block;font-family:var(--mono);font-size:.78rem;padding:1px 7px;border-radius:2px;margin:0 4px 4px 0;background:var(--surface-2);border:1px solid var(--line)}
+.qchip.blocked{background:var(--red-soft);border-color:var(--red)}
+.qchip.lock{background:var(--teal-soft);border-color:var(--teal)}
+.code{background:#111b1a;color:#e7f0eb;font-family:var(--mono);font-size:.8rem;line-height:1.55;padding:12px 0;overflow-x:auto;border:1px solid #0b1211;margin:8px 0;max-height:380px}
+.code .cl{display:block;padding:0 12px;white-space:pre}
+.code .cl.active{background:#3a5a4f;color:#fff;box-shadow:inset 4px 0 0 #efb35c}
+.code .ln{display:inline-block;width:2em;color:#6f8e84;user-select:none}
+.log{background:#fff;border:1px solid var(--line);height:152px;overflow-y:auto;padding:8px 10px;font-size:.82rem;line-height:1.5}
+.log p{margin:0 0 4px;padding-bottom:4px;border-bottom:1px dotted var(--line)}
+.log .t{font-family:var(--mono);color:var(--muted);margin-right:5px}
+.state-chip{font-family:var(--mono);font-size:.8rem;padding:5px 8px;border:1px solid var(--line-strong);background:#fff;border-radius:4px}
+.state-chip[data-state="EATING"]{background:var(--teal-soft);border-color:var(--teal)}
+.state-chip[data-state="HUNGRY"]{background:var(--amber-soft);border-color:var(--amber)}
+.state-chip[data-state="WAITING"]{background:var(--red-soft);border-color:var(--red)}
+/* Banker */
+.need-hidden{color:var(--muted);font-family:var(--mono);letter-spacing:.15em}
+.seq-chain{font-family:var(--mono);font-size:.95rem;background:var(--teal-soft);border:1px solid var(--teal);padding:8px 10px;margin:6px 0;word-break:break-word}
+.choice-grid{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.choice-grid .btn{padding:6px 10px;min-height:36px;font-family:var(--mono)}
+.choice-grid .btn.done{background:var(--teal-soft);border-color:var(--teal);opacity:.7}
+/* Page replacement */
+.preset-row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.preset-row .btn{padding:5px 9px;min-height:34px;font-size:.82rem}
+.ref-input{flex:1 1 320px}
+.ref-input input{width:100%}
+.algo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.algo-card{border:1px solid var(--line);background:#fff;padding:10px}
+.algo-card h4{margin:0 0 6px;font-family:var(--mono);font-size:.95rem;display:flex;justify-content:space-between;align-items:center}
+.algo-card .now{font-family:var(--mono);font-size:.82rem;color:var(--ink-2);margin-bottom:6px}
+.algo-card .table-wrap{border:1px solid var(--line)}
+.algo-card table.data{font-size:.8rem}
+.algo-card table.data th,.algo-card table.data td{padding:3px 5px}
+.total-box{border:1px dashed var(--line-strong);background:var(--surface-2);padding:6px 9px;margin-top:8px;font-size:.88rem}
+.total-box summary{cursor:pointer;font-weight:700}
+.step-readout{font-family:var(--mono);font-size:.9rem;background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;display:inline-block;margin:4px 0}
+#beladyChart{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff;margin-top:8px}
+/* EAT */
+.eat-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.controls-box{border:1px solid var(--line);background:#fff;padding:12px}
+.control-line{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:8px;align-items:center;margin-bottom:10px;font-size:.9rem}
+.control-line label{font-weight:600}
+.control-line input[type="range"]{width:100%}
+.control-line output{font-family:var(--mono);text-align:right;font-weight:700}
+.formula-box{background:var(--ink);color:#eff5f1;padding:14px 16px;margin:12px 0;font-family:var(--mono);font-size:1rem;overflow-x:auto}
+.formula-box .big{font-size:1.25rem;color:#ffd79c;display:block;margin:4px 0}
+.step-calc{background:#fff;border:1px solid var(--line);padding:11px 13px;font-size:.9rem}
+.step-calc p{margin:0 0 6px}
+.step-calc code{font-family:var(--mono);background:var(--surface-2);padding:1px 5px}
+.svg-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);background:#fff}
+.svg-scroll .eat-flow{min-width:620px;border:0}
+.eat-flow{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.eat-flow .node rect{fill:#fff;stroke:var(--line-strong);stroke-width:1.5}
+.eat-flow .node text{font-family:var(--sans);font-size:12px;fill:var(--ink);text-anchor:middle}
+.eat-flow .edge{stroke:var(--line-strong);stroke-width:1.8;fill:none}
+.eat-flow .node.active rect{stroke:var(--teal);stroke-width:3;fill:var(--teal-soft)}
+.eat-flow .edge.active{stroke:var(--teal);stroke-width:3.5}
+.eat-flow .edge.hit.active{stroke:var(--teal)}
+.eat-flow .edge.miss.active{stroke:var(--amber)}
+.eat-flow .edge-label{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.eat-flow .branch-hit{font-family:var(--mono);font-size:11px;fill:var(--teal);font-weight:700}
+.eat-flow .branch-miss{font-family:var(--mono);font-size:11px;fill:var(--amber);font-weight:700}
+.sim-badge{font-family:var(--mono);font-weight:700;padding:8px 10px;border:1px solid var(--line);background:#fff;margin-top:8px;font-size:.9rem}
+.sim-badge.hit{border-color:var(--teal);background:var(--teal-soft)}
+.sim-badge.miss{border-color:var(--amber);background:var(--amber-soft)}
+footer{border-top:1px solid var(--line-strong);padding:18px clamp(14px,4vw,40px);font-size:.82rem;color:var(--ink-2);background:rgba(248,250,246,.75)}
+@media (max-width:920px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;min-width:0;max-width:100%}
+  .tablist{flex-direction:row;overflow-x:auto;padding-bottom:4px;gap:6px}
+  [role="tab"]{width:auto;flex:0 0 auto;white-space:nowrap;padding:9px 14px}
+  [role="tab"][aria-selected="true"]::after{inset:auto 0 0 0;border-inline-start:0;border-block-end:4px solid var(--teal)}
+  .rail-note{display:none}
+  .split,.dining-layout,.eat-layout,.two-col{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .shell{padding:14px 12px 44px}
+  .top{padding:24px 14px 22px}
+  .control-line{grid-template-columns:1fr 70px;gap:4px 8px}
+  .control-line input[type="range"]{grid-column:1 / -1}
+  .modal-actions{width:100%}
+  .btn{padding:7px 10px}
+  .queue-panel{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="top">
+  <div class="top-inner">
+    <p class="kicker">OPERATING SYSTEMS · FINAL EXAM LAB</p>
+    <h1>OS 期末互動考場</h1>
+    <p class="sub">題目英文先看，中文緊跟在後。先自己算，卡住再展開逐步詳解。全部離線、單一檔案。</p>
+    <div class="rule-row">
+      <span class="pill accent">第一批：Monitor／Dining · Banker · Page Replacement · EAT／TLB</span>
+      <span class="pill">題庫來源：段考猜題 ∪ HW4–HW6 ∪ 老師重點</span>
+      <span class="pill">英文原題＋中文對照</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="複習模組">
+    <div class="tablist" role="tablist" aria-label="互動複習模組">
+      <button type="button" role="tab" id="tab-dining" aria-selected="true" tabindex="0">哲學家用餐<span>Monitor · 猜題 #5 #7</span></button>
+      <button type="button" role="tab" id="tab-banker" aria-selected="false" tabindex="-1">銀行家演算法<span>Banker · 猜題 #1</span></button>
+      <button type="button" role="tab" id="tab-page" aria-selected="false" tabindex="-1">頁面置換<span>FIFO／LRU／OPT · 猜題 #11</span></button>
+      <button type="button" role="tab" id="tab-tlb" aria-selected="false" tabindex="-1">EAT 與 TLB<span>Guess #2 · HW 9.25</span></button>
+    </div>
+    <div class="rail-note">
+      <strong>反向複習節奏</strong>
+      每題先遮住解答自己推一次；卡住再開圖解與逐步表。右側名詞小卡常駐，忘記再點開。
+    </div>
+  </nav>
+
+  <main id="main">
+  <!-- ================= PANEL DINING ================= -->
+  <section role="tabpanel" id="panel-dining" aria-labelledby="tab-dining" tabindex="0">
+    <header class="mod-head">
+      <p class="source-line">來源：段考猜題 #5 monitor、#7 用 monitor 解哲學家用餐 ｜ HW 7.4 ｜ ch6–ch7</p>
+      <h2>哲學家用餐：先學會 Monitor，再看五哲學家上桌</h2>
+      <p class="lead">這頁先解釋 <strong>monitor（管程）</strong> 是什麼、為什麼有 condition variable（條件變數）與 <code>x.wait()</code>／<code>x.signal()</code>，再用五哲學家劇場動畫逐格演示 monitor 解法。最後有全英文考題、逐句拆解與可直接背的英文答案。</p>
+    </header>
+
+    <article class="paper" id="monitor-primer">
+      <p class="section-kicker">先修課 · 不懂 monitor 先看這裡</p>
+      <h3>1. Monitor 是什麼？從字面到程式</h3>
+      <div class="banner">
+        <strong>一句話先記：monitor = 一個「一次只准一個人進來」的程式包廂，裡面有共享資料與條件等候椅。</strong>
+        Monitor 把「共享資料、操作它們的程式、鎖」包成一個單位。編譯器或執行環境自動保證：<em>同一時間最多只有一個 thread／process 在 monitor 內執行</em>。所以在 monitor 內，互斥（mutual exclusion）不用自己寫 <code>wait(mutex)</code>／<code>signal(mutex)</code>，是自動的。
+      </div>
+      <div class="two-col">
+        <div>
+          <h4>字面由來與為什麼叫這個名字</h4>
+          <p><strong>monitor</strong>（英）＝「監督者、監視器」，字根來自拉丁語 <span class="mono">monere</span>（警告、提醒）。在作業系統裡，它監督（monitor）共享資料的存取：任何程式想動資料，都必須經過它核准且一次只放一個人進來。</p>
+          <p class="muted small">注意：monitor 也是一種顯示器／監視器的日常英文，但在 ch6 作業系統裡專指 <em>語言層級的同步構造（synchronization construct）</em>，不是硬體螢幕。</p>
+          <h4>Monitor 的四個零件</h4>
+          <ol>
+            <li><strong>共享資料（shared variables）</strong>：例如 dining 問題的 <code>state[5]</code>。</li>
+            <li><strong>程式（procedures）</strong>：例如 <code>pickup(i)</code>、<code>putdown(i)</code>、<code>test(i)</code>。</li>
+            <li><strong>入口佇列（entry queue）</strong>：想進來但有人在裡面時，在外排隊。</li>
+            <li><strong>條件變數（condition variables）</strong>：例如 <code>self[i]</code>。每個條件變數有一條自己的等候佇列；thread 呼叫 <code>x.wait()</code> 會在條件 x 上睡覺並釋放 monitor，呼叫 <code>x.signal()</code> 會叫醒其中一個。</li>
+          </ol>
+        </div>
+        <div>
+          <svg class="monitor-diagram" viewBox="0 0 520 300" role="img" aria-labelledby="monSvgT monSvgD">
+            <title id="monSvgT">Monitor 結構圖</title>
+            <desc id="monSvgD">執行緒在入口佇列等待進入 monitor，monitor 內含共享資料與程序，條件變數佇列讓執行緒呼叫 wait 時釋放 monitor 等待，signal 時叫醒。</desc>
+            <rect x="8" y="108" width="108" height="64" rx="4" fill="#e0e7e0" stroke="#7d9188"/>
+            <text x="62" y="132" text-anchor="middle" font-size="13" font-weight="700">Threads / 執行緒</text>
+            <text x="62" y="151" text-anchor="middle" font-size="11">呼叫 monitor 程序</text>
+            <line x1="116" y1="140" x2="162" y2="140" stroke="#7d9188" stroke-width="2" marker-end="url(#arr1)"/>
+            <defs><marker id="arr1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7d9188"/></marker></defs>
+            <rect x="164" y="104" width="112" height="72" rx="4" fill="#f6e5c8" stroke="#a85a00"/>
+            <text x="220" y="128" text-anchor="middle" font-size="13" font-weight="700">Entry Queue</text>
+            <text x="220" y="146" text-anchor="middle" font-size="11">入口佇列（排隊）</text>
+            <text x="220" y="163" text-anchor="middle" font-size="11">一次只放一人</text>
+            <line x1="276" y1="140" x2="318" y2="140" stroke="#7d9188" stroke-width="2" marker-end="url(#arr1)"/>
+            <rect x="320" y="42" width="188" height="200" rx="4" fill="#d8ebe6" stroke="#0e625b" stroke-width="2"/>
+            <text x="414" y="68" text-anchor="middle" font-size="14" font-weight="700">Monitor</text>
+            <rect x="336" y="82" width="156" height="46" rx="3" fill="#fff" stroke="#7d9188"/>
+            <text x="414" y="102" text-anchor="middle" font-size="12" font-weight="700">共享資料 state[ ]</text>
+            <text x="414" y="119" text-anchor="middle" font-size="10.5">由 monitor 自動鎖住</text>
+            <rect x="336" y="140" width="156" height="42" rx="3" fill="#fff" stroke="#7d9188"/>
+            <text x="414" y="158" text-anchor="middle" font-size="12" font-weight="700">程序 pickup / putdown / test</text>
+            <text x="414" y="174" text-anchor="middle" font-size="10.5">同一時間最多一人執行</text>
+            <rect x="336" y="192" width="156" height="38" rx="3" fill="#f4dcd8" stroke="#a3271f"/>
+            <text x="414" y="209" text-anchor="middle" font-size="12" font-weight="700">條件變數 self[i] 佇列</text>
+            <text x="414" y="223" text-anchor="middle" font-size="10.5">x.wait() 睡覺；x.signal() 叫醒</text>
+            <path d="M320,211 C296,211 296,252 280,252 L250,252" stroke="#a3271f" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#arr1)"/>
+            <text x="238" y="266" text-anchor="middle" font-size="11" fill="#a3271f">呼叫 wait() 釋放 monitor 去睡覺</text>
+          </svg>
+          <div class="banner warn small"><strong>最常考的三句</strong>
+            <code>x.wait()</code>：呼叫者進入 x 的等候佇列並「釋放 monitor」，讓別人可以進來。<code>x.signal()</code>：叫醒在 x 等候的一個 thread；若沒人等候，這個 signal 會消失（Mesa semantics 常見）。Monitor 的互斥是自動的，不需要手動 mutex。</div>
+        </div>
+      </div>
+
+      <h4>Monitor vs Semaphore 一張表</h4>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>Monitor（管程）與 Semaphore（號誌）比較</caption>
+          <thead><tr><th scope="col">比較點</th><th scope="col">Monitor</th><th scope="col">Semaphore</th></tr></thead>
+          <tbody>
+            <tr><td>層級</td><td>高階：語言／編譯器支援</td><td>低階：整數＋兩個原子操作</td></tr>
+            <tr><td>互斥</td><td>自動：一次只允許一個 process 在 monitor 內</td><td>手動：要用 mutex semaphore 自己包住 critical section</td></tr>
+            <tr><td>等待條件</td><td>condition variable（x.wait / x.signal）</td><td>counting semaphore，計數代表可用數量</td></tr>
+            <tr><td>誰負責正確性</td><td>編譯器保證互斥，程式設計者只管條件</td><td>程式設計者要自己確保 wait/signal 配對與順序</td></tr>
+            <tr><td>典型例子</td><td>Dining philosophers 的 pickup／putdown／test</td><td>mutex、資源計數、生產者消費者</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>名詞小卡（點開看由來與本頁角色）</h4>
+      <div class="term-grid">
+        <details class="term"><summary>Monitor（管程）</summary><div class="term-body">
+          <p><span class="term-en">monitor</span>「監督者」：把共享資料、程序、互斥鎖與條件變數包在一起的語言構造。同一時間只允許一個 process／thread 在裡面執行。</p>
+          <p><strong>本頁角色：</strong><code>DiningPhilosophers</code> 這個 monitor 管住 <code>state[5]</code> 與 <code>self[5]</code>，五個哲學家只能輪流呼叫 <code>pickup</code>／<code>putdown</code>。</p>
+          <div class="origin">由來：字根 monere＝警告、提醒；monitor＝監督者。Monitor 的概念由 Hoare 與 Hansen 在 1970 年代提出，是「把鎖交給編譯器」的高階同步法。</div>
+        </div></details>
+        <details class="term"><summary>Condition variable（條件變數）</summary><div class="term-body">
+          <p><span class="term-en">condition variable</span> 用來讓 process「在某個條件成立前等待」的變數，常見操作：<code>x.wait()</code>、<code>x.signal()</code>。</p>
+          <p><strong>本頁角色：</strong><code>self[i]</code> 是哲學家 i 專用的條件變數；他餓了但兩邊有人吃時，在 <code>self[i]</code> 上 wait。</p>
+          <div class="origin">由來：condition＝條件；variable＝變數。因為它不是存數字，而是代表「等待某件事」的等待佇列。</div>
+        </div></details>
+        <details class="term"><summary>x.wait() 與 x.signal()</summary><div class="term-body">
+          <p><span class="term-en">wait / signal</span> <code>x.wait()</code>：釋放 monitor 並睡眠在 x 的佇列。<code>x.signal()</code>：叫醒 x 佇列中的一個；沒人時 signal 被忽略。</p>
+          <p><strong>本頁角色：</strong>哲學家呼叫 <code>pickup(i)</code> 發現不能吃 → <code>self[i].wait()</code>；鄰居 <code>putdown</code> 後呼叫 <code>test(i)</code> → <code>self[i].signal()</code>。</p>
+          <div class="origin">由來：wait＝等待，signal＝發出訊號。它們和 semaphore 的 P/V 不同：condition wait 一定要搭配 monitor 的釋放鎖語意。</div>
+        </div></details>
+        <details class="term"><summary>Hoare vs Mesa 語意</summary><div class="term-body">
+          <p>Hoare（signal-and-wait）：呼叫 signal 者立刻讓被叫醒者執行。Mesa（signal-and-continue）：signal 只把對方放到 ready，自己繼續；被叫醒者要重新檢查條件（用 while，不是 if）。</p>
+          <p><strong>本頁角色：</strong>課本 dining 解法用 <code>if (state[i] != EATING) self[i].wait()</code>，並在 monitor 互斥下保證 <code>test(i)</code> 後狀態正確；考場問「為什麼 no deadlock」時答狀態保護即可。</p>
+          <div class="origin">由來：Hoare 是提出 monitor 的學者之一；Mesa 是 Xerox PARC 的程式語言名稱，該語言採用「叫醒後自己重檢」的語意。</div>
+        </div></details>
+      </div>
+    </article>
+
+    <article class="paper" id="dining-theater">
+      <p class="section-kicker">五哲學家劇場 · Monitor 解法逐步動畫</p>
+      <h3>2. Dining Philosophers：五位哲學家、五根筷子、一份 monitor</h3>
+      <p><strong>The setup（英文題常見設定）：</strong>Five philosophers sit around a round table. There are five chopsticks between them. Each philosopher alternates between <em>thinking</em> and <em>eating</em>; to eat, a philosopher needs both the chopstick on the left and the chopstick on the right. <span class="muted">（五位哲學家圍坐圓桌，兩人之間放一根筷子，共五根。每人交替思考與吃飯；吃飯要同時拿到左、右兩根筷子。）</span></p>
+      <div class="banner">
+        <strong>玩法：</strong>切到「Monitor 解法」，按「下一步」或直接點哲學家。狀態：<span class="state-chip" data-state="THINKING">THINKING</span> <span class="state-chip" data-state="HUNGRY">HUNGRY</span> <span class="state-chip" data-state="EATING">EATING</span>，被 <code>self[i].wait()</code> 擋住時顯示 <span class="state-chip" data-state="WAITING">WAITING</span>。右邊程式碼會同步高亮被呼叫的 <code>pickup</code>／<code>test</code>／<code>putdown</code>／<code>signal</code> 行。切到「死結示範」可看沒有 monitor 時全體先拿左筷會發生什麼事。
+      </div>
+      <div class="mode-row" role="radiogroup" aria-label="劇場模式">
+        <label><input type="radio" name="diningMode" value="monitor" checked> Monitor 解法（課本正確版）</label>
+        <label><input type="radio" name="diningMode" value="deadlock"> 死結示範（沒有 monitor：先拿左筷再拿右筷）</label>
+      </div>
+      <div class="dining-layout">
+        <div>
+          <div class="stage">
+            <svg id="diningSvg" viewBox="0 0 520 470" role="img" aria-labelledby="diningSvgTitle diningSvgDesc">
+              <title id="diningSvgTitle">五哲學家用餐劇場</title>
+              <desc id="diningSvgDesc">五位哲學家圍圓桌坐，五根筷子在兩人之間。動畫顯示每位哲學家狀態與筷子持有者、等待佇列與程式碼高亮。</desc>
+            </svg>
+          </div>
+          <div class="legend" aria-label="狀態圖例">
+            <span><i class="dot think"></i>THINKING 思考</span>
+            <span><i class="dot hungry"></i>HUNGRY 餓了／等筷子</span>
+            <span><i class="dot eating"></i>EATING 吃飯</span>
+            <span><i class="dot wait"></i>WAITING 在 condition 上 wait</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="diningStepBtn">下一步（隨機選一位）</button>
+            <button type="button" class="btn dark" id="diningAutoBtn" aria-pressed="false">自動播放</button>
+            <button type="button" class="btn ghost" id="diningResetBtn">重設</button>
+            <label class="field" for="diningSpeed">速度
+              <select id="diningSpeed">
+                <option value="1400">慢（1.4 秒）</option>
+                <option value="850" selected>中（0.85 秒）</option>
+                <option value="380">快（0.38 秒）</option>
+              </select>
+            </label>
+            <button type="button" class="btn amber" id="diningDeadlockBtn" hidden>死結示範：全體同時拿左筷</button>
+          </div>
+          <div class="btn-row" aria-label="直接點選哲學家動作">
+            <span class="small muted">點哲學家動作：</span>
+            <button type="button" class="btn ghost" data-pid="0" id="diningAct0">P0</button>
+            <button type="button" class="btn ghost" data-pid="1" id="diningAct1">P1</button>
+            <button type="button" class="btn ghost" data-pid="2" id="diningAct2">P2</button>
+            <button type="button" class="btn ghost" data-pid="3" id="diningAct3">P3</button>
+            <button type="button" class="btn ghost" data-pid="4" id="diningAct4">P4</button>
+          </div>
+          <div class="queue-panel">
+            <div class="queue-box"><strong>Monitor 入口／持有者（自動互斥）</strong><div id="diningOwner">監控中：任何時刻只有一個程序執行</div></div>
+            <div class="queue-box"><strong>條件變數佇列（誰在 self[i] wait）</strong><div id="diningQueues">目前沒有人 wait</div></div>
+          </div>
+          <p class="small muted" id="diningStatus" role="status" aria-live="polite">已重設：五位都在 THINKING。</p>
+        </div>
+        <div class="stack">
+          <div>
+            <h4 style="margin-top:0">Monitor 虛擬碼（高亮＝剛才執行的行）</h4>
+            <pre class="code" id="monitorCode" aria-label="Dining philosophers monitor 虛擬碼"><span class="cl" data-line="mon"><span class="ln"> 1</span>monitor DiningPhilosophers {</span><span class="cl" data-line="decl"><span class="ln"> 2</span>  enum { THINKING, HUNGRY, EATING } state[5];</span><span class="cl" data-line="decl"><span class="ln"> 3</span>  condition self[5];</span><span class="cl"><span class="ln"> 4</span></span><span class="cl" data-line="pickup"><span class="ln"> 5</span>  void pickup(int i) {</span><span class="cl" data-line="hungry"><span class="ln"> 6</span>    state[i] = HUNGRY;</span><span class="cl" data-line="test"><span class="ln"> 7</span>    test(i);</span><span class="cl" data-line="waitcheck"><span class="ln"> 8</span>    if (state[i] != EATING)</span><span class="cl" data-line="wait"><span class="ln"> 9</span>      self[i].wait();</span><span class="cl"><span class="ln">10</span>  }</span><span class="cl"><span class="ln">11</span></span><span class="cl" data-line="putdown"><span class="ln">12</span>  void putdown(int i) {</span><span class="cl" data-line="thinking"><span class="ln">13</span>    state[i] = THINKING;</span><span class="cl" data-line="test"><span class="ln">14</span>    test((i + 4) % 5);</span><span class="cl" data-line="test"><span class="ln">15</span>    test((i + 1) % 5);</span><span class="cl"><span class="ln">16</span>  }</span><span class="cl"><span class="ln">17</span></span><span class="cl" data-line="test"><span class="ln">18</span>  void test(int i) {</span><span class="cl" data-line="testcond"><span class="ln">19</span>    if ((state[(i + 4) % 5] != EATING) &amp;&amp;</span><span class="cl" data-line="testcond"><span class="ln">20</span>        (state[(i + 1) % 5] != EATING) &amp;&amp;</span><span class="cl" data-line="testcond"><span class="ln">21</span>        (state[i] == HUNGRY)) {</span><span class="cl" data-line="eat"><span class="ln">22</span>      state[i] = EATING;</span><span class="cl" data-line="signal"><span class="ln">23</span>      self[i].signal();</span><span class="cl"><span class="ln">24</span>    }</span><span class="cl"><span class="ln">25</span>  }</span><span class="cl"><span class="ln">26</span>}</span><span class="cl"><span class="ln">27</span></span><span class="cl" data-line="think"><span class="ln">28</span>// 每位哲學家 i：</span><span class="cl"><span class="ln">29</span>while (true) {</span><span class="cl"><span class="ln">30</span>  think(); pickup(i); eat(); putdown(i);</span><span class="cl"><span class="ln">31</span>}</span></pre>
+          </div>
+          <div>
+            <h4>哲學家狀態與動作</h4>
+            <div class="btn-row" id="diningStates" aria-live="polite"></div>
+          </div>
+          <div>
+            <h4>事件紀錄（每一步為什麼）</h4>
+            <div class="log" id="diningLog" tabindex="0" aria-label="事件紀錄"></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper" id="dining-english">
+      <p class="section-kicker">英文題訓練 · 先讀題，再看答案</p>
+      <h3>3. 考卷會怎麼問？英文原題逐句拆解</h3>
+      <details class="handCard" open>
+        <summary>英文考題卡：Using a monitor, solve the dining philosophers problem.</summary>
+        <div class="card-inner">
+          <details class="layer" open><summary>考卷原題（English）＋中文翻譯</summary><div class="layer-body">
+            <p class="q-en" lang="en">Using a monitor, solve the dining philosophers problem. Write the monitor code (pickup, putdown, and test) and explain why your solution is free from deadlock. You may assume that each philosopher thinks and eats for a finite amount of time.</p>
+            <p class="q-zh">使用 monitor 解決哲學家用餐問題。寫出 monitor 程式碼（pickup、putdown、test），並解釋為什麼你的解法不會死結。你可以假設每位哲學家思考和吃飯的時間都是有限的。</p>
+            <p class="small muted">考卷常見英文寫法（不是逐字照抄簡報，而是同樣題型的標準指令句）。</p>
+          </div></details>
+
+          <details class="layer" open><summary>英文題幹拆解：主詞、動詞、關鍵字</summary><div class="layer-body">
+            <div class="table-wrap">
+              <table class="data">
+                <caption>逐句拆解（先看懂英文，再寫答案）</caption>
+                <thead><tr><th scope="col">英文片段</th><th scope="col">角色</th><th scope="col">中文意思／考場提示</th></tr></thead>
+                <tbody>
+                  <tr><td lang="en">Using a monitor, solve the dining philosophers problem.</td><td>方法狀語 + 祈使句（動詞 solve＋受詞 problem）</td><td>用 monitor 來解；<strong>Using a monitor</strong> 是限定方法，答案必須用 monitor，不能只寫 semaphore。</td></tr>
+                  <tr><td lang="en">Write the monitor code (pickup, putdown, and test)</td><td>祈使句：動詞 Write＋受詞 code</td><td>寫出三個程序，要有 <code>state[5]</code> 與 <code>self[5]</code>。</td></tr>
+                  <tr><td lang="en">explain why your solution is free from deadlock</td><td>動詞 explain＋why 子句</td><td><strong>free from deadlock</strong>＝不會發生死結；要寫理由，不是只寫「it is safe」。</td></tr>
+                  <tr><td lang="en">You may assume that ... for a finite amount of time.</td><td>條件句：may assume＝可以假設</td><td>可以假設 think／eat 時間有限，用來支持「吃完會 putdown 讓別人吃」。</td></tr>
+                  <tr><td lang="en">Show your work. / Justify your answer.</td><td>考場指令句</td><td>要寫中間步驟與理由；此題以「寫程式＋解釋」取代算數字。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small"><strong>關鍵詞：</strong>monitor（管程）、dining philosophers（哲學家用餐）、chopstick（筷子）、deadlock（死結）、starvation（飢餓）、mutual exclusion（互斥）、condition variable（條件變數）、pickup／putdown（拿起／放下）。</p>
+          </div></details>
+
+          <details class="layer" open><summary>答案先看＋反推詳解（中文）</summary><div class="layer-body">
+            <div class="banner"><strong>答案骨架（先背這五句）</strong>
+              ① 用一個 monitor 保護 <code>state[5]</code>，每人一個 condition variable <code>self[i]</code>。② <code>pickup(i)</code>：設 <code>state[i]=HUNGRY</code>，呼叫 <code>test(i)</code>；若還不是 EATING 就 <code>self[i].wait()</code>。③ <code>test(i)</code>：若左右鄰居都不在 EATING 且自己 HUNGRY，就設自己 EATING 並 <code>self[i].signal()</code>。④ <code>putdown(i)</code>：設自己 THINKING，然後 <code>test</code> 左右鄰居。⑤ 無死結：等待者不放筷子、鄰居吃完必會 putdown 並 signal，therefore 不可能全體永久等待；monitor 自動保證互斥。</div>
+            <h4>為什麼這樣就不會死結？（逐步推導）</h4>
+            <ol>
+              <li><strong>沒有「拿一半筷子」：</strong>筷子不是被哲學家實際拿走；<code>state[i] = EATING</code> 只在左右鄰居都 <code>!= EATING</code> 時，由 <code>test(i)</code> 在 monitor 內原子地設定，所以不會出現兩人同時搶同一根筷子的狀態。</li>
+              <li><strong>HUNGRY 的人一定等在某個 eating 鄰居吃完：</strong>如果 <code>pickup(i)</code> 的 <code>test(i)</code> 失敗，代表左邊或右邊鄰居是 EATING。吃飯時間有限 → 鄰居終會 <code>putdown</code>。</li>
+              <li><strong>putdown 會叫醒鄰居：</strong><code>putdown(i)</code> 設自己 THINKING 後立刻 <code>test((i+4)%5)</code> 與 <code>test((i+1)%5)</code>；符合條件者變 EATING，解除 <code>self[j].wait()</code>。</li>
+              <li><strong>反證：</strong>假設死結 → 至少有一個 EATING 嗎？若是，他吃完就會放下；若全部都不是 EATING，則所有 HUNGRY 者中任取一人 <code>test</code> 必成功（鄰居都不 EATING），矛盾。所以不可能死結。</li>
+              <li><strong>Starvation（飢餓）注意：</strong>這個解法保證 mutual exclusion 與 no deadlock；但理論上特定哲學家可能一直搶不到（starvation possible），若要避免需加上公平性／輪流機制。考場寫「free from deadlock」可只證無死結，但可補一句 starvation 仍可能。</li>
+            </ol>
+          </div></details>
+
+          <details class="layer" open><summary>考場英文答案（可直接背）＋中文導讀</summary><div class="layer-body">
+            <pre class="code" aria-label="Dining philosophers monitor solution code"><span class="cl"><span class="ln"> </span>monitor DiningPhilosophers {</span><span class="cl"><span class="ln"> </span>  enum { THINKING, HUNGRY, EATING } state[5];</span><span class="cl"><span class="ln"> </span>  condition self[5];</span><span class="cl"><span class="ln"> </span>  void pickup(int i) {</span><span class="cl"><span class="ln"> </span>    state[i] = HUNGRY;</span><span class="cl"><span class="ln"> </span>    test(i);</span><span class="cl"><span class="ln"> </span>    if (state[i] != EATING) self[i].wait();</span><span class="cl"><span class="ln"> </span>  }</span><span class="cl"><span class="ln"> </span>  void putdown(int i) {</span><span class="cl"><span class="ln"> </span>    state[i] = THINKING;</span><span class="cl"><span class="ln"> </span>    test((i + 4) % 5);</span><span class="cl"><span class="ln"> </span>    test((i + 1) % 5);</span><span class="cl"><span class="ln"> </span>  }</span><span class="cl"><span class="ln"> </span>  void test(int i) {</span><span class="cl"><span class="ln"> </span>    if (state[(i + 4) % 5] != EATING &amp;&amp;</span><span class="cl"><span class="ln"> </span>        state[(i + 1) % 5] != EATING &amp;&amp;</span><span class="cl"><span class="ln"> </span>        state[i] == HUNGRY) {</span><span class="cl"><span class="ln"> </span>      state[i] = EATING;</span><span class="cl"><span class="ln"> </span>      self[i].signal();</span><span class="cl"><span class="ln"> </span>    }</span><span class="cl"><span class="ln"> </span>  }</span><span class="cl"><span class="ln"> </span>}</span></pre>
+            <p class="q-en" lang="en">This solution uses a monitor named DiningPhilosophers. The monitor protects the shared array state[5] and provides one condition variable self[i] for each philosopher. In pickup(i), the philosopher sets state[i] to HUNGRY and calls test(i). The test(i) procedure checks that both neighbors, (i + 4) % 5 and (i + 1) % 5, are not EATING. If they are not eating and philosopher i is HUNGRY, test(i) sets state[i] to EATING and calls self[i].signal(); otherwise the philosopher calls self[i].wait() and sleeps on its condition variable. In putdown(i), the philosopher sets state[i] to THINKING and calls test() on both neighbors so that a waiting neighbor can start eating. The solution is free from deadlock because a philosopher only enters the EATING state when both neighbors are not eating, and this test is performed atomically inside the monitor. A philosopher waiting in self[i].wait() does not hold any chopstick. If a philosopher is HUNGRY but cannot eat, at least one neighbor is EATING; since eating takes a finite amount of time, that neighbor will eventually call putdown() and then test() will allow the waiting philosopher to eat. Therefore, not all philosophers can wait forever, so deadlock is impossible. The monitor also guarantees mutual exclusion automatically because only one process can be active inside the monitor at a time.</p>
+            <p class="q-zh"><strong>中文導讀：</strong>先說 monitor 保護什麼（state[5]、self[5]），再照順序講 pickup／putdown／test，接著用「等待者不持有筷子＋鄰居吃完必 putdown 並 test」證無死結，最後補 monitor 自動互斥。</p>
+          </div></details>
+
+          <details class="layer"><summary>必背（考前 30 秒）</summary><div class="layer-body">
+            <ul>
+              <li><strong>Monitor：</strong>共享資料 ＋ 程序 ＋ 自動互斥 ＋ condition variables（<code>x.wait()</code> 釋放 monitor 去睡、<code>x.signal()</code> 叫醒一個）。</li>
+              <li><strong>狀態：</strong><code>THINKING / HUNGRY / EATING</code>；條件變數：<code>self[5]</code>。</li>
+              <li><strong>三個程序：</strong><code>pickup(i)</code>：HUNGRY→test→不行就 wait；<code>putdown(i)</code>：THINKING→test 左右；<code>test(i)</code>：兩鄰居 != EATING 且自己 HUNGRY → 自己 EATING ＋ signal。</li>
+              <li><strong>無死結理由：</strong>wait 不持筷；HUNGRY 等待者必有 EATING 鄰居；EATING 有限時間後 putdown→test 叫醒。</li>
+              <li><strong>誠實補充：</strong>guarantees mutual exclusion and freedom from deadlock；starvation is still possible in theory.</li>
+            </ul>
+          </div></details>
+        </div>
+      </details>
+    </article>
+  </section>
+  <!-- ================= PANEL BANKER ================= -->
+  <section role="tabpanel" id="panel-banker" aria-labelledby="tab-banker" tabindex="0" hidden>
+    <header class="mod-head">
+      <p class="source-line">來源：段考猜題 #1 銀行家演算法 ｜ 老師 P0 範例 ｜ HW 8.3、8.9 ｜ ch8</p>
+      <h2>銀行家演算法：Need 先遮住，Work 一步一步加</h2>
+      <p class="lead">銀行家演算法（Banker's Algorithm）由 Dijkstra 在 1965 年提出，用銀行放貸的比喻：銀行絕不把現金借到「所有客戶都無法依序還清」的地步。這裡可以改數字、隨機出安全或不安全題、自己點安全序列、檢查資源請求；每一步都解釋 Work 從哪裡來、為什麼加 Allocation 而不是 Need。</p>
+    </header>
+
+    <article class="paper">
+      <p class="section-kicker">考前先修 · 名詞與比喻</p>
+      <h3>1. 五個名詞與演算法骨架</h3>
+      <div class="two-col">
+        <div>
+          <div class="banner"><strong>一句話：</strong>Available 是銀行手上現金；Max 是每位客戶最多會借多少；Allocation 是已借出；Need = Max − Allocation 是他還需要多少才能做完。系統安全（safe）＝存在一條順序，讓每人都能拿到剩餘需求並做完、把資源還回來。</div>
+          <h4>安全演算法（Safety Algorithm）四步</h4>
+          <ol>
+            <li><code>Work = Available</code>；<code>Finish[i] = false</code>（所有 process）。</li>
+            <li>找一個 <code>Finish[i] == false</code> 且 <code>Need[i] ≤ Work</code>（每個資源分量都要 ≤）。</li>
+            <li>找到就假設 i 完成：<code>Work = Work + Allocation[i]</code>、<code>Finish[i] = true</code>。為什麼加 Allocation？因為 i 做完會把已拿走的全部還回來。</li>
+            <li>重複直到全體 Finish=true（safe，記錄順序即 safe sequence）或找不到人（unsafe）。</li>
+          </ol>
+          <h4>資源請求演算法（Resource-Request）三步</h4>
+          <ol>
+            <li>檢查 <code>Request ≤ Need</code>：超過最大宣稱（maximum claim）直接錯誤。</li>
+            <li>檢查 <code>Request ≤ Available</code>：不夠只能等（wait）。</li>
+            <li>假裝配給：<code>Available −= Request</code>、<code>Allocation += Request</code>、<code>Need −= Request</code>，跑一次 Safety。Safe → 核准；unsafe → 還原並拒絕。</li>
+          </ol>
+        </div>
+        <div>
+          <h4>名詞由來與本頁角色</h4>
+          <div class="term-grid" style="grid-template-columns:1fr">
+            <details class="term" open><summary>Banker's Algorithm（銀行家演算法）</summary><div class="term-body">
+              <p><span class="term-en">Dijkstra, 1965 · Dutch National Bank</span> 用銀行貸款比喻死結避免：銀行家在核准每一筆貸款前，先確認放貸後仍存在「所有客戶都能依序完成並還款」的順序。</p>
+              <div class="origin">由來：banker＝銀行家，演算法像銀行總裁一樣保守：寧可讓客戶等一下，也不進入可能倒帳（deadlock）的狀態。提出者為 Edsger Dijkstra，常以荷蘭國家銀行作為比喻。</div>
+            </div></details>
+            <details class="term"><summary>Available（可用資源）</summary><div class="term-body"><p><span class="term-en">available = 可用的</span> 系統目前手上還有多少各類資源可配給。本頁：老師 P0 題 Available = (3,3,2)。</p></div></details>
+            <details class="term"><summary>Max（最大需求）</summary><div class="term-body"><p>每個 process 事先宣告總共最多需要幾份各資源（maximum claim）。例如 P0 Max = (7,5,3)。</p></div></details>
+            <details class="term"><summary>Allocation（已配置）</summary><div class="term-body"><p>目前已借給該 process 的資源量。例如 P0 Allocation = (0,1,0)。</p></div></details>
+            <details class="term"><summary>Need（尚需）</summary><div class="term-body"><p><span class="term-en">Need = Max − Allocation</span> 該 process 還要多少才能完成。例如 P0 Need = (7,5,3) − (0,1,0) = (7,4,3)。</p></div></details>
+            <details class="term"><summary>Work（工作向量）</summary><div class="term-body"><p>Safety 時 Available 的<b>暫存副本</b>，不是改真的 Available。初始 <code>Work = Available</code>；每完成一個 process，<code>Work += Allocation</code>。</p><div class="origin">為什麼不能直接改 Available？因為 Safety 是「試算」；真正配置只有在後續 Request 被核准時才改。</div></div></details>
+            <details class="term"><summary>Finish 與 Safe Sequence</summary><div class="term-body"><p><code>Finish[i]</code> 標記 process i 是否可完成；最後全為 true，當時記錄的順序就是 safe sequence（可能不只一條）。</p></div></details>
+            <details class="term"><summary>Safe vs Unsafe</summary><div class="term-body"><p><b>Safe：</b>存在至少一條安全序列。<b>Unsafe：</b>找不到，代表系統有可能 deadlock（不是已死結）。</p></div></details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper" id="banker-lab">
+      <p class="section-kicker">互動實驗 · 可改數字、隨機出題、逐步 Safety</p>
+      <h3>2. Banker 實驗室</h3>
+      <div class="toolbar">
+        <label class="field" for="bankerPreset">載入題庫
+          <select id="bankerPreset">
+            <option value="p0">老師 P0 範例（3 資源）</option>
+            <option value="hw83">HW 8.3（4 資源 ABCD）</option>
+            <option value="hw89a">HW 8.9(a) Available=(0,3,0,1) 不安全</option>
+            <option value="hw89b">HW 8.9(b) Available=(1,0,0,2) 安全</option>
+          </select>
+        </label>
+        <button type="button" class="btn dark" id="btnBankerLoad">載入這題</button>
+        <label class="field" for="bankerRandN">隨機題 process 數
+          <select id="bankerRandN"><option value="5" selected>5（T0–T4）</option><option value="4">4（T0–T3）</option></select>
+        </label>
+        <label class="field" for="bankerRandM">資源種類
+          <select id="bankerRandM"><option value="3" selected>3（A,B,C）</option><option value="4">4（A,B,C,D）</option></select>
+        </label>
+        <button type="button" class="btn primary" id="btnBankerRandomSafe">隨機出題（保證安全）</button>
+        <button type="button" class="btn amber" id="btnBankerRandomUnsafe">隨機出題（可能不安全）</button>
+        <button type="button" class="btn ghost" id="btnBankerReset">重設本頁</button>
+      </div>
+      <div id="bankerStatus" class="feedback" role="status" aria-live="polite">載入中…</div>
+
+      <div class="matrix-scroll" style="margin-top:12px">
+        <div class="table-wrap" style="flex:1 1 100%">
+          <table class="data" id="bankerTable" aria-label="Banker Allocation Max Need 表格"></table>
+        </div>
+      </div>
+      <p class="small muted" id="bankerTableHint">表格可直接改 Allocation 與 Max；Need 依定義是 Max − Allocation。若出現負的 Need，表示輸入不合法（Max 不可小於 Allocation），請修正。</p>
+      <div class="btn-row">
+        <button type="button" class="btn dark" id="btnBankerShowNeed" aria-pressed="false">顯示 Need 欄（先自己減一次再按）</button>
+        <button type="button" class="btn ghost" id="btnBankerApply">套用表格修改並重設關卡</button>
+        <button type="button" class="btn ghost" id="btnBankerRandomNeed">只把 Need 遮回去</button>
+      </div>
+
+      <h4>Safety 闖關：點一位「現在可以做事的 process」</h4>
+      <p class="small">Work 初始 = Available 的副本。你點的 process 必須滿足 <strong>Need ≤ Work</strong>；成功後 Finish 打勾，Work 加上它的 Allocation。點錯會告訴你哪個資源還差多少。</p>
+      <div class="state-chip" id="bankerWorkBox" style="display:inline-block">Work = ?</div>
+      <div class="btn-row" id="bankerFinishBox" aria-live="polite"></div>
+      <div class="choice-grid" id="bankerChoices" aria-label="選擇下一個可完成的 process"></div>
+      <div class="btn-row">
+        <button type="button" class="btn ghost" id="btnBankerAutoSeq">自動完成一步</button>
+        <button type="button" class="btn ghost" id="btnBankerSeqReset">重設 Safety 闖關</button>
+      </div>
+      <div class="seq-chain" id="bankerSeqChain">Safe sequence：（尚未開始）</div>
+      <div class="feedback" id="bankerSeqFeedback" role="status" aria-live="polite">先按上方任一 process 開始。</div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="data" id="bankerTrace">
+          <caption>Safety 逐步表：每一步 Work 怎麼變</caption>
+          <thead><tr><th scope="col">步</th><th scope="col">選中</th><th scope="col">配給前 Work</th><th scope="col">Need</th><th scope="col">Allocation（完成後歸還）</th><th scope="col">配給後 Work</th></tr></thead>
+          <tbody><tr><td colspan="6" class="muted">尚未開始</td></tr></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:24px">資源請求檢查（Resource-Request Algorithm）</h4>
+      <p class="small">選一位 process，輸入它的 Request。系統會依序檢查：① Request ≤ Need？② Request ≤ Available？③ 假裝配給後跑 Safety，safe 才核准，unsafe 要還原。</p>
+      <div class="toolbar">
+        <label class="field" for="bankerReqPid">Request 來自
+          <select id="bankerReqPid"></select>
+        </label>
+        <div id="bankerReqInputs" class="btn-row" style="margin:0"></div>
+        <button type="button" class="btn primary" id="btnBankerCheckReq">檢查這個 Request</button>
+        <button type="button" class="btn ghost" id="btnBankerFillReq">填入本題預設請求</button>
+      </div>
+      <div class="feedback" id="bankerReqFeedback" role="status" aria-live="polite">尚未送出請求。</div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table class="data" id="bankerReqTrace">
+          <caption>試配前後對照</caption>
+          <thead><tr><th scope="col">項目</th><th scope="col">Request 前</th><th scope="col">Request 後（假設核准）</th></tr></thead>
+          <tbody><tr><td colspan="3" class="muted">送出請求後顯示</td></tr></tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="paper">
+      <p class="section-kicker">英文題訓練 · 考卷通常這樣問</p>
+      <h3>3. Banker 英文題卡（先自己算再展開）</h3>
+      <details class="handCard">
+        <summary>英文考題卡：Show that the system is in a safe state / Can the request be granted?</summary>
+        <div class="card-inner">
+          <details class="layer"><summary>考卷原題（English）＋中文翻譯</summary><div class="layer-body">
+            <p class="q-en" lang="en">Consider the following snapshot of a system with five processes T0 through T4 and three resource types A, B, and C. Allocation, Max, and Available are given below. Answer the following questions using the Banker's algorithm. (a) What is the content of the matrix Need? (b) Is the system in a safe state? If so, give a safe sequence. (c) Can T1's request for (1, 0, 2) be granted? Show your work.</p>
+            <p class="q-zh">考慮下列系統快照：五個 process T0–T4、三種資源 A、B、C，Allocation、Max、Available 如下表。用銀行家演算法回答：(a) Need 矩陣內容是什麼？(b) 系統是否在安全狀態？若是，給出一條安全序列。(c) T1 請求 (1,0,2) 可以核准嗎？寫出過程。</p>
+            <p class="q-en small" lang="en">Table: Allocation — T0 (0,1,0), T1 (2,0,0), T2 (3,0,2), T3 (2,1,1), T4 (0,0,2). Max — T0 (7,5,3), T1 (3,2,2), T2 (9,0,2), T3 (2,2,2), T4 (4,3,3). Available = (3,3,2).</p>
+            <p class="q-zh small">表格：Allocation 依序 T0–T4 為 (0,1,0)、(2,0,0)、(3,0,2)、(2,1,1)、(0,0,2)；Max 為 (7,5,3)、(3,2,2)、(9,0,2)、(2,2,2)、(4,3,3)；Available = (3,3,2)。</p>
+            <p class="small muted">考卷常見英文寫法（與老師 P0 範例同型；不同作業題會給不同數字，做法相同）。</p>
+          </div></details>
+          <details class="layer"><summary>英文題幹拆解</summary><div class="layer-body">
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th scope="col">英文片段</th><th scope="col">角色</th><th scope="col">意思／提示</th></tr></thead>
+              <tbody>
+                <tr><td lang="en">Consider the following snapshot of a system ...</td><td>祈使句（Consider＋受詞）</td><td>「考慮下列系統快照」；snapshot＝某一瞬間的 Allocation／Max／Available。</td></tr>
+                <tr><td lang="en">What is the content of the matrix Need?</td><td>問句：What is＋主詞 content</td><td>Need = Max − Allocation，每個元素逐欄相減。</td></tr>
+                <tr><td lang="en">Is the system in a safe state? If so, give a safe sequence.</td><td>be 動詞問句＋條件句</td><td>safe state＝存在安全序列；give a safe sequence 要列出 T 的順序。</td></tr>
+                <tr><td lang="en">Can T1's request for (1, 0, 2) be granted?</td><td>情態助動詞被動問句（be granted）</td><td>grant＝核准；回答 Yes/No 後要跑三步：≤Need、≤Available、試配後 Safety。</td></tr>
+                <tr><td lang="en">Show your work.</td><td>祈使句</td><td>要寫出 Work 更新過程，不是只寫答案。</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small"><strong>關鍵詞：</strong>Banker's algorithm、matrix（矩陣）、Allocation、Max、Need、Available、Work、Finish、safe state、safe sequence、request、grant、maximum claim（最大宣稱，= Max）。</p>
+          </div></details>
+          <details class="layer"><summary>答案先看＋反推詳解</summary><div class="layer-body">
+            <div class="banner"><strong>老師 P0 範例答案</strong>
+              Need：T0 (7,4,3)、T1 (1,2,2)、T2 (6,0,0)、T3 (0,1,1)、T4 (4,3,1)。Safe？是，例如 (T1, T3, T4, T2, T0)。T1 請求 (1,0,2)：Yes，核准後 Available=(2,3,0)、T1 Need=(0,2,0)，仍有安全序列 (T1, T3, T4, T2, T0)。</div>
+            <h4>Work 逐步表（為什麼每一步那樣加）</h4>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th scope="col">步</th><th scope="col">候選</th><th scope="col">配給前 Work</th><th scope="col">Need ≤ Work？</th><th scope="col">配給後 Work = Work + Allocation</th></tr></thead>
+              <tbody>
+                <tr><td>0</td><td>—</td><td>(3,3,2)</td><td>初始 Work = Available 副本</td><td>—</td></tr>
+                <tr><td>1</td><td>T1</td><td>(3,3,2)</td><td>(1,2,2) ≤ (3,3,2) ✓</td><td>(3,3,2) + (2,0,0) = (5,3,2)</td></tr>
+                <tr><td>2</td><td>T3</td><td>(5,3,2)</td><td>(0,1,1) ≤ (5,3,2) ✓</td><td>(5,3,2) + (2,1,1) = (7,4,3)</td></tr>
+                <tr><td>3</td><td>T4</td><td>(7,4,3)</td><td>(4,3,1) ≤ (7,4,3) ✓</td><td>(7,4,3) + (0,0,2) = (7,4,5)</td></tr>
+                <tr><td>4</td><td>T2</td><td>(7,4,5)</td><td>(6,0,0) ≤ (7,4,5) ✓</td><td>(7,4,5) + (3,0,2) = (10,4,7)</td></tr>
+                <tr><td>5</td><td>T0</td><td>(10,4,7)</td><td>(7,4,3) ≤ (10,4,7) ✓</td><td>(10,4,7) + (0,1,0) = (10,5,7)</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small">驗算：最後 Work = (10,5,7) = 全部資源總量（A=10, B=5, C=7），所有 Finish 都 true，所以是所有 process 都能完成後回收的結果。安全序列不只一條，例如 (T1,T3,T4,T2,T0) 或 (T1,T3,T4,T0,T2)。</p>
+            <h4>T1 請求 (1,0,2) 三步</h4>
+            <ol>
+              <li><strong>≤ Need？</strong> (1,0,2) ≤ (1,2,2)：A 1≤1、B 0≤2、C 2≤2 ✓。</li>
+              <li><strong>≤ Available？</strong> (1,0,2) ≤ (3,3,2)：1≤3、0≤3、2≤2 ✓。</li>
+              <li><strong>假裝配給：</strong>Available = (3,3,2) − (1,0,2) = (2,3,0)；T1 Allocation = (2,0,0)+(1,0,2) = (3,0,2)；T1 Need = (1,2,2)−(1,0,2) = (0,2,0)。</li>
+              <li><strong>重跑 Safety：</strong>Work=(2,3,0)。T1 Need (0,2,0) ≤ Work → Work=(2,3,0)+(3,0,2)=(5,3,2)；再接原序列 T3→(7,4,3)、T4→(7,4,5)、T2→(10,4,7)、T0→(10,5,7)。全完成 → safe → <strong>grant</strong>。</li>
+            </ol>
+          </div></details>
+          <details class="layer"><summary>考場英文答案（可直接背）</summary><div class="layer-body">
+            <p class="q-en" lang="en">(a) Need = Max − Allocation. The Need matrix is: T0 = (7, 4, 3), T1 = (1, 2, 2), T2 = (6, 0, 0), T3 = (0, 1, 1), and T4 = (4, 3, 1). (b) Yes, the system is in a safe state. Set Work = Available = (3, 3, 2) and Finish = false for all processes. T1 needs (1, 2, 2) ≤ (3, 3, 2), so T1 can finish and Work becomes (3, 3, 2) + (2, 0, 0) = (5, 3, 2). Then T3 needs (0, 1, 1) ≤ (5, 3, 2), so Work becomes (7, 4, 3). Next T4 needs (4, 3, 1) ≤ (7, 4, 3), so Work becomes (7, 4, 5). Next T2 needs (6, 0, 0) ≤ (7, 4, 5), so Work becomes (10, 4, 7). Finally T0 needs (7, 4, 3) ≤ (10, 4, 7), so Work becomes (10, 5, 7). All processes are finished, so a safe sequence is T1, T3, T4, T2, T0. (c) For T1's request (1, 0, 2), first check Request ≤ Need: (1, 0, 2) ≤ (1, 2, 2) is true. Second, check Request ≤ Available: (1, 0, 2) ≤ (3, 3, 2) is true. Pretend to grant it: Available becomes (2, 3, 0), Allocation of T1 becomes (3, 0, 2), and Need of T1 becomes (0, 2, 0). Running the safety algorithm from Work = (2, 3, 0): T1 can finish and Work becomes (5, 3, 2); then T3, T4, T2, and T0 can finish in the same order as before. Since the resulting state is safe, the request can be granted.</p>
+            <p class="q-zh"><strong>中文導讀：</strong>先寫 Need 五列；Safety 用「Work → 可完成者 → Work + Allocation → 新 Work」一串；Request 一定先寫兩個不等式，再寫試配後的新 Available／Allocation／Need，最後重跑 Safety。</p>
+          </div></details>
+          <details class="layer"><summary>必背（考前 30 秒）</summary><div class="layer-body">
+            <ul>
+              <li><code>Need = Max − Allocation</code>；Safety 的 Work 初始 = Available 副本，完成後 <code>Work += Allocation</code>（不是加 Need）。</li>
+              <li>安全 = 存在順序讓全部 Finish；不安全 = 找不到，可能 deadlock。</li>
+              <li>Request 三步：≤Need、≤Available、暫配後 Safety；不安全要 <code>Available += Request</code>、<code>Allocation −= Request</code>、<code>Need += Request</code> 還原。</li>
+              <li>老師 P0：Need T0–T4 = (7,4,3)(1,2,2)(6,0,0)(0,1,1)(4,3,1)；safe 例 (T1,T3,T4,T2,T0)；T1 請求 (1,0,2) grant。</li>
+            </ul>
+          </div></details>
+        </div>
+      </details>
+    </article>
+  </section>
+
+  <!-- ================= PANEL PAGE REPLACEMENT ================= -->
+  <section role="tabpanel" id="panel-page" aria-labelledby="tab-page" tabindex="0" hidden>
+    <header class="mod-head">
+      <p class="source-line">來源：段考猜題 #8 page replacement、#11 FIFO／LRU／Optimal ｜ HW 10.8、10.9 ｜ ch10</p>
+      <h2>頁面置換：FIFO、LRU、Optimal 真實逐步模擬</h2>
+      <p class="lead">頁面置換（Page Replacement）決定「當所有 page frame 都滿了、又發生 page fault 時，要踢掉哪一頁」。這裡真的實作三種演算法：改參考字串、改 frame 數、按下一步看每一頁進出；還有 Belady 異常曲線與 HW 10.8／10.9 的練習。</p>
+    </header>
+
+    <article class="paper">
+      <p class="section-kicker">先修課 · 名詞與判斷規則</p>
+      <h3>1. Page Replacement 在幹嘛？</h3>
+      <div class="two-col">
+        <div>
+          <div class="banner"><strong>Page fault 流程：</strong>CPU 要的 page 不在記憶體 → 找空 frame；沒有空 frame 就依演算法選一個 victim（犧牲頁）換出去，再把要的 page 載入 frame。<br><strong>Page fault 次數＝每次參考中「該 page 當時不在 frame 裡」的次數。</strong>第一次出現的 page 一定 fault（初始 frames 全空）。Hit（命中）不算 fault。</div>
+          <h4>三種演算法的一句話</h4>
+          <ul>
+            <li><strong>FIFO（First-In, First-Out）：</strong>踢掉最早載入的 page。用一個 queue 記載入順序；hit 不會改變順序。</li>
+            <li><strong>LRU（Least Recently Used）：</strong>踢掉最久沒被使用的 page。每次 hit 或 fault 都要更新該 page 的 last-used 時間；選 last-used 最小者。</li>
+            <li><strong>Optimal／OPT（最佳置換）：</strong>踢掉「未來最久才用到」或以後不再用的 page。需要先看到未來參考字串，是理論上界（貝拉迪發現的演算法），現實不可實作。</li>
+          </ul>
+          <h4>Belady 異常（Belady's Anomaly）</h4>
+          <p>一般直覺：frame 越多，page fault 應越少。但 <strong>FIFO 不具備 stack property（stack algorithm）</strong>，可能出現 frame 增加、page fault 反而增加的現象。經典反例：<code>1,2,3,4,1,2,5,1,2,3,4,5</code>，3 frames → 9 faults，4 frames → 10 faults。LRU 與 OPT 是 stack algorithms，不會有 Belady 異常。</p>
+        </div>
+        <div>
+          <h4>名詞小卡（由來＋本頁角色）</h4>
+          <div class="term-grid" style="grid-template-columns:1fr">
+            <details class="term" open><summary>Page 與 Frame（頁與頁框）</summary><div class="term-body"><p><b>Page：</b>虛擬記憶體中固定大小的區塊（邏輯）。<b>Frame：</b>實體記憶體中同樣大小的格子。Page 載入 Frame，page table 記錄對應。</p></div></details>
+            <details class="term"><summary>Page fault／Hit</summary><div class="term-body"><p><b>Page fault：</b>要的 page 不在實體記憶體（不在任何 frame）。<b>Hit：</b>已在 frame 中，直接讀取，不增加 fault。</p></div></details>
+            <details class="term"><summary>Victim／Dirty bit</summary><div class="term-body"><p><b>Victim：</b>被置換出去的犧牲頁。<b>Dirty bit：</b>被修改過的 page 換出前要先寫回磁碟（這頁置換不計 write-back，只數 fault）。</p></div></details>
+            <details class="term"><summary>FIFO（先進先出）</summary><div class="term-body"><p><span class="term-en">First-In, First-Out</span> 最早載入的 page 先被踢掉。只看「進入時間」，不看使用頻率；hit 不重排 queue。</p><div class="origin">由來：排隊概念，first in first out。</div></div></details>
+            <details class="term"><summary>LRU（最近最少使用）</summary><div class="term-body"><p><span class="term-en">Least Recently Used</span> 選「最久沒有被存取」的那頁。實作可用時間戳記或 stack：每次存取把該 page 移到最頂端。</p><div class="origin">由來：recency＝最近；least recently used＝最不最近被用。</div></div></details>
+            <details class="term"><summary>Optimal／OPT（最佳置換）</summary><div class="term-body"><p><span class="term-en">Optimal page replacement</span> 踢掉「未來最久不會用到」的頁；永遠給出最少 page fault，但需要未來資訊，只能用來當 benchmark。</p><div class="origin">由來：optimal＝最佳；由 Belady 提出，又稱 Belady's algorithm。它與 Belady 異常同名但相反：它是 stack algorithm，不會異常。</div></div></details>
+            <details class="term"><summary>Belady's Anomaly</summary><div class="term-body"><p>FIFO 在 frame 數增加時 page fault 反而上升的反直覺現象。反例 <code>1,2,3,4,1,2,5,1,2,3,4,5</code>：3 frames=9、4 frames=10。</p><div class="origin">由來：由 László Bélády 等人於 1969 研究虛擬記憶體時發現。</div></div></details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper" id="pr-lab">
+      <p class="section-kicker">互動實驗 · 真實演算法逐步表</p>
+      <h3>2. 頁面置換實驗室</h3>
+      <div class="preset-row" aria-label="題庫預設">
+        <button type="button" class="btn ghost" data-pr-preset="slide">簡報經典字串（3 frames：FIFO 15／LRU 12／OPT 9）</button>
+        <button type="button" class="btn ghost" data-pr-preset="hw108">HW 10.8（比較 1–7 frames）</button>
+        <button type="button" class="btn ghost" data-pr-preset="hw109">HW 10.9（3 frames：FIFO 17／LRU 18／OPT 13）</button>
+        <button type="button" class="btn ghost" data-pr-preset="belady">Belady 反例（FIFO：3 frames 9／4 frames 10）</button>
+      </div>
+      <div class="toolbar">
+        <label class="field" for="prFrames">Frame 數
+          <select id="prFrames">
+            <option value="1">1</option><option value="2">2</option><option value="3" selected>3</option>
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option>
+          </select>
+        </label>
+        <label class="field ref-input" for="prRef" style="flex:1 1 360px">參考字串（用逗號或空白分隔）
+          <input type="text" id="prRef" value="7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1" inputmode="text" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="btn-row" style="margin:0">
+          <button type="button" class="btn primary" id="btnPrApply">套用並重設</button>
+          <button type="button" class="btn dark" id="btnPrRandom">隨機出題</button>
+        </div>
+      </div>
+      <div class="toolbar" aria-label="演算法開關">
+        <label><input type="checkbox" id="prAlgoFifo" checked> FIFO</label>
+        <label><input type="checkbox" id="prAlgoLru" checked> LRU</label>
+        <label><input type="checkbox" id="prAlgoOpt" checked> Optimal</label>
+        <span class="muted small" style="margin-left:auto">目前只顯示勾選的演算法</span>
+      </div>
+      <div class="feedback" id="prStatus" role="status" aria-live="polite">載入中…</div>
+      <div class="btn-row">
+        <button type="button" class="btn dark" id="btnPrPrev">上一步</button>
+        <button type="button" class="btn primary" id="btnPrNext">下一步</button>
+        <button type="button" class="btn" id="btnPrAuto" aria-pressed="false">自動播放</button>
+        <button type="button" class="btn ghost" id="btnPrAll">全部展開</button>
+        <button type="button" class="btn ghost" id="btnPrReset">重設步數</button>
+        <span class="step-readout" id="prStepReadout">步驟 0 / 0</span>
+      </div>
+      <p class="small muted">每一列代表處理一個參考頁：紅色刪除線＝被踢掉的 victim；綠底＝剛載入的新頁。總 page fault 數放在「先自己算再看」的摺疊裡，避免偷看。</p>
+      <div class="algo-grid" id="prCards"></div>
+
+      <h4 style="margin-top:24px">Belady 異常檢查：同一字串跑 1–7 frames 的總 fault 數</h4>
+      <p class="small">這張表與折線圖是用目前的參考字串即時重算的。若 FIFO 線在某段上升，就是 Belady 異常；LRU／OPT 只會下降或不變。</p>
+      <div class="table-wrap" style="max-width:760px">
+        <table class="data" id="beladyTable">
+          <caption>各 frame 數的總 page fault 數</caption>
+          <thead><tr><th scope="col">Frames</th><th scope="col">FIFO</th><th scope="col">LRU</th><th scope="col">Optimal</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <svg id="beladyChart" viewBox="0 0 640 260" role="img" aria-labelledby="beladyTitle beladyDesc">
+        <title id="beladyTitle">Belady 異常折線圖</title>
+        <desc id="beladyDesc">橫軸為 frame 數 1 到 7，縱軸為總 page fault 數；FIFO、LRU、Optimal 三條線即時由目前參考字串計算。</desc>
+      </svg>
+    </article>
+
+    <article class="paper">
+      <p class="section-kicker">英文題訓練 · HW 10.8 原題</p>
+      <h3>3. 英文考題卡：How many page faults would occur ...?</h3>
+      <details class="handCard">
+        <summary>英文考題卡：HW 10.8（LRU／FIFO／Optimal，1–7 frames）</summary>
+        <div class="card-inner">
+          <details class="layer"><summary>考卷原題（English）＋中文翻譯</summary><div class="layer-body">
+            <p class="q-en" lang="en">Consider the following page reference string: 1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6. How many page faults would occur for the following replacement algorithms, assuming one, two, three, four, five, six, or seven frames? Remember all frames are initially empty, so your first unique pages will all cost one fault each. LRU replacement; FIFO replacement; Optimal replacement.</p>
+            <p class="q-zh">考慮下列頁面參考字串：1, 2, 3, 4, 2, 1, 5, 6, 2, 1, 2, 3, 7, 6, 3, 2, 1, 2, 3, 6。假設有 1、2、3、4、5、6、7 個 frame，分別使用下列置換演算法會發生多少次 page fault？記得所有 frames 初始為空，所以前幾個不重複的 page 每個都會造成一次 fault。請回答：LRU、FIFO、Optimal。</p>
+            <p class="small muted">原題出自 10 版課後習題 10.8（Homework 6）。</p>
+          </div></details>
+          <details class="layer"><summary>英文題幹拆解</summary><div class="layer-body">
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th scope="col">英文片段</th><th scope="col">角色</th><th scope="col">意思／提示</th></tr></thead>
+              <tbody>
+                <tr><td lang="en">Consider the following page reference string: ...</td><td>祈使句（Consider＋受詞）</td><td>參考字串是一連串 page 編號，依序被 CPU 存取。</td></tr>
+                <tr><td lang="en">How many page faults would occur for the following replacement algorithms ...?</td><td>問句：How many＋主詞 page faults＋動詞 occur</td><td>要的是「次數」；for algorithms 表示每個演算法各自算一組。</td></tr>
+                <tr><td lang="en">assuming one, two, three, four, five, six, or seven frames?</td><td>分詞構句（assuming＝假設）</td><td>每個演算法要算 7 個 frame 數的答案，共 21 個數字。</td></tr>
+                <tr><td lang="en">Remember all frames are initially empty, so your first unique pages will all cost one fault each.</td><td>祈使句 Remember＋子句</td><td>初始空 frame，第一次看到該 page 一定是 fault。</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small"><strong>關鍵詞：</strong>page reference string（頁面參考字串）、page fault（頁錯誤）、frame（頁框）、replacement algorithm（置換演算法）、initially empty（初始為空）、unique page（不重複的頁）。</p>
+          </div></details>
+          <details class="layer"><summary>答案先看＋反推詳解</summary><div class="layer-body">
+            <div class="banner"><strong>HW 10.8 答案表（frames 1→7）</strong><br>LRU：20, 18, 15, 10, 8, 7, 7<br>FIFO：20, 18, 16, 14, 10, 10, 7<br>Optimal：20, 15, 11, 8, 7, 7, 7</div>
+            <p><strong>怎麼自己推：</strong>把參考字串抄成 20 欄，每個 frame 數欄位手畫 7 個格子。看到 page：在格子裡就 hit，不動；不在就 fault，空格直接放，滿了就依規則挑 victim。FIFO 要另外記每頁「進入次序」；LRU 要記「上次被用的先後」；Optimal 要往後看哪頁最晚再出現。</p>
+            <p class="small"><strong>驗算小技巧：</strong>frames=1 三種演算法都一樣是 20（每頁都 fault）。frames=7 時，字串只有 7 種不同 page（1,2,3,4,5,6,7），所以三種都是 7。LRU 與 OPT 是 stack algorithms，數列必單調不增；FIFO 從 5→6 都是 10，沒有在這題上升。</p>
+            <p class="small"><strong>HW 10.9 對照：</strong>參考字串 <code>7,2,3,1,2,5,3,4,6,7,7,1,0,5,4,6,2,3,0,1</code>，3 frames：FIFO = 17、LRU = 18、OPT = 13。注意這題 LRU（18）比 FIFO（17）多，是實際考點；按上方「HW 10.9」預設可逐步看。</p>
+          </div></details>
+          <details class="layer"><summary>考場英文答案（可直接背）</summary><div class="layer-body">
+            <p class="q-en" lang="en">We simulate each algorithm with one through seven frames, starting with all frames empty. For LRU replacement, the numbers of page faults for 1, 2, 3, 4, 5, 6, and 7 frames are 20, 18, 15, 10, 8, 7, and 7. For FIFO replacement, the numbers are 20, 18, 16, 14, 10, 10, and 7. For Optimal replacement, the numbers are 20, 15, 11, 8, 7, 7, and 7. With one frame every reference faults, so all three algorithms give 20 faults. With seven frames the reference string has only seven distinct pages, so all three algorithms give 7 faults. LRU and Optimal never increase when more frames are added, but FIFO is not a stack algorithm and can suffer from Belady's anomaly in general.</p>
+            <p class="q-zh"><strong>中文導讀：</strong>先聲明初始空 frame，再依 LRU→FIFO→Optimal 各列 7 個數字；補「1 frame = 20、7 frames = 7」當驗算，最後提 Belady 當加分。</p>
+          </div></details>
+          <details class="layer"><summary>必背（考前 30 秒）</summary><div class="layer-body">
+            <ul>
+              <li>FIFO 看「進入時間」（hit 不重排）；LRU 看「上次使用時間」（hit 要更新）；OPT 看「未來下次使用」（最遠者先踢）。</li>
+              <li>Page fault＝該 page 不在任何 frame；初始空 → 首次必 fault。</li>
+              <li>HW 10.8：LRU 20,18,15,10,8,7,7；FIFO 20,18,16,14,10,10,7；OPT 20,15,11,8,7,7,7。</li>
+              <li>Belady 異常只發生在 FIFO；反例 <code>1,2,3,4,1,2,5,1,2,3,4,5</code>：3 frames=9、4 frames=10。</li>
+            </ul>
+          </div></details>
+        </div>
+      </details>
+    </article>
+  </section>
+  <!-- ================= PANEL EAT / TLB ================= -->
+  <section role="tabpanel" id="panel-tlb" aria-labelledby="tab-tlb" tabindex="0" hidden>
+    <header class="mod-head">
+      <p class="source-line">來源：段考猜題 #2 EAT／TLB、#4 page 與硬體支援 ｜ HW 9.25 ｜ 老師 P1 PTBR／PTLR／TLB／ASID | ch9</p>
+      <h2>EAT 與 TLB：每一次記憶體存取到底花多久？</h2>
+      <p class="lead">TLB（Translation Lookaside Buffer）是 CPU 裡的小型硬體快取，專門記住最近用過的 page table 項目。這個模組把課本公式 <code>EAT = ε + m(2 − h)</code> 拆成每一步，讓你改 ε、m、hit ratio 即時看結果，並用路徑圖模擬一次 TLB hit／miss。</p>
+    </header>
+
+    <article class="paper">
+      <p class="section-kicker">先修課 · 名詞由來與硬體流程</p>
+      <h3>1. TLB、page table 與 EAT 是什麼？</h3>
+      <div class="two-col">
+        <div>
+          <div class="banner"><strong>一句話：</strong>paging 把邏輯位址轉成實體位址要查 page table；page table 在記憶體，查一次要多花一次記憶體存取，所以 CPU 用 TLB 快取常用項目。TLB 命中就只花 1 次記憶體存取；TLB 未命中要查 page table（第 1 次記憶體）再存取資料（第 2 次記憶體）。</div>
+          <h4>沒有 TLB 的 paged memory reference（HW 9.25 a）</h4>
+          <p>每次存取都要先查 page table 再讀資料：<code>m + m = 2m</code>。若 m = 50 ns，答案 = 100 ns。</p>
+          <h4>有 TLB 的位址轉換流程</h4>
+          <ol>
+            <li>CPU 產生邏輯位址，MMU 先查 TLB（時間 ε）。</li>
+            <li><strong>TLB hit（機率 h）：</strong>直接得到 frame number → 存取實體記憶體（時間 m）。總時間 = ε + m。</li>
+            <li><strong>TLB miss（機率 1 − h）：</strong>到記憶體查 page table（時間 m）取得 frame → 再存取實體記憶體（時間 m）。總時間 = ε + m + m = ε + 2m。</li>
+            <li><strong>有效記憶體存取時間（EAT）：</strong>加權平均 <code>EAT = h(ε + m) + (1 − h)(ε + 2m) = ε + m(2 − h)</code>。</li>
+          </ol>
+          <p class="small muted">注意：本課公式把 TLB 查詢時間 ε 计入每一次存取（含 miss）。有些版本假設 miss 不花 ε，會得到不同數字；HW 9.25 依本課慣例 ε=2 計入 miss → 64.5 ns。</p>
+        </div>
+        <div>
+          <h4>名詞小卡（由來＋本頁角色）</h4>
+          <div class="term-grid" style="grid-template-columns:1fr">
+            <details class="term" open><summary>TLB（Translation Lookaside Buffer）</summary><div class="term-body">
+              <p><span class="term-en">translation＝位址轉換；lookaside＝旁置、旁看</span> CPU／MMU 內部的硬體快取，存最近用過的 page table entries（VPN → frame number）。</p>
+              <div class="origin">由來：lookaside buffer 原指 CPU 旁的一個小緩衝區，讓位址轉換不用每次主記憶體；TLB 命中等於「轉換旁路」找到，miss 才去記憶體查頁表。中文常譯「轉換旁看緩衝區／快取記憶體」。</div>
+              <p><strong>本題角色：</strong>HW 9.25 中 TLB 命中率 75%、查 TLB 花 2 ns。</p>
+            </div></details>
+            <details class="term"><summary>Page table（頁表）</summary><div class="term-body"><p>每個 process 一張，記錄 page 編號 → frame 編號。頁表本身存在主記憶體（paging system with the page table stored in memory）。</p></div></details>
+            <details class="term"><summary>PTBR（Page-Table Base Register）</summary><div class="term-body"><p>CPU 內暫存器，指向「目前 process 的 page table 在記憶體哪裡」。系統只有一個 PTBR，context switch 要換它。</p><div class="origin">Page Table Base Register＝頁表基址暫存器。</div></div></details>
+            <details class="term"><summary>PTLR（Page-Table Length Register）</summary><div class="term-body"><p>記錄目前 page table 有多大（頁表長度），避免邏輯位址超出合法範圍。與 PTBR 搭配做位址檢查。</p><div class="origin">Page Table Length Register＝頁表長度暫存器。</div></div></details>
+            <details class="term"><summary>MMU（Memory Management Unit）</summary><div class="term-body"><p>硬體單元，負責把邏輯位址轉成實體位址，內含 TLB 與位移位址檢查。</p></div></details>
+            <details class="term"><summary>Hit ratio h（命中率）</summary><div class="term-body"><p>所有 TLB 查詢中命中比例，0–1（或 0–100%）。h 越接近 1，EAT 越接近 ε + m；h=0 時 EAT=ε+2m。</p></div></details>
+            <details class="term"><summary>EAT（Effective Access Time）</summary><div class="term-body"><p>有效記憶體存取時間＝加權平均所有可能路徑的存取時間。HW 9.25 b 答案 64.5 ns。</p><div class="origin">effective＝有效的（考慮 hit／miss 混合後的等效值）。</div></div></details>
+            <details class="term"><summary>ASID（Address-Space Identifier）</summary><div class="term-body"><p>TLB 每個項目加上 ASID 標記「這是哪個 process 的位址空間」，context switch 時不必整個清空 TLB，只要比對 ASID。</p><div class="origin">由來：Address-Space ID。沒有 ASID 時，換 process 要 flush TLB，避免用到前一 process 的轉換。</div></div></details>
+            <details class="term"><summary>Locality of reference／TLB flush</summary><div class="term-body"><p><b>Locality：</b>程式傾向重複存取最近用過的頁，所以 TLB 命中率高。<b>TLB flush：</b>清空 TLB；context switch 時若無 ASID 就要 flush 防止位址空間污染。</p></div></details>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper" id="tlb-lab">
+      <p class="section-kicker">互動實驗 · 改數字看 EAT 怎麼變</p>
+      <h3>2. EAT 計算機與 TLB 路徑模擬</h3>
+      <div class="btn-row" aria-label="常用情境">
+        <button type="button" class="btn ghost" data-eat-preset="hw925">HW 9.25：ε=2, m=50, h=75%</button>
+        <button type="button" class="btn ghost" data-eat-preset="slide80">簡報：ε≈0, m=10, h=80%</button>
+        <button type="button" class="btn ghost" data-eat-preset="slide99">簡報：ε≈0, m=10, h=99%</button>
+        <button type="button" class="btn ghost" data-eat-preset="slow">低命中率：ε=5, m=100, h=10%</button>
+      </div>
+      <div class="eat-layout">
+        <div class="controls-box">
+          <div class="control-line">
+            <label for="eatEps">TLB 查詢時間 ε</label>
+            <input type="range" id="eatEps" min="0" max="20" step="0.5" value="2">
+            <output id="eatEpsOut" for="eatEps">2 ns</output>
+          </div>
+          <div class="control-line">
+            <label for="eatMem">記憶體存取時間 m</label>
+            <input type="range" id="eatMem" min="1" max="200" step="1" value="50">
+            <output id="eatMemOut" for="eatMem">50 ns</output>
+          </div>
+          <div class="control-line">
+            <label for="eatHit">TLB 命中率 h</label>
+            <input type="range" id="eatHit" min="0" max="100" step="0.5" value="75">
+            <output id="eatHitOut" for="eatHit">75%</output>
+          </div>
+          <p class="small muted" style="margin:8px 0 0">拉動滑桿即時重算；也可直接修改數值？滑桿以 0.5 為單位，已涵蓋常見考試數字。按上方「HW 9.25」還原原題。</p>
+          <div class="btn-row">
+            <button type="button" class="btn primary" id="btnEatSimHit">模擬一次 TLB Hit</button>
+            <button type="button" class="btn amber" id="btnEatSimMiss">模擬一次 TLB Miss</button>
+          </div>
+          <div class="sim-badge" id="eatSimBadge" role="status" aria-live="polite">按上方按鈕，看 hit／miss 走哪條路。</div>
+        </div>
+        <div class="svg-scroll">
+          <svg class="eat-flow" id="eatFlow" viewBox="0 0 640 310" role="img" aria-labelledby="eatFlowTitle eatFlowDesc">
+            <title id="eatFlowTitle">TLB 位址轉換流程圖</title>
+            <desc id="eatFlowDesc">CPU 產生位址先查 TLB（花 epsilon）。Hit 直接到實體記憶體（m）；Miss 先查記憶體中的 page table（m），再存取實體記憶體（m）。</desc>
+            <defs>
+              <marker id="eatArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7d9188"/></marker>
+              <marker id="eatArrowActive" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0e625b"/></marker>
+            </defs>
+            <path id="e0" class="edge" d="M110,120 L150,120" marker-end="url(#eatArrow)"/>
+            <text x="130" y="110" text-anchor="middle" class="edge-label">ε</text>
+            <path id="eHit" class="edge hit" d="M260,120 L340,120" marker-end="url(#eatArrow)"/>
+            <text x="300" y="108" text-anchor="middle" class="branch-hit">hit：m</text>
+            <path id="eMiss" class="edge miss" d="M205,145 L205,235" marker-end="url(#eatArrow)"/>
+            <text x="222" y="192" class="branch-miss">miss（先查頁表）</text>
+            <path id="ePt" class="edge miss" d="M295,259 L405,259 L405,145" marker-end="url(#eatArrow)"/>
+            <text x="352" y="278" text-anchor="middle" class="branch-miss">頁表在記憶體：m</text>
+            <path id="eMem" class="edge" d="M470,120 L530,120" marker-end="url(#eatArrow)"/>
+            <text x="500" y="108" text-anchor="middle" class="edge-label">m</text>
+            <g id="nCpu" class="node"><rect x="20" y="95" width="90" height="50" rx="4"/><text x="65" y="118">CPU</text><text x="65" y="134" font-size="10">邏輯位址</text></g>
+            <g id="nTlb" class="node"><rect x="150" y="95" width="110" height="50" rx="4"/><text x="205" y="115">TLB</text><text x="205" y="131" font-size="10">轉換快取（ε）</text></g>
+            <g id="nPT" class="node"><rect x="165" y="235" width="130" height="48" rx="4"/><text x="230" y="255">Page table</text><text x="230" y="271" font-size="10">在記憶體（m）</text></g>
+            <g id="nMem" class="node"><rect x="340" y="95" width="130" height="50" rx="4"/><text x="405" y="115">Physical memory</text><text x="405" y="131" font-size="10">資料所在 frame（m）</text></g>
+            <g id="nData" class="node"><rect x="530" y="95" width="90" height="50" rx="4"/><text x="575" y="118">Data</text><text x="575" y="134" font-size="10">讀到／寫入</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="formula-box" id="eatFormula" aria-live="polite"></div>
+      <div class="step-calc" id="eatSteps" aria-live="polite"></div>
+      <div class="feedback ok" id="eatSummary" style="margin-top:12px"></div>
+    </article>
+
+    <article class="paper">
+      <p class="section-kicker">英文題訓練 · HW 9.25 原題</p>
+      <h3>3. 英文考題卡：Effective memory reference time</h3>
+      <details class="handCard">
+        <summary>英文考題卡：HW 9.25（TLB 與 EAT）</summary>
+        <div class="card-inner">
+          <details class="layer"><summary>考卷原題（English）＋中文翻譯</summary><div class="layer-body">
+            <p class="q-en" lang="en">Consider a paging system with the page table stored in memory. a. If a memory reference takes 50 nanoseconds, how long does a paged memory reference take? b. If we add TLBs, and if 75 percent of all page-table references are found in the TLBs, what is the effective memory reference time? (Assume that finding a page-table entry in the TLBs takes 2 nanoseconds, if the entry is present.)</p>
+            <p class="q-zh">考慮一個 page table 存在記憶體中的 paging 系統。a. 如果一次記憶體參考花 50 奈秒，一次「paged memory reference」要花多久？b. 如果我們加入 TLB，且所有 page-table reference 中有 75% 可在 TLB 找到，有效記憶體參考時間是多少？（假設在 TLB 中找到一個 page-table entry 要花 2 奈秒，前提是該 entry 存在。）</p>
+            <p class="small muted">原題出自 10 版課後習題 9.25（Homework 5）。</p>
+          </div></details>
+          <details class="layer"><summary>英文題幹拆解</summary><div class="layer-body">
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th scope="col">英文片段</th><th scope="col">角色</th><th scope="col">意思／提示</th></tr></thead>
+              <tbody>
+                <tr><td lang="en">Consider a paging system with the page table stored in memory.</td><td>祈使句（Consider＋受詞 system＋with 修飾）</td><td>page table 在記憶體 → 查頁表本身也要一次記憶體存取。paging system＝分頁系統。</td></tr>
+                <tr><td lang="en">If a memory reference takes 50 nanoseconds, how long does a paged memory reference take?</td><td>條件句＋問句（how long＋do 助動詞）</td><td>名詞片語 a paged memory reference＝一次「分頁式」記憶體存取，要查頁表＋讀資料。</td></tr>
+                <tr><td lang="en">If we add TLBs, and if 75 percent of all page-table references are found in the TLBs, ...</td><td>條件句（and 連接兩個 if）</td><td>75 percent = hit ratio h = 0.75；found in TLBs＝命中。</td></tr>
+                <tr><td lang="en">what is the effective memory reference time?</td><td>問句：what is＋主詞 effective memory reference time</td><td>要算 EAT＝hit 時間 × h + miss 時間 × (1−h)。</td></tr>
+                <tr><td lang="en">(Assume that finding a page-table entry in the TLBs takes 2 nanoseconds, if the entry is present.)</td><td>祈使句 Assume＋that 子句</td><td>找到 TLB 項目要 2 ns（ε=2）；if the entry is present＝只在 hit 時？本課題解慣例把 2 ns 也計入 miss 路徑。</td></tr>
+              </tbody>
+            </table></div>
+            <p class="small"><strong>關鍵詞：</strong>paging system、page table、memory reference、nanosecond（奈秒，ns）、TLB、page-table entry、effective memory reference time、hit/miss、assume。</p>
+          </div></details>
+          <details class="layer"><summary>答案先看＋反推詳解</summary><div class="layer-body">
+            <div class="banner"><strong>答案：a. 100 ns　b. 64.5 ns</strong></div>
+            <h4>a. 沒有 TLB：為什麼是 100 ns</h4>
+            <ol>
+              <li>邏輯位址要先查 page table，page table 在記憶體 → 第 1 次記憶體存取 50 ns。</li>
+              <li>拿到 frame number 後，讀真正要的資料 → 第 2 次記憶體存取 50 ns。</li>
+              <li>合計 50 + 50 = <strong>100 ns</strong>。這就是沒有 TLB 時 paged memory reference 的 2m。</li>
+            </ol>
+            <h4>b. 有 TLB：每個中間量從哪來</h4>
+            <div class="table-wrap"><table class="data">
+              <thead><tr><th scope="col">量</th><th scope="col">數值來源</th><th scope="col">計算</th></tr></thead>
+              <tbody>
+                <tr><td>ε</td><td>題目 Assume：TLB 找 entry 要 2 ns</td><td>2 ns</td></tr>
+                <tr><td>m</td><td>題目：memory reference takes 50 ns</td><td>50 ns</td></tr>
+                <tr><td>h</td><td>題目：75 percent found in TLBs</td><td>0.75</td></tr>
+                <tr><td>hit 時間</td><td>TLB 查詢 ε + 讀資料一次 m</td><td>2 + 50 = 52 ns</td></tr>
+                <tr><td>miss 時間</td><td>TLB 查詢 ε + 查頁表 m + 讀資料 m</td><td>2 + 50 + 50 = 102 ns</td></tr>
+                <tr><td>EAT</td><td>h × hit + (1−h) × miss</td><td>0.75 × 52 + 0.25 × 102 = 39 + 25.5 = <strong>64.5 ns</strong></td></tr>
+                <tr><td>等價公式驗算</td><td>ε + m(2 − h)</td><td>2 + 50 × (2 − 0.75) = 2 + 50 × 1.25 = <strong>64.5 ns</strong></td></tr>
+              </tbody>
+            </table></div>
+            <p class="small"><strong>常見誤算：</strong>把 hit 算成 50 ns（忘記加 TLB 查詢 2 ns）或把 miss 算成 100 ns（忘記加 2 ns）→ 會得到 62.5 或 64 ns。依本課公式與 HW 9.25 標準答案以 64.5 ns 為準。若 h=1，EAT=52 ns（只比無 TLB 的 100 ns 少快一半，但仍需一次 TLB 查詢）；若 h=0，EAT=102 ns。</p>
+          </div></details>
+          <details class="layer"><summary>考場英文答案（可直接背）</summary><div class="layer-body">
+            <p class="q-en" lang="en">a. Without a TLB, a paged memory reference requires two memory accesses: one to read the page table entry and one to access the actual data. Therefore it takes 50 + 50 = 100 nanoseconds. b. With a TLB, ε = 2 ns, m = 50 ns, and the hit ratio h = 0.75. On a TLB hit, the time is ε + m = 2 + 50 = 52 ns. On a TLB miss, the system must read the page table in memory and then access the data, so the time is ε + m + m = 2 + 50 + 50 = 102 ns. The effective memory reference time is EAT = h(ε + m) + (1 − h)(ε + 2m) = 0.75 × 52 + 0.25 × 102 = 39 + 25.5 = 64.5 ns. Equivalently, EAT = ε + m(2 − h) = 2 + 50 × (2 − 0.75) = 64.5 ns.</p>
+            <p class="q-zh"><strong>中文導讀：</strong>a 先寫「two memory accesses」再算 100 ns；b 先列 ε、m、h 三個已知，再算 hit 52、miss 102，最後加權 64.5，並用 ε + m(2−h) 驗算。</p>
+          </div></details>
+          <details class="layer"><summary>必背（考前 30 秒）</summary><div class="layer-body">
+            <ul>
+              <li>無 TLB：<code>2m</code>；HW 9.25 a：<code>2 × 50 = 100 ns</code>。</li>
+              <li>TLB hit：<code>ε + m</code>；miss：<code>ε + 2m</code>。</li>
+              <li><code>EAT = h(ε + m) + (1 − h)(ε + 2m) = ε + m(2 − h)</code>。</li>
+              <li>HW 9.25 b：<code>0.75×52 + 0.25×102 = 64.5 ns</code>。</li>
+              <li>名詞：TLB＝Translation Lookaside Buffer；PTBR＝page-table base register；PTLR＝page-table length register；ASID＝address-space identifier（避免 context switch 清 TLB）。</li>
+            </ul>
+          </div></details>
+        </div>
+      </details>
+    </article>
+  </section>
+  </main>
+</div>
+<footer>
+  <p>製作：OS 期末複習專案 · 2026-12-15 · 單一離線 HTML，無外部字型／CDN／伺服器。所有模擬器皆即時計算，非硬編碼答案。</p>
+  <p class="small">操作提示：分頁可用滑鼠或鍵盤左右鍵切換；表格可左右捲動；名詞小卡與解答層皆可折疊。</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function fmt(n) { if (!isFinite(n)) return '∞'; var r = Math.round(n * 1000) / 1000; return String(r); }
+  function vecStr(v) { return '(' + v.map(fmt).join(', ') + ')'; }
+  function randInt(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function clone2d(a) { return a.map(function (r) { return r.slice(); }); }
+
+  /* ============ TABS ============ */
+  var tabs = $$('[role="tab"]');
+  var panelFor = function (tab) { return $(tab.id.replace(/^tab-/, 'panel-')); };
+  function selectTab(idx, focus) {
+    tabs.forEach(function (t, i) {
+      var sel = i === idx;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.tabIndex = sel ? 0 : -1;
+      var p = panelFor(t);
+      if (p) p.hidden = !sel;
+    });
+    if (focus) tabs[idx].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selectTab(i, false); });
+    t.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next !== null) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+  selectTab(0, false);
+
+  /* ============================================================
+     DINING PHILOSOPHERS / MONITOR
+     ============================================================ */
+  var D = {
+    mode: 'monitor',
+    state: ['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING'],
+    waiting: [false, false, false, false, false],
+    dState: ['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING'],
+    dChop: [null, null, null, null, null],
+    deadPhase: 0,
+    deadlockDetected: false,
+    log: [],
+    logN: 0,
+    autoTimer: null,
+    lastAction: '尚未執行動作'
+  };
+  var D_SHORT = { THINKING: 'THINK', HUNGRY: 'HUNGRY', EATING: 'EAT', WAITING: 'WAIT', HOLD_L: 'HOLD L', WAIT_R: 'WAIT R', WAIT_L: 'WAIT L' };
+  var D_FILL = { THINKING: '#d5ddd7', HUNGRY: '#f2c97d', EATING: '#7fc7bb', WAITING: '#e9a7a0', HOLD_L: '#f2c97d', WAIT_R: '#e9a7a0', WAIT_L: '#e9a7a0' };
+  var diningSvg = $('diningSvg');
+
+  function dLog(text) {
+    D.logN += 1;
+    D.log.unshift({ n: D.logN, text: text });
+    if (D.log.length > 160) D.log.length = 160;
+  }
+  function dHl() {
+    var keys = Array.prototype.slice.call(arguments);
+    $$('#monitorCode .cl').forEach(function (el) {
+      el.classList.toggle('active', keys.indexOf(el.getAttribute('data-line')) !== -1);
+    });
+  }
+  function dStatus(text) { $('diningStatus').textContent = text; }
+
+  function monitorTest(i, fromPickup) {
+    dHl('test', 'testcond');
+    var l = (i + 4) % 5, r = (i + 1) % 5;
+    if (D.state[l] !== 'EATING' && D.state[r] !== 'EATING' && D.state[i] === 'HUNGRY') {
+      var wasWaiting = D.waiting[i];
+      D.state[i] = 'EATING';
+      D.waiting[i] = false;
+      dHl('eat', 'signal');
+      dLog('test(' + i + ')：鄰居 P' + l + '=' + D.state[l] + '、P' + r + '=' + D.state[r] + ' 都不在 EATING，且 P' + i + ' 是 HUNGRY → state[' + i + ']=EATING，self[' + i + '].signal()' + (wasWaiting ? '（叫醒正在 self[' + i + '] wait 的 P' + i + '）' : '') + '。');
+      return true;
+    }
+    var why = [];
+    if (D.state[l] === 'EATING') why.push('左鄰 P' + l + ' 正在 EATING');
+    if (D.state[r] === 'EATING') why.push('右鄰 P' + r + ' 正在 EATING');
+    if (!fromPickup && D.state[i] !== 'HUNGRY') why.push('P' + i + ' 目前是 ' + D.state[i] + '，不是 HUNGRY');
+    if (!fromPickup) {
+      dLog('test(' + i + ')：條件不成立（' + (why.length ? why.join('、') : '條件不足') + '）→ 不叫醒 P' + i + '。');
+    } else if (why.length) {
+      dLog('test(' + i + ')：條件不成立，因為' + why.join('、') + '。');
+    }
+    return false;
+  }
+
+  function monitorAct(p) {
+    var s = D.state[p];
+    if (s === 'THINKING') {
+      dHl('pickup', 'hungry');
+      D.state[p] = 'HUNGRY';
+      dLog('P' + p + ' 餓了：呼叫 pickup(' + p + ') → state[' + p + '] = HUNGRY。');
+      var ok = monitorTest(p, true);
+      if (!ok) {
+        D.waiting[p] = true;
+        dHl('waitcheck', 'wait');
+        dLog('state[' + p + '] != EATING → self[' + p + '].wait()：P' + p + ' 釋放 monitor 並睡在 self[' + p + '] 佇列。');
+        D.lastAction = 'P' + p + ' 呼叫 pickup → wait';
+        dStatus('P' + p + ' 想吃，但鄰居正在吃 → 在 self[' + p + '] 上 wait（不持有筷子，也不佔 monitor）。');
+      } else {
+        D.lastAction = 'P' + p + ' 呼叫 pickup → 直接 EATING';
+        dStatus('P' + p + ' 的兩邊鄰居都沒在吃 → test(' + p + ') 直接讓他 EATING。');
+      }
+    } else if (s === 'EATING') {
+      dHl('putdown', 'thinking');
+      D.state[p] = 'THINKING';
+      dLog('P' + p + ' 吃飽了：呼叫 putdown(' + p + ') → state[' + p + '] = THINKING（放下筷子，監控中）。');
+      var l = (p + 4) % 5, r = (p + 1) % 5;
+      dHl('test', 'testcond');
+      dLog('putdown(' + p + ') 呼叫 test(' + l + ') 與 test(' + r + ')，看左右鄰居能不能被叫醒。');
+      monitorTest(l, false);
+      monitorTest(r, false);
+      D.lastAction = 'P' + p + ' 呼叫 putdown → THINKING';
+      dStatus('P' + p + ' 吃完放下 → 檢查左右鄰居 P' + l + '、P' + r + ' 是否可吃。');
+    } else if (s === 'HUNGRY') {
+      dLog('P' + p + ' 已是 HUNGRY，監控中重試 test(' + p + ')。');
+      if (!monitorTest(p, true)) { D.waiting[p] = true; dLog('仍不能吃 → self[' + p + '].wait()。'); }
+      D.lastAction = 'P' + p + ' 重試 test';
+      dStatus('P' + p + ' 重新檢查 test(' + p + ')。');
+    } else if (s === 'WAITING') {
+      dLog('P' + p + ' 正在 self[' + p + '].wait() 睡覺；必須等 EATING 鄰居 putdown 後呼叫 test(' + p + ') → self[' + p + '].signal() 才會被叫醒。');
+      D.lastAction = 'P' + p + ' 仍在 wait';
+      dStatus('P' + p + ' 正在 self[' + p + '] 上 wait。手動點他不會醒，要等鄰居吃完 putdown。');
+    }
+    renderDining();
+  }
+
+  function tryTakeRight(p) {
+    var right = p, left = (p + 4) % 5;
+    if (D.dChop[right] === null) {
+      D.dChop[right] = p;
+      D.dState[p] = 'EATING';
+      dLog('P' + p + ' 已有左筷 C' + left + '，右筷 C' + right + ' 是空的 → 拿到右筷，開始 EATING（同時持有 C' + left + '、C' + right + '）。');
+      return true;
+    } else {
+      D.dState[p] = 'WAIT_R';
+      dLog('P' + p + ' 已有左筷 C' + left + '，想拿右筷 C' + right + '，但被 P' + D.dChop[right] + ' 拿著 → 阻塞等待（沒有 monitor：不會放下左筷）。');
+      return false;
+    }
+  }
+  function checkDDeadlock() {
+    var eaters = D.dState.filter(function (s) { return s === 'EATING'; }).length;
+    var holders = D.dState.filter(function (s) { return s === 'HOLD_L' || s === 'WAIT_R'; }).length;
+    if (eaters === 0 && holders === 5) {
+      D.deadlockDetected = true;
+      var cycle = [];
+      for (var i = 0; i < 5; i++) {
+        var right = i, left = (i + 4) % 5;
+        var holder = D.dChop[right] === null ? '空' : ('P' + D.dChop[right]);
+        cycle.push('P' + i + ' 持有左筷 C' + left + '，等右筷 C' + right + '（目前 ' + holder + ' 持有）');
+      }
+      dLog('⚠ 死結（deadlock）！五位各持有一根左筷並形成循環等待：' + cycle.join('；') + '。沒有人能放下、沒有人能拿到第二根筷。');
+      D.lastAction = '死結循環等待';
+      dStatus('死結！P0 等 P1、P1 等 P2、…、P4 等 P0。這就是為什麼需要 monitor 的狀態檢查：不能允許「先拿一半再等」。');
+    }
+  }
+  function deadlockAct(p) {
+    var s = D.dState[p];
+    if (s === 'THINKING') {
+      var left = (p + 4) % 5;
+      if (D.dChop[left] === null) {
+        D.dChop[left] = p;
+        D.dState[p] = 'HOLD_L';
+        dLog('P' + p + ' 先拿左筷 C' + left + ' → 目前只持有這一根（尚未吃到）。');
+        D.lastAction = 'P' + p + ' 拿左筷 C' + left;
+        dStatus('P' + p + ' 拿了左筷 C' + left + '，準備再拿右筷 C' + p + '。');
+      } else {
+        D.dState[p] = 'WAIT_L';
+        dLog('P' + p + ' 想拿左筷 C' + left + '，但被 P' + D.dChop[left] + ' 拿著 → 等左筷。');
+        D.lastAction = 'P' + p + ' 等左筷';
+        dStatus('P' + p + ' 等左筷 C' + left + '（被 P' + D.dChop[left] + ' 持有）。');
+      }
+    } else if (s === 'HOLD_L') {
+      tryTakeRight(p);
+      D.lastAction = 'P' + p + ' 嘗試拿右筷 C' + p;
+      dStatus(D.dState[p] === 'EATING' ? 'P' + p + ' 拿到兩根筷，開始吃。' : 'P' + p + ' 卡在等右筷 C' + p + '（被 P' + D.dChop[p] + ' 持有）。');
+    } else if (s === 'WAIT_R') {
+      tryTakeRight(p);
+      D.lastAction = 'P' + p + ' 重試右筷 C' + p;
+      dStatus('P' + p + ' 繼續等右筷 C' + p + '。');
+    } else if (s === 'WAIT_L') {
+      var lft = (p + 4) % 5;
+      if (D.dChop[lft] === null) { D.dChop[lft] = p; D.dState[p] = 'HOLD_L'; dLog('P' + p + ' 左筷 C' + lft + ' 現在空了 → 拿到左筷，改為 HOLD_L，接著可拿右筷。'); }
+      else dLog('P' + p + ' 仍在等左筷 C' + lft + '（被 P' + D.dChop[lft] + ' 持有）。');
+      D.lastAction = 'P' + p + ' 等左筷';
+    } else if (s === 'EATING') {
+      var left2 = (p + 4) % 5, right2 = p;
+      D.dChop[left2] = null; D.dChop[right2] = null;
+      D.dState[p] = 'THINKING';
+      dLog('P' + p + ' 吃飽，放下左筷 C' + left2 + ' 與右筷 C' + right2 + ' → THINKING。');
+      D.lastAction = 'P' + p + ' 放下兩根筷';
+      dStatus('P' + p + ' 吃完了，兩根筷子都放回桌上。');
+    }
+    checkDDeadlock();
+    renderDining();
+  }
+
+  function renderDining() {
+    var isMon = D.mode === 'monitor';
+    var cx = 270, cy = 235, rad = 176;
+    var states = isMon ? D.state : D.dState;
+    var chopOwner = [null, null, null, null, null];
+    if (isMon) {
+      for (var i = 0; i < 5; i++) {
+        if (D.state[i] === 'EATING') { chopOwner[(i + 4) % 5] = i; chopOwner[i] = i; }
+      }
+    } else {
+      chopOwner = D.dChop.slice();
+    }
+    var out = '<title id="diningSvgTitle">五哲學家用餐劇場</title><desc id="diningSvgDesc">五位哲學家 P0 到 P4 圍圓桌坐，五根筷子 C0 到 C4 在兩人之間，依狀態變色顯示。</desc>';
+    out += '<circle cx="' + cx + '" cy="' + cy + '" r="92" fill="#eef2ed" stroke="#b6c4bc" stroke-width="1.5"/>';
+    out += '<text x="' + cx + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#14201e">' + (isMon ? 'Monitor' : '沒有 Monitor') + '</text>';
+    out += '<text x="' + cx + '" y="' + (cy + 10) + '" text-anchor="middle" font-size="10.5" fill="#5f6f69">' + (isMon ? '一次只准一位哲學家動作' : '各自先拿左筷，再拿右筷') + '</text>';
+    out += '<text x="' + cx + '" y="' + (cy + 28) + '" text-anchor="middle" font-size="10" fill="' + (isMon ? '#0e625b' : '#a3271f') + '">' + (isMon ? 'state[5] + self[5]' : '可能循環等待') + '</text>';
+
+    for (var k = 0; k < 5; k++) {
+      var ang = (-90 + 72 * k + 36) * Math.PI / 180;
+      var r1 = 98, r2 = 128;
+      var x1 = cx + Math.cos(ang) * r1, y1 = cy + Math.sin(ang) * r1;
+      var x2 = cx + Math.cos(ang) * r2, y2 = cy + Math.sin(ang) * r2;
+      var own = chopOwner[k];
+      var lx = cx + Math.cos(ang) * 141, ly = cy + Math.sin(ang) * 141;
+      var col = own !== null ? '#0e625b' : '#8a7145';
+      out += '<g><line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + col + '" stroke-width="' + (own !== null ? 7 : 5.5) + '" stroke-linecap="round"/>';
+      out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 3).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + col + '">C' + k + (own !== null ? '·P' + own : '') + '</text></g>';
+    }
+    for (var p = 0; p < 5; p++) {
+      var a = (-90 + 72 * p) * Math.PI / 180;
+      var px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+      var st = states[p];
+      var disp = st;
+      if (isMon && D.waiting[p]) disp = 'WAITING';
+      var fill = D_FILL[disp] || '#d5ddd7';
+      var dash = (disp === 'WAITING' || disp === 'WAIT_R' || disp === 'WAIT_L' || disp === 'HOLD_L') ? ' stroke-dasharray="4 3"' : '';
+      if (disp === 'WAITING' || disp === 'WAIT_R' || disp === 'WAIT_L') {
+        out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="33" fill="none" stroke="#a3271f" stroke-width="1.5" stroke-dasharray="4 3"/>';
+      }
+      out += '<g class="phil" data-pid="' + p + '" tabindex="0" role="button" aria-label="P' + p + ' 目前 ' + disp + '，點擊執行動作" style="cursor:pointer">';
+      out += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="27" fill="' + fill + '" stroke="#14201e" stroke-width="1.8"' + dash + '/>';
+      out += '<text x="' + px.toFixed(1) + '" y="' + (py - 2).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#14201e">P' + p + '</text>';
+      out += '<text x="' + px.toFixed(1) + '" y="' + (py + 12).toFixed(1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#14201e">' + D_SHORT[disp] + '</text>';
+      out += '<title>P' + p + '：' + disp + '</title></g>';
+    }
+    diningSvg.innerHTML = out;
+    $$('.phil', diningSvg).forEach(function (g) {
+      g.addEventListener('click', function () { dAct(Number(g.getAttribute('data-pid'))); });
+      g.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dAct(Number(g.getAttribute('data-pid'))); }
+      });
+    });
+
+    var chips = '';
+    for (var q = 0; q < 5; q++) {
+      var s2 = states[q];
+      if (isMon && D.waiting[q]) s2 = 'WAITING';
+      chips += '<span class="state-chip" data-state="' + (s2 === 'HOLD_L' || s2 === 'WAIT_R' || s2 === 'WAIT_L' ? 'HUNGRY' : s2) + '">P' + q + ' · ' + s2 + '</span>';
+    }
+    $('diningStates').innerHTML = chips;
+    for (var b = 0; b < 5; b++) {
+      var btn = $('diningAct' + b);
+      var stt = states[b];
+      btn.textContent = 'P' + b + ' · ' + (isMon && D.waiting[b] ? 'WAITING' : stt);
+      btn.classList.toggle('active', stt === 'EATING');
+      btn.setAttribute('aria-label', '讓 P' + b + ' 執行下一步動作（目前 ' + (isMon && D.waiting[b] ? 'WAITING' : stt) + '）');
+    }
+
+    if (isMon) {
+      $('diningOwner').innerHTML = '<span class="qchip lock">Monitor 自動互斥中</span> ' + esc(D.lastAction);
+      var waitingList = [];
+      for (var w = 0; w < 5; w++) if (D.waiting[w]) waitingList.push('<span class="qchip blocked">self[' + w + '] ← P' + w + '</span>');
+      $('diningQueues').innerHTML = waitingList.length ? waitingList.join(' ') : '<span class="muted">目前沒有人 wait</span>';
+    } else {
+      $('diningOwner').innerHTML = '<span class="qchip">沒有 monitor 保護</span> ' + esc(D.lastAction);
+      var wl = [];
+      for (var m2 = 0; m2 < 5; m2++) {
+        if (D.dState[m2] === 'WAIT_R') {
+          wl.push('<span class="qchip blocked">P' + m2 + ' 等右筷 C' + m2 + '（P' + D.dChop[m2] + ' 持有）</span>');
+        } else if (D.dState[m2] === 'WAIT_L') {
+          wl.push('<span class="qchip blocked">P' + m2 + ' 等左筷 C' + ((m2 + 4) % 5) + '</span>');
+        }
+      }
+      $('diningQueues').innerHTML = wl.length ? wl.join(' ') : '<span class="muted">' + (D.deadlockDetected ? '死結循環中' : '目前沒有人在等') + '</span>';
+    }
+
+    $('diningLog').innerHTML = D.log.map(function (e) {
+      return '<p><span class="t">#' + e.n + '</span>' + esc(e.text) + '</p>';
+    }).join('') || '<p class="muted">尚無事件。</p>';
+  }
+
+  function dAct(p) {
+    if (D.mode === 'monitor') monitorAct(p); else deadlockAct(p);
+  }
+  function dRandomStep() {
+    if (D.mode === 'monitor') {
+      var candidates = [];
+      for (var i = 0; i < 5; i++) if (!D.waiting[i]) candidates.push(i);
+      if (!candidates.length) { dStatus('五位都在 wait？在 monitor 解法不可能發生；請按重設。'); return; }
+      monitorAct(candidates[randInt(0, candidates.length - 1)]);
+    } else {
+      deadlockAct(randInt(0, 4));
+    }
+  }
+  function stopDiningAuto() {
+    if (D.autoTimer) { clearInterval(D.autoTimer); D.autoTimer = null; }
+    $('diningAutoBtn').textContent = '自動播放';
+    $('diningAutoBtn').setAttribute('aria-pressed', 'false');
+  }
+  function startOrStopDiningAuto() {
+    var btn = $('diningAutoBtn');
+    if (D.autoTimer) { stopDiningAuto(); return; }
+    btn.textContent = '暫停播放';
+    btn.setAttribute('aria-pressed', 'true');
+    D.autoTimer = setInterval(function () {
+      if (D.mode === 'monitor') dRandomStep();
+      else {
+        if (D.deadlockDetected) { stopDiningAuto(); return; }
+        dRandomStep();
+      }
+    }, Number($('diningSpeed').value));
+  }
+  function resetDining() {
+    stopDiningAuto();
+    D.state = ['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING'];
+    D.waiting = [false, false, false, false, false];
+    D.dState = ['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING'];
+    D.dChop = [null, null, null, null, null];
+    D.deadPhase = 0;
+    D.deadlockDetected = false;
+    D.log = [];
+    D.logN = 0;
+    D.lastAction = '尚未執行動作';
+    dLog(D.mode === 'monitor' ? '重設：五位都在 THINKING。每位迴圈：think() → pickup(i) → eat() → putdown(i)。' : '重設：五位都在 THINKING（沒有 monitor 的版本）。');
+    dHl();
+    var dlBtn = $('diningDeadlockBtn');
+    dlBtn.disabled = false;
+    dlBtn.textContent = '死結示範：全體同時拿左筷';
+    $('monitorCode').style.opacity = D.mode === 'monitor' ? '1' : '.35';
+    dStatus(D.mode === 'monitor' ? '已重設：五位都在 THINKING。按「下一步」隨機挑一位，或直接點哲學家。' : '死結示範模式：每位先拿左筷再拿右筷。可按「下一步」或用「全體同時拿左筷」按鈕。');
+    renderDining();
+  }
+  function setDiningMode(mode) {
+    D.mode = mode;
+    $('diningDeadlockBtn').hidden = mode !== 'deadlock';
+    $('diningStepBtn').textContent = mode === 'monitor' ? '下一步（隨機選一位）' : '下一步（隨機一位拿筷／放筷）';
+    resetDining();
+  }
+  $$('input[name="diningMode"]').forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) setDiningMode(r.value); });
+  });
+  $('diningStepBtn').addEventListener('click', function () {
+    if (D.mode === 'deadlock' && D.deadlockDetected) return;
+    dRandomStep();
+  });
+  $('diningAutoBtn').addEventListener('click', startOrStopDiningAuto);
+  $('diningResetBtn').addEventListener('click', resetDining);
+  $('diningSpeed').addEventListener('change', function () {
+    if (D.autoTimer) { stopDiningAuto(); startOrStopDiningAuto(); }
+  });
+  for (var di = 0; di < 5; di++) {
+    (function (pid) {
+      $('diningAct' + pid).addEventListener('click', function () { dAct(pid); });
+    })(di);
+  }
+  $('diningDeadlockBtn').addEventListener('click', function () {
+    if (D.deadPhase === 2) return;
+    if (D.deadPhase === 0) {
+      stopDiningAuto();
+      D.dState = ['THINKING', 'THINKING', 'THINKING', 'THINKING', 'THINKING'];
+      D.dChop = [null, null, null, null, null];
+      D.deadlockDetected = false;
+      for (var p = 0; p < 5; p++) {
+        var left = (p + 4) % 5;
+        D.dChop[left] = p;
+        D.dState[p] = 'HOLD_L';
+        dLog('全體同時拿左筷：P' + p + ' 拿到左筷 C' + left + '（各持有一根，都還沒吃到）。');
+      }
+      D.deadPhase = 1;
+      D.lastAction = '五位各持一根左筷';
+      var btn = $('diningDeadlockBtn');
+      btn.textContent = '全體嘗試拿右筷（觸發死結）';
+      dStatus('五位都已持有左筷。現在每人的右筷都在隔壁鄰居手上。按按鈕看全體嘗試拿右筷。');
+      renderDining();
+    } else if (D.deadPhase === 1) {
+      for (var q = 0; q < 5; q++) tryTakeRight(q);
+      D.deadPhase = 2;
+      checkDDeadlock();
+      var b2 = $('diningDeadlockBtn');
+      b2.disabled = true;
+      b2.textContent = '已死結：所有人各持左筷等右筷';
+      renderDining();
+    }
+  });
+
+  /* ============================================================
+     BANKER'S ALGORITHM
+     ============================================================ */
+  var BANKER_PRESETS = {
+    p0: {
+      title: '老師 P0 範例（A=10, B=5, C=7）', n: 5, m: 3, res: ['A', 'B', 'C'],
+      alloc: [[0, 1, 0], [2, 0, 0], [3, 0, 2], [2, 1, 1], [0, 0, 2]],
+      max: [[7, 5, 3], [3, 2, 2], [9, 0, 2], [2, 2, 2], [4, 3, 3]],
+      avail: [3, 3, 2], reqPid: 1, req: [1, 0, 2]
+    },
+    hw83: {
+      title: 'HW 8.3（Available = (1,5,2,0)）', n: 5, m: 4, res: ['A', 'B', 'C', 'D'],
+      alloc: [[0, 0, 1, 2], [1, 0, 0, 0], [1, 3, 5, 4], [0, 6, 3, 2], [0, 0, 1, 4]],
+      max: [[0, 0, 1, 2], [1, 7, 5, 0], [2, 3, 5, 6], [0, 6, 5, 2], [0, 6, 5, 6]],
+      avail: [1, 5, 2, 0], reqPid: 1, req: [0, 4, 2, 0]
+    },
+    hw89a: {
+      title: 'HW 8.9(a)（Available = (0,3,0,1) → 不安全）', n: 5, m: 4, res: ['A', 'B', 'C', 'D'],
+      alloc: [[3, 0, 1, 4], [2, 2, 1, 0], [3, 1, 2, 1], [0, 5, 1, 0], [4, 2, 1, 2]],
+      max: [[5, 1, 1, 7], [3, 2, 1, 1], [3, 3, 2, 1], [4, 6, 1, 2], [6, 3, 2, 5]],
+      avail: [0, 3, 0, 1], reqPid: 0, req: [0, 0, 0, 0]
+    },
+    hw89b: {
+      title: 'HW 8.9(b)（Available = (1,0,0,2) → 安全）', n: 5, m: 4, res: ['A', 'B', 'C', 'D'],
+      alloc: [[3, 0, 1, 4], [2, 2, 1, 0], [3, 1, 2, 1], [0, 5, 1, 0], [4, 2, 1, 2]],
+      max: [[5, 1, 1, 7], [3, 2, 1, 1], [3, 3, 2, 1], [4, 6, 1, 2], [6, 3, 2, 5]],
+      avail: [1, 0, 0, 2], reqPid: 0, req: [0, 0, 0, 0]
+    }
+  };
+  var B = { n: 5, m: 3, res: ['A', 'B', 'C'], alloc: [], max: [], avail: [], needShown: false, title: '', work: [], finish: [], seq: [], trace: [], done: false, valid: true, reqDefaults: { pid: 1, vec: [1, 0, 2] }, lastPreset: 'p0' };
+
+  function bankerNeed() {
+    return B.alloc.map(function (row, i) { return row.map(function (a, j) { return B.max[i][j] - a; }); });
+  }
+  function bankerValid() {
+    for (var i = 0; i < B.n; i++) {
+      for (var j = 0; j < B.m; j++) {
+        var a = B.alloc[i][j], mx = B.max[i][j];
+        if (!isFinite(a) || !isFinite(mx) || a < 0 || mx < 0 || Math.floor(a) !== a || Math.floor(mx) !== mx) {
+          return { ok: false, msg: 'T' + i + ' 的資源 ' + B.res[j] + ' 必須是非負整數（Allocation 或 Max 格式錯誤）。' };
+        }
+        if (mx < a) return { ok: false, msg: 'T' + i + ' 的資源 ' + B.res[j] + '：Max = ' + mx + ' 小於 Allocation = ' + a + '，Need 會變負的，不合法。' };
+      }
+    }
+    for (var k = 0; k < B.m; k++) {
+      var av = B.avail[k];
+      if (!isFinite(av) || av < 0 || Math.floor(av) !== av) return { ok: false, msg: 'Available 的資源 ' + B.res[k] + ' 必須是非負整數。' };
+    }
+    return { ok: true, msg: '' };
+  }
+  function bankerStatusMsg(kind, html) {
+    var el = $('bankerStatus');
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.innerHTML = html;
+  }
+  function renderBankerTable() {
+    var m = B.m, res = B.res;
+    var h = '<caption>' + esc(B.title) + '（Allocation／Max 可直接改；Available 在最後一列）</caption><thead><tr>';
+    h += '<th scope="col" rowspan="2">Process</th><th scope="col" colspan="' + m + '">Allocation</th><th scope="col" colspan="' + m + '">Max</th><th scope="col" colspan="' + m + '">Need（= Max − Allocation）</th><th scope="col" rowspan="2">Finish</th></tr><tr>';
+    for (var x = 0; x < 3; x++) for (var j = 0; j < m; j++) h += '<th scope="col" class="num">' + esc(res[j]) + '</th>';
+    h += '</tr></thead><tbody>';
+    for (var i = 0; i < B.n; i++) {
+      h += '<tr><th scope="row">T' + i + '</th>';
+      for (var j2 = 0; j2 < m; j2++) h += '<td><input type="number" min="0" step="1" data-kind="alloc" data-i="' + i + '" data-j="' + j2 + '" value="' + (isFinite(B.alloc[i][j2]) ? B.alloc[i][j2] : '') + '" aria-label="T' + i + ' Allocation ' + res[j2] + '"></td>';
+      for (var j3 = 0; j3 < m; j3++) h += '<td><input type="number" min="0" step="1" data-kind="max" data-i="' + i + '" data-j="' + j3 + '" value="' + (isFinite(B.max[i][j3]) ? B.max[i][j3] : '') + '" aria-label="T' + i + ' Max ' + res[j3] + '"></td>';
+      for (var j4 = 0; j4 < m; j4++) {
+        var needVal = B.max[i][j4] - B.alloc[i][j4];
+        var txt = (B.needShown && isFinite(needVal)) ? fmt(needVal) : '?';
+        h += '<td class="num"><span class="' + (B.needShown ? '' : 'need-hidden') + '" id="need-' + i + '-' + j4 + '">' + txt + '</span></td>';
+      }
+      h += '<td id="finish-cell-' + i + '">' + (B.finish[i] ? '✓' : '—') + '</td></tr>';
+    }
+    h += '</tbody><tfoot><tr><th scope="row">Available</th><td colspan="' + (3 * m + 1) + '"><span class="mono">';
+    for (var j5 = 0; j5 < m; j5++) {
+      h += esc(res[j5]) + ' <input type="number" min="0" step="1" data-kind="avail" data-j="' + j5 + '" value="' + (isFinite(B.avail[j5]) ? B.avail[j5] : '') + '" aria-label="Available ' + res[j5] + '"> &nbsp; ';
+    }
+    h += '</span></td></tr></tfoot>';
+    $('bankerTable').innerHTML = h;
+  }
+  function renderNeedCells() {
+    var need = bankerNeed();
+    for (var i = 0; i < B.n; i++) {
+      for (var j = 0; j < B.m; j++) {
+        var el = $('need-' + i + '-' + j);
+        if (!el) continue;
+        if (B.needShown) { el.textContent = fmt(need[i][j]); el.className = ''; }
+        else { el.textContent = '?'; el.className = 'need-hidden'; }
+      }
+    }
+    var btn = $('btnBankerShowNeed');
+    btn.textContent = B.needShown ? '遮回 Need 欄（先自己減）' : '顯示 Need 欄（先自己減一次再按）';
+    btn.setAttribute('aria-pressed', B.needShown ? 'true' : 'false');
+  }
+  function syncBankerFromInputs() {
+    $$('#bankerTable input').forEach(function (inp) {
+      var kind = inp.getAttribute('data-kind');
+      var raw = inp.value.trim();
+      var val = /^\d+$/.test(raw) ? parseInt(raw, 10) : NaN;
+      if (kind === 'avail') B.avail[Number(inp.getAttribute('data-j'))] = val;
+      else {
+        var i = Number(inp.getAttribute('data-i')), j = Number(inp.getAttribute('data-j'));
+        if (kind === 'alloc') B.alloc[i][j] = val; else B.max[i][j] = val;
+      }
+    });
+    var chk = bankerValid();
+    B.valid = chk.ok;
+    resetSafetyState();
+    renderNeedCells();
+    renderSafety();
+    if (chk.ok) {
+      B.title = '自訂題（已手動修改）';
+      bankerStatusMsg('ok', '表格已更新：Need = Max − Allocation；Safety 關卡已重設。' + (B.needShown ? '' : 'Need 欄目前仍是「?」，先自己算再按顯示。'));
+    } else {
+      bankerStatusMsg('bad', '<strong>輸入不合法</strong>' + esc(chk.msg));
+    }
+  }
+  function bankFmtVecBtn(v) { return vecStr(v); }
+  function computeSafe(alloc, max, avail, n, m) {
+    var need = alloc.map(function (row, i) { return row.map(function (a, j) { return max[i][j] - a; }); });
+    var work = avail.slice();
+    var finish = [];
+    for (var i = 0; i < n; i++) finish.push(false);
+    var seq = [];
+    for (var step = 0; step < n; step++) {
+      var found = -1;
+      for (var k = 0; k < n; k++) {
+        if (!finish[k] && need[k].every(function (v, j) { return v <= work[j]; })) { found = k; break; }
+      }
+      if (found === -1) break;
+      finish[found] = true;
+      seq.push(found);
+      for (var j = 0; j < m; j++) work[j] += alloc[found][j];
+    }
+    var remaining = [];
+    for (var r = 0; r < n; r++) if (!finish[r]) remaining.push(r);
+    return { safe: seq.length === n, sequence: seq, remaining: remaining, work: work, need: need, finish: finish };
+  }
+  function resetSafetyState() {
+    B.work = B.avail.slice();
+    B.finish = [];
+    for (var i = 0; i < B.n; i++) B.finish.push(false);
+    B.seq = [];
+    B.trace = [];
+    B.done = false;
+  }
+  function renderSafety() {
+    $('bankerWorkBox').textContent = 'Work = ' + vecStr(B.work) + '（初始 = Available 副本）';
+    var fh = '';
+    for (var i = 0; i < B.n; i++) {
+      fh += '<span class="state-chip" data-state="' + (B.finish[i] ? 'EATING' : 'THINKING') + '">T' + i + ' ' + (B.finish[i] ? '✓ 完成' : '✗ 未完成') + '</span>';
+    }
+    $('bankerFinishBox').innerHTML = fh;
+    var ch = '';
+    for (var k = 0; k < B.n; k++) {
+      ch += '<button type="button" class="btn' + (B.finish[k] ? ' done' : '') + '" data-p="' + k + '"' + (B.finish[k] || !B.valid || B.done ? ' disabled' : '') + '>T' + k + (B.finish[k] ? ' ✓' : '') + '</button>';
+    }
+    $('bankerChoices').innerHTML = ch;
+    $$('#bankerChoices button').forEach(function (btn) {
+      btn.addEventListener('click', function () { bankerChoose(Number(btn.getAttribute('data-p'))); });
+    });
+    var seqTxt = B.seq.length ? B.seq.map(function (x) { return 'T' + x; }).join(' → ') : '（尚未開始）';
+    if (B.done) seqTxt += '　← 全部完成，這是 safe sequence ✓';
+    $('bankerSeqChain').textContent = 'Safe sequence：' + seqTxt;
+    var tb = $('bankerTrace').querySelector('tbody');
+    if (!B.trace.length) {
+      tb.innerHTML = '<tr><td colspan="6" class="muted">尚未開始：先選一位 Need ≤ Work 的 process。</td></tr>';
+    } else {
+      tb.innerHTML = B.trace.map(function (r) {
+        return '<tr><td>' + r.step + '</td><td>T' + r.p + '</td><td class="num">' + vecStr(r.before) + '</td><td class="num">' + vecStr(r.need) + '</td><td class="num">' + vecStr(r.alloc) + '</td><td class="num"><strong>' + vecStr(r.after) + '</strong></td></tr>';
+      }).join('');
+    }
+    for (var f = 0; f < B.n; f++) {
+      var cell = $('finish-cell-' + f);
+      if (cell) cell.textContent = B.finish[f] ? '✓' : '—';
+    }
+  }
+  function bankerFeedback(kind, html) {
+    var el = $('bankerSeqFeedback');
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.innerHTML = html;
+  }
+  function bankerChoose(p) {
+    if (B.done) return;
+    if (!B.valid) { bankerFeedback('bad', '表格有錯誤，先修正後再闖關。'); return; }
+    if (B.finish[p]) return;
+    var need = bankerNeed()[p];
+    var fails = [];
+    for (var j = 0; j < B.m; j++) if (need[j] > B.work[j]) fails.push('資源 ' + B.res[j] + ' 需要 ' + need[j] + '、Work 只有 ' + B.work[j] + '（差 ' + (need[j] - B.work[j]) + '）');
+    if (fails.length) {
+      bankerFeedback('bad', '<strong>T' + p + ' 現在不能完成。</strong>條件 Need ≤ Work 不成立：' + esc(fails.join('；')) + '。請改選其他 process（或這個狀態可能就是 unsafe）。');
+      return;
+    }
+    var before = B.work.slice();
+    var allocP = B.alloc[p].slice();
+    var needP = need.slice();
+    var after = before.map(function (w, j) { return w + allocP[j]; });
+    B.finish[p] = true;
+    B.work = after;
+    B.seq.push(p);
+    B.trace.push({ step: B.seq.length, p: p, before: before, need: needP, alloc: allocP, after: after });
+    var msg = '<strong>T' + p + ' 完成！</strong>Need ' + vecStr(needP) + ' ≤ Work ' + vecStr(before) + ' ✓。T' + p + ' 做完會歸還 Allocation ' + vecStr(allocP) + '，所以 Work = ' + vecStr(before) + ' + ' + vecStr(allocP) + ' = <strong>' + vecStr(after) + '</strong>。';
+    if (B.seq.length === B.n) {
+      B.done = true;
+      bankerFeedback('ok', msg + '<br><strong>全部完成 → 系統是 safe！</strong>安全序列：' + B.seq.map(function (x) { return 'T' + x; }).join(' → ') + '。最後 Work ' + vecStr(B.work) + ' 應等於全部資源總量。');
+    } else {
+      bankerFeedback('ok', msg + ' 下一步：從尚未完成的 process 中找 Need ≤ 新 Work 的人。');
+    }
+    renderSafety();
+  }
+  function bankerAutoStep() {
+    if (B.done) { bankerFeedback('ok', '已經全部完成，安全序列：' + B.seq.map(function (x) { return 'T' + x; }).join(' → ') + '。'); return; }
+    if (!B.valid) { bankerFeedback('bad', '表格有錯誤，先修正。'); return; }
+    var need = bankerNeed();
+    for (var p = 0; p < B.n; p++) {
+      if (!B.finish[p] && need[p].every(function (v, j) { return v <= B.work[j]; })) { bankerChoose(p); return; }
+    }
+    var rem = [];
+    for (var i = 0; i < B.n; i++) if (!B.finish[i]) rem.push('T' + i + ' Need ' + vecStr(need[i]));
+    bankerFeedback('bad', '<strong>找不到任何 Need ≤ Work 的未完成 process → 此狀態是 unsafe！</strong>目前 Work = ' + vecStr(B.work) + '；尚未完成：' + esc(rem.join('、')) + '。代表照這個狀態走下去可能 deadlock（不是已經 deadlock）。');
+  }
+  function populateReqPid(pid) {
+    var sel = $('bankerReqPid');
+    var h = '';
+    for (var i = 0; i < B.n; i++) h += '<option value="' + i + '">T' + i + '</option>';
+    sel.innerHTML = h;
+    sel.value = String(Math.min(Math.max(pid || 0, 0), B.n - 1));
+  }
+  function renderReqInputs(vec) {
+    var h = '';
+    for (var j = 0; j < B.m; j++) {
+      h += '<label class="field" for="bankerReq_' + j + '">' + esc(B.res[j]) + '<input type="number" min="0" step="1" id="bankerReq_' + j + '" value="' + (vec && vec[j] !== undefined ? vec[j] : 0) + '"></label>';
+    }
+    $('bankerReqInputs').innerHTML = h;
+  }
+  function setBankerReq(pid, vec) {
+    $('bankerReqPid').value = String(Math.min(Math.max(pid, 0), B.n - 1));
+    if (vec) renderReqInputs(vec);
+  }
+  function clearBankerReqUI() {
+    var fb = $('bankerReqFeedback');
+    fb.className = 'feedback';
+    fb.textContent = '尚未送出請求。';
+    $('bankerReqTrace').querySelector('tbody').innerHTML = '<tr><td colspan="3" class="muted">送出請求後顯示</td></tr>';
+  }
+  function renderBankerReqTrace(rows) {
+    $('bankerReqTrace').querySelector('tbody').innerHTML = rows.map(function (r) {
+      return '<tr><td>' + esc(r[0]) + '</td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td></tr>';
+    }).join('');
+  }
+  function checkBankerRequest() {
+    var fb = $('bankerReqFeedback');
+    if (!B.valid) { fb.className = 'feedback bad'; fb.innerHTML = '<strong>表格不合法</strong>先修正 Allocation／Max／Available。'; return; }
+    var pid = Number($('bankerReqPid').value);
+    var req = [];
+    for (var j = 0; j < B.m; j++) {
+      var raw = $('bankerReq_' + j).value.trim();
+      if (!/^\d+$/.test(raw)) {
+        fb.className = 'feedback bad';
+        fb.innerHTML = '<strong>請求格式錯誤</strong>資源 ' + esc(B.res[j]) + ' 必須是非負整數。';
+        return;
+      }
+      req.push(parseInt(raw, 10));
+    }
+    var needAll = bankerNeed();
+    var needP = needAll[pid];
+    var overNeed = [];
+    for (var k = 0; k < B.m; k++) if (req[k] > needP[k]) overNeed.push('資源 ' + B.res[k] + '：Request ' + req[k] + ' > Need ' + needP[k]);
+    if (overNeed.length) {
+      fb.className = 'feedback bad';
+      fb.innerHTML = '<strong>結論：不可核准（請求本身錯誤）</strong>① Request ' + vecStr(req) + ' ≤ Need ' + vecStr(needP) + ' 失敗：' + esc(overNeed.join('；')) + '。超過 maximum claim（最大宣稱），process 不能事後要求比原本宣告更多。';
+      renderBankerReqTrace([
+        ['Request', vecStr(req), '—'],
+        ['T' + pid + ' Need', vecStr(needP), '❌ Request > Need：' + overNeed.join('；')],
+        ['Available', vecStr(B.avail), '尚未進入試配']
+      ]);
+      return;
+    }
+    var overAvail = [];
+    for (var k2 = 0; k2 < B.m; k2++) if (req[k2] > B.avail[k2]) overAvail.push('資源 ' + B.res[k2] + '：Request ' + req[k2] + ' > Available ' + B.avail[k2]);
+    if (overAvail.length) {
+      fb.className = 'feedback wait';
+      fb.innerHTML = '<strong>結論：不能核准，Request 必須 wait（阻塞排隊）</strong>① Request ' + vecStr(req) + ' ≤ Need ' + vecStr(needP) + ' ✓。② Request ' + vecStr(req) + ' ≤ Available ' + vecStr(B.avail) + ' 失敗：' + esc(overAvail.join('；')) + '。資源不夠，process 只能等，等其他 process 釋放後再試；不能先配一半。';
+      renderBankerReqTrace([
+        ['Request', vecStr(req), '—'],
+        ['Request ≤ Need', 'Need = ' + vecStr(needP), '✓ 通過'],
+        ['Request ≤ Available', 'Available = ' + vecStr(B.avail), '❌ 不通過 → wait（不試配）']
+      ]);
+      return;
+    }
+    var newAvail = B.avail.map(function (a, j2) { return a - req[j2]; });
+    var trialAlloc = clone2d(B.alloc);
+    for (var j3 = 0; j3 < B.m; j3++) trialAlloc[pid][j3] += req[j3];
+    var newAllocP = trialAlloc[pid].slice();
+    var newNeedP = needP.map(function (n, j4) { return n - req[j4]; });
+    var trialMax = clone2d(B.max);
+    var chk = computeSafe(trialAlloc, trialMax, newAvail, B.n, B.m);
+    var rows = [
+      ['Request', vecStr(req), '—'],
+      ['Available', vecStr(B.avail), vecStr(newAvail) + '（= Available − Request）'],
+      ['Allocation T' + pid, vecStr(B.alloc[pid]), vecStr(newAllocP) + '（+= Request）'],
+      ['Need T' + pid, vecStr(needP), vecStr(newNeedP) + '（−= Request）'],
+      ['Safety 結果', '起始 Work = ' + vecStr(newAvail), chk.safe ? 'Safe：' + chk.sequence.map(function (x) { return 'T' + x; }).join(' → ') : 'Unsafe：剩 ' + chk.remaining.map(function (x) { return 'T' + x; }).join('、') + ' 無法完成（Work 停在 ' + vecStr(chk.work) + '）']
+    ];
+    renderBankerReqTrace(rows);
+    if (chk.safe) {
+      fb.className = 'feedback ok';
+      fb.innerHTML = '<strong>結論：可以核准（grant）</strong>① Request ' + vecStr(req) + ' ≤ Need ' + vecStr(needP) + ' ✓；② Request ' + vecStr(req) + ' ≤ Available ' + vecStr(B.avail) + ' ✓。假裝配給後 Available = ' + vecStr(B.avail) + ' − ' + vecStr(req) + ' = ' + vecStr(newAvail) + '，T' + pid + ' Allocation = ' + vecStr(newAllocP) + '、Need = ' + vecStr(newNeedP) + '。重跑 Safety 找到安全序列 ' + chk.sequence.map(function (x) { return 'T' + x; }).join(' → ') + '（Work 最後 = ' + vecStr(chk.work) + '），仍為 safe → <strong>grant</strong>。（原表未改，以上是試配結果。）';
+    } else {
+      var remTxt = chk.remaining.map(function (x) { return 'T' + x + ' Need ' + vecStr(needAll[x].map(function (n, j5) { return x === pid ? n - req[j5] : n; })); });
+      fb.className = 'feedback bad';
+      fb.innerHTML = '<strong>結論：不可核准（deny），必須還原</strong>①、② 皆通過，但假裝配給後 Available = ' + vecStr(newAvail) + '，T' + pid + ' 的 Need = ' + vecStr(newNeedP) + '。從 Work = ' + vecStr(newAvail) + ' 跑 Safety，剩餘 ' + esc(remTxt.join('、')) + ' 都無法滿足，找不到下一個可完成的 process（Work 停在 ' + vecStr(chk.work) + '）→ 新狀態 unsafe → <strong>deny</strong>。還原：Available 維持 ' + vecStr(B.avail) + '、Allocation T' + pid + ' 維持 ' + vecStr(B.alloc[pid]) + '、Need 維持 ' + vecStr(needP) + '。';
+    }
+  }
+
+  function loadBankerState(data, reqDefaults, statusKind, statusHtml) {
+    B.n = data.n; B.m = data.m; B.res = data.res.slice();
+    B.alloc = clone2d(data.alloc); B.max = clone2d(data.max); B.avail = data.avail.slice();
+    B.title = data.title;
+    B.needShown = false;
+    B.reqDefaults = { pid: reqDefaults.pid, vec: reqDefaults.vec.slice() };
+    B.valid = true;
+    resetSafetyState();
+    renderBankerTable();
+    renderNeedCells();
+    renderSafety();
+    populateReqPid(reqDefaults.pid);
+    renderReqInputs(reqDefaults.vec);
+    clearBankerReqUI();
+    bankerFeedback('', '先自己算 Need = Max − Allocation，再按上方按鈕顯示 Need。Safety 闖關：點一位 Need ≤ Work 的 process。');
+    bankerStatusMsg(statusKind || 'ok', statusHtml || '已載入題目。');
+  }
+  function loadBankerPreset(key) {
+    var d = BANKER_PRESETS[key];
+    if (!d) return;
+    B.lastPreset = key;
+    $('bankerPreset').value = key;
+    var note = key === 'hw89a' || key === 'hw89b'
+      ? 'HW 8.9 只問 safety，沒有指定 Request；下方 Request 預設為 (0,0,0,0)，可自行改數字練習。'
+      : '題目標準請求已填入下方 Request 欄（按「填入本題預設請求」可還原）。';
+    loadBankerState(d, { pid: d.reqPid, vec: d.req }, 'ok', '已載入 <strong>' + esc(d.title) + '</strong>。Need 欄先遮住：先自己用 Max − Allocation 算一次，再按「顯示 Need 欄」。' + note);
+  }
+  function generateBankerQuestion(wantSafe) {
+    var n = Number($('bankerRandN').value), m = Number($('bankerRandM').value);
+    var res = ['A', 'B', 'C', 'D'].slice(0, m);
+    var totals = [];
+    for (var j = 0; j < m; j++) totals.push(randInt(m === 3 ? 8 : 10, m === 3 ? 14 : 18));
+    var fallbackAlloc = null, fallbackMax = null, fallbackNeed = null;
+    for (var attempt = 0; attempt < 1200; attempt++) {
+      var alloc = [];
+      for (var i = 0; i < n; i++) { alloc.push([]); for (var j2 = 0; j2 < m; j2++) alloc[i].push(0); }
+      for (var j3 = 0; j3 < m; j3++) {
+        var remaining = totals[j3] - randInt(1, 3);
+        if (remaining < 0) remaining = 0;
+        for (var i2 = 0; i2 < n; i2++) {
+          var cap = Math.min(3, remaining, Math.max(0, Math.floor(totals[j3] * 0.35)));
+          var a = randInt(0, cap);
+          alloc[i2][j3] = a;
+          remaining -= a;
+        }
+      }
+      var avail = [];
+      for (var j4 = 0; j4 < m; j4++) {
+        var sum = 0;
+        for (var i3 = 0; i3 < n; i3++) sum += alloc[i3][j4];
+        avail.push(totals[j4] - sum);
+      }
+      if (avail.some(function (x) { return x < 0; })) continue;
+      var need = [];
+      for (var i4 = 0; i4 < n; i4++) {
+        need.push([]);
+        for (var j5 = 0; j5 < m; j5++) need[i4].push(randInt(0, m === 3 ? 4 : 5));
+      }
+      if (!wantSafe && attempt > 60) {
+        avail = avail.map(function (x) { return Math.min(x, randInt(0, 1)); });
+      }
+      var max = alloc.map(function (row, ii) { return row.map(function (a2, jj) { return a2 + need[ii][jj]; }); });
+      var chk = computeSafe(alloc, max, avail, n, m);
+      if (chk.safe === wantSafe) {
+        var pid = randInt(0, n - 1);
+        var req = need[pid].map(function (v) { return randInt(0, v); });
+        return {
+          title: wantSafe ? '隨機題（保證 safe）' : '隨機題（可能 unsafe）', n: n, m: m, res: res,
+          alloc: alloc, max: max, avail: avail, req: { pid: pid, vec: req }, safe: chk.safe
+        };
+      }
+      if (!wantSafe && attempt === 1) { fallbackAlloc = alloc; fallbackNeed = need; }
+    }
+    if (wantSafe) {
+      var allocZ = [], maxZ = [];
+      for (var iz = 0; iz < n; iz++) {
+        allocZ.push([]); maxZ.push([]);
+        for (var jz = 0; jz < m; jz++) { var av = randInt(0, 2); allocZ[iz].push(av); maxZ[iz].push(av); }
+      }
+      var availZ = totals.map(function (t, jj2) { return Math.max(1, t - allocZ.reduce(function (s, r) { return s + r[jj2]; }, 0)); });
+      var px = randInt(0, n - 1);
+      return { title: '隨機題（保證 safe）', n: n, m: m, res: res, alloc: allocZ, max: maxZ, avail: availZ, req: { pid: px, vec: Array(m).fill(0) }, safe: true };
+    } else {
+      var al = fallbackAlloc || [];
+      if (!al.length) { for (var iw = 0; iw < n; iw++) { al.push([]); for (var jw = 0; jw < m; jw++) al[iw].push(randInt(0, 2)); } }
+      var mx = al.map(function (row) { return row.map(function (a3, jx) { return a3 + (jx === 0 ? 1 : 0); }); });
+      return { title: '隨機題（unsafe 示範）', n: n, m: m, res: res, alloc: al, max: mx, avail: Array(m).fill(0), req: { pid: 0, vec: Array(m).fill(0) }, safe: false };
+    }
+  }
+  function loadRandomBanker(wantSafe) {
+    var q = generateBankerQuestion(wantSafe);
+    var msg = wantSafe
+      ? '已產生<strong>保證安全</strong>的隨機題（' + q.n + ' processes、' + q.m + ' 種資源）。Need 欄先遮住，先自己算。'
+      : (q.safe ? '已產生隨機題；這次剛好仍是 safe，可以按「隨機出題（可能不安全）」再抽一次。' : '已產生<strong>unsafe</strong>的隨機題：試試 Safety 闖關，會發現找不到下一位可完成的 process。');
+    loadBankerState(q, q.req, wantSafe ? 'ok' : (q.safe ? 'wait' : 'bad'), msg);
+  }
+
+  $('btnBankerLoad').addEventListener('click', function () { loadBankerPreset($('bankerPreset').value); });
+  $('btnBankerReset').addEventListener('click', function () { loadBankerPreset($('bankerPreset').value); });
+  $('btnBankerRandomSafe').addEventListener('click', function () { loadRandomBanker(true); });
+  $('btnBankerRandomUnsafe').addEventListener('click', function () { loadRandomBanker(false); });
+  $('btnBankerShowNeed').addEventListener('click', function () {
+    B.needShown = !B.needShown;
+    renderNeedCells();
+  });
+  $('btnBankerRandomNeed').addEventListener('click', function () {
+    B.needShown = false;
+    renderNeedCells();
+    bankerStatusMsg('ok', 'Need 欄已遮回「?」。先自己用 Max − Allocation 再算一次。');
+  });
+  $('btnBankerApply').addEventListener('click', function () {
+    syncBankerFromInputs();
+    if (B.valid) renderBankerTable();
+  });
+  $('bankerTable').addEventListener('change', function (e) {
+    if (e.target && e.target.tagName === 'INPUT') syncBankerFromInputs();
+  });
+  $('btnBankerAutoSeq').addEventListener('click', bankerAutoStep);
+  $('btnBankerSeqReset').addEventListener('click', function () {
+    resetSafetyState();
+    renderSafety();
+    bankerFeedback('', 'Safety 闖關已重設：Work 回到 Available ' + vecStr(B.work) + '，Finish 全部 false。');
+    if (B.valid) bankerStatusMsg('ok', 'Safety 關卡已重設；Need 欄維持目前顯示狀態。');
+  });
+  $('btnBankerFillReq').addEventListener('click', function () {
+    setBankerReq(B.reqDefaults.pid, B.reqDefaults.vec);
+    var fb = $('bankerReqFeedback');
+    fb.className = 'feedback';
+    fb.textContent = '已填入本題預設請求；按「檢查這個 Request」跑三步。';
+    $('bankerReqTrace').querySelector('tbody').innerHTML = '<tr><td colspan="3" class="muted">送出請求後顯示</td></tr>';
+  });
+  $('btnBankerCheckReq').addEventListener('click', checkBankerRequest);
+  $('bankerReqPid').addEventListener('change', function () {
+    var pid = Number($('bankerReqPid').value);
+    renderReqInputs(B.needShown ? bankerNeed()[pid] : (B.alloc[pid].map(function (_, j) { return 0; })));
+  });
+
+  /* ============================================================
+     PAGE REPLACEMENT
+     ============================================================ */
+  var P = { ref: [], frames: 3, step: 0, results: {}, enabled: { FIFO: true, LRU: true, OPT: true }, timer: null, belady: null };
+  function simulatePage(ref, F, algo) {
+    var frames = [];
+    for (var i = 0; i < F; i++) frames.push(null);
+    var queue = [];
+    var lastUsed = new Map();
+    var rows = [];
+    var faults = 0, hits = 0;
+    for (var t = 0; t < ref.length; t++) {
+      var page = ref[t];
+      var hit = false, victim = null, inserted = -1;
+      var slot = frames.indexOf(page);
+      if (slot !== -1) {
+        hit = true; hits++;
+        if (algo === 'LRU') lastUsed.set(page, t);
+      } else {
+        faults++;
+        var target = frames.indexOf(null);
+        if (target === -1) {
+          if (algo === 'FIFO') {
+            victim = queue.shift();
+            target = frames.indexOf(victim);
+          } else if (algo === 'LRU') {
+            var oldest = Infinity;
+            for (var s = 0; s < F; s++) {
+              var lu = lastUsed.get(frames[s]);
+              if (lu === undefined) lu = -1;
+              if (lu < oldest) { oldest = lu; target = s; victim = frames[s]; }
+            }
+          } else {
+            var far = -1;
+            for (var s2 = 0; s2 < F; s2++) {
+              var p2 = frames[s2];
+              var nu = Infinity;
+              for (var k = t + 1; k < ref.length; k++) { if (ref[k] === p2) { nu = k; break; } }
+              if (nu > far) { far = nu; target = s2; victim = p2; }
+            }
+          }
+        }
+        if (victim !== null && algo === 'LRU') lastUsed.delete(victim);
+        frames[target] = page;
+        inserted = target;
+        if (algo === 'FIFO') queue.push(page);
+      }
+      if (algo === 'LRU') lastUsed.set(page, t);
+      rows.push({ ref: page, frames: frames.slice(), hit: hit, fault: !hit, victim: victim, inserted: inserted });
+    }
+    return { rows: rows, faults: faults, hits: hits, frames: frames };
+  }
+  function parseRefString(str) {
+    var parts = str.trim().split(/[\s,]+/).filter(function (x) { return x.length > 0; });
+    if (!parts.length) return { ok: false, msg: '參考字串是空的，請輸入像 7,0,1,2 的 page 編號。' };
+    var arr = [];
+    for (var i = 0; i < parts.length; i++) {
+      if (!/^\d+$/.test(parts[i])) return { ok: false, msg: '第 ' + (i + 1) + ' 個 token「' + parts[i] + '」不是非負整數；請用逗號或空白分隔 page 編號。' };
+      var v = parseInt(parts[i], 10);
+      if (v > 999) return { ok: false, msg: 'page 編號 ' + v + ' 太大；請用 0–999。' };
+      arr.push(v);
+    }
+    if (arr.length > 80) return { ok: false, msg: '最多 80 個參考頁（目前 ' + arr.length + ' 個），請縮短字串。' };
+    return { ok: true, ref: arr };
+  }
+  function stopPrAuto() {
+    if (P.timer) { clearInterval(P.timer); P.timer = null; }
+    $('btnPrAuto').textContent = '自動播放';
+    $('btnPrAuto').setAttribute('aria-pressed', 'false');
+  }
+  function prMsg(kind, msg) {
+    var el = $('prStatus');
+    el.className = 'feedback' + (kind ? ' ' + kind : '');
+    el.innerHTML = msg;
+  }
+  function applyPrRef() {
+    stopPrAuto();
+    var parsed = parseRefString($('prRef').value);
+    if (!parsed.ok) { prMsg('bad', '<strong>參考字串有誤</strong>' + esc(parsed.msg)); return; }
+    P.ref = parsed.ref;
+    P.frames = Number($('prFrames').value);
+    P.step = 0;
+    P.results = {};
+    ['FIFO', 'LRU', 'OPT'].forEach(function (a) { P.results[a] = simulatePage(P.ref, P.frames, a); });
+    P.belady = {};
+    ['FIFO', 'LRU', 'OPT'].forEach(function (a) {
+      P.belady[a] = [];
+      for (var f = 1; f <= 7; f++) P.belady[a].push(simulatePage(P.ref, f, a).faults);
+    });
+    prMsg('ok', '<strong>已套用 ' + P.ref.length + ' 個參考頁、' + P.frames + ' 個 frames。</strong>按「下一步」逐步看，或按「全部展開」；總 fault 數放在各演算法卡片底部的摺疊裡，先自己算再看。');
+    renderPage();
+  }
+  function renderPage() {
+    var total = P.ref.length;
+    $('prStepReadout').textContent = '步驟 ' + P.step + ' / ' + total + '（處理了 ' + P.step + ' 個參考）';
+    $('btnPrPrev').disabled = P.step <= 0;
+    $('btnPrNext').disabled = P.step >= total;
+    $('btnPrAll').disabled = P.step >= total;
+
+    var active = ['FIFO', 'LRU', 'OPT'].filter(function (a) { return P.enabled[a]; });
+    var cardsHtml = '';
+    active.forEach(function (algo) {
+      var res = P.results[algo];
+      var rows = res.rows.slice(0, P.step);
+      var faultsSoFar = 0;
+      rows.forEach(function (r) { if (r.fault) faultsSoFar++; });
+      var head = '<th scope="col">#</th><th scope="col">Ref</th>';
+      for (var f = 0; f < P.frames; f++) head += '<th scope="col">F' + f + '</th>';
+      head += '<th scope="col">結果</th>';
+      var body = '';
+      if (!rows.length) {
+        body = '<tr><td colspan="' + (P.frames + 3) + '" class="muted">尚未開始；按「下一步」看第 1 個參考。</td></tr>';
+      } else {
+        rows.forEach(function (r, idx) {
+          var trCls = idx === rows.length - 1 ? ' class="current"' : '';
+          body += '<tr' + trCls + '><td>' + (idx + 1) + '</td><td><strong>' + r.ref + '</strong></td>';
+          for (var s = 0; s < P.frames; s++) {
+            var val = r.frames[s];
+            var cls = '';
+            if (val === null) cls = 'muted';
+            else if (r.fault && r.victim === val && s !== r.inserted) cls = 'victim';
+            else if (r.fault && s === r.inserted) cls = 'newpage';
+            else if (r.hit && val === r.ref) cls = 'hit';
+            body += '<td class="' + cls + '">' + (val === null ? '–' : val) + '</td>';
+          }
+          body += '<td class="' + (r.fault ? 'fault' : 'hit') + '">' + (r.fault ? 'Fault' : 'Hit') + '</td></tr>';
+        });
+      }
+      var nowTxt;
+      if (!P.step) nowTxt = '尚未開始（' + P.frames + ' frames）';
+      else {
+        var cur = res.rows[P.step - 1];
+        nowTxt = '第 ' + P.step + ' 步：參考 ' + cur.ref + ' → ' + (cur.fault ? 'Fault（踢掉 ' + (cur.victim === null ? '空 frame' : cur.victim) + '）' : 'Hit（已在 frame）') + '；累計 ' + faultsSoFar + ' 次 fault';
+      }
+      cardsHtml += '<div class="algo-card"><h4><span>' + algo + '</span><span class="muted small">' + P.frames + ' frames</span></h4>' +
+        '<div class="now">' + esc(nowTxt) + '</div>' +
+        '<div class="table-wrap"><table class="data"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+        '<details class="total-box"><summary>先自己算，再展開總 Page Fault 數</summary><div style="padding-top:6px">總 Page Faults：<strong>' + res.faults + '</strong>（共 ' + P.ref.length + ' 次存取；Hit ' + res.hits + ' 次）</div></details></div>';
+    });
+    if (!active.length) cardsHtml = '<div class="feedback wait">三種演算法都未勾選；請勾選 FIFO、LRU 或 Optimal 至少一種。</div>';
+    $('prCards').innerHTML = cardsHtml;
+    renderBelady();
+  }
+  function renderBelady() {
+    var tb = $('beladyTable').querySelector('tbody');
+    var h = '';
+    for (var f = 1; f <= 7; f++) {
+      h += '<tr' + (f === P.frames ? ' class="current"' : '') + '><td>' + f + '</td><td class="num">' + P.belady.FIFO[f - 1] + '</td><td class="num">' + P.belady.LRU[f - 1] + '</td><td class="num">' + P.belady.OPT[f - 1] + '</td></tr>';
+    }
+    tb.innerHTML = h;
+
+    var W = 640, H = 260, ml = 48, mr = 24, mt = 34, mb = 38;
+    var all = P.belady.FIFO.concat(P.belady.LRU, P.belady.OPT);
+    var maxV = Math.max.apply(null, all.concat([1]));
+    var x = function (fr) { return ml + ((fr - 1) / 6) * (W - ml - mr); };
+    var y = function (v) { return H - mb - (v / maxV) * (H - mt - mb); };
+    var svg = '<title id="beladyTitle">Belady 異常折線圖</title><desc id="beladyDesc">橫軸為 frame 數 1 到 7，縱軸為總 page fault 數；FIFO、LRU、Optimal 三條線即時由目前參考字串計算。</desc>';
+    for (var g = 0; g <= 4; g++) {
+      var gv = Math.round(maxV * g / 4);
+      var gy = y(gv);
+      svg += '<line x1="' + ml + '" y1="' + gy.toFixed(1) + '" x2="' + (W - mr) + '" y2="' + gy.toFixed(1) + '" stroke="#d9e0da" stroke-width="1"/>';
+      svg += '<text x="' + (ml - 8) + '" y="' + (gy + 3).toFixed(1) + '" text-anchor="end" font-size="10" fill="#5f6f69" font-family="monospace">' + gv + '</text>';
+    }
+    svg += '<line x1="' + ml + '" y1="' + (H - mb) + '" x2="' + (W - mr) + '" y2="' + (H - mb) + '" stroke="#7d9188" stroke-width="1.2"/>';
+    svg += '<line x1="' + ml + '" y1="' + mt + '" x2="' + ml + '" y2="' + (H - mb) + '" stroke="#7d9188" stroke-width="1.2"/>';
+    for (var fr = 1; fr <= 7; fr++) {
+      svg += '<text x="' + x(fr).toFixed(1) + '" y="' + (H - mb + 16) + '" text-anchor="middle" font-size="10" fill="#5f6f69" font-family="monospace">' + fr + '</text>';
+    }
+    svg += '<text x="' + ((ml + W - mr) / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="#3d4c48">frames 數</text>';
+    svg += '<text x="12" y="' + ((mt + H - mb) / 2) + '" text-anchor="middle" font-size="10.5" fill="#3d4c48" transform="rotate(-90 12 ' + ((mt + H - mb) / 2) + ')">總 page faults</text>';
+    var colors = { FIFO: '#a85a00', LRU: '#0e625b', OPT: '#1d4f7c' };
+    var labels = { FIFO: 'FIFO', LRU: 'LRU', OPT: 'Optimal' };
+    var lx = ml;
+    ['FIFO', 'LRU', 'OPT'].forEach(function (algo) {
+      svg += '<line x1="' + lx + '" y1="14" x2="' + (lx + 20) + '" y2="14" stroke="' + colors[algo] + '" stroke-width="3"/>';
+      svg += '<text x="' + (lx + 26) + '" y="18" font-size="11.5" fill="#14201e" font-weight="700">' + labels[algo] + '</text>';
+      lx += 112;
+    });
+    ['FIFO', 'LRU', 'OPT'].forEach(function (algo) {
+      var vals = P.belady[algo];
+      var pts = vals.map(function (v, i) { return x(i + 1).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+      svg += '<polyline points="' + pts + '" fill="none" stroke="' + colors[algo] + '" stroke-width="2.4" stroke-linejoin="round"/>';
+      vals.forEach(function (v, i) {
+        svg += '<circle cx="' + x(i + 1).toFixed(1) + '" cy="' + y(v).toFixed(1) + '" r="3.4" fill="#fff" stroke="' + colors[algo] + '" stroke-width="2"><title>' + labels[algo] + '，' + (i + 1) + ' frames：' + v + ' faults</title></circle>';
+      });
+    });
+    var anomalies = [];
+    for (var f2 = 2; f2 <= 7; f2++) {
+      if (P.belady.FIFO[f2 - 1] > P.belady.FIFO[f2 - 2]) {
+        anomalies.push({ from: f2 - 1, to: f2, a: P.belady.FIFO[f2 - 2], b: P.belady.FIFO[f2 - 1] });
+        svg += '<line x1="' + x(f2 - 1).toFixed(1) + '" y1="' + y(P.belady.FIFO[f2 - 2]).toFixed(1) + '" x2="' + x(f2).toFixed(1) + '" y2="' + y(P.belady.FIFO[f2 - 1]).toFixed(1) + '" stroke="#a3271f" stroke-width="5" opacity=".75" stroke-linecap="round"/>';
+      }
+    }
+    if (anomalies.length) {
+      var an = anomalies[0];
+      svg += '<text x="' + ((x(an.from) + x(an.to)) / 2).toFixed(1) + '" y="' + (y(Math.max(an.a, an.b)) - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#a3271f">Belady 異常：' + an.from + '→' + an.to + ' frames，fault ' + an.a + '→' + an.b + '</text>';
+    } else {
+      svg += '<text x="' + (W - mr) + '" y="18" text-anchor="end" font-size="10.5" fill="#5f6f69">目前字串的 FIFO 沒有上升（無 Belady 異常）</text>';
+    }
+    $('beladyChart').innerHTML = svg;
+  }
+  function prNext() {
+    if (P.step < P.ref.length) { P.step++; renderPage(); }
+    if (P.step >= P.ref.length) stopPrAuto();
+  }
+  function prToggleAuto() {
+    if (P.timer) { stopPrAuto(); return; }
+    if (P.step >= P.ref.length) P.step = 0;
+    var btn = $('btnPrAuto');
+    btn.textContent = '暫停播放';
+    btn.setAttribute('aria-pressed', 'true');
+    renderPage();
+    P.timer = setInterval(prNext, 650);
+  }
+  $('btnPrApply').addEventListener('click', applyPrRef);
+  $('prFrames').addEventListener('change', applyPrRef);
+  $('prRef').addEventListener('keydown', function (e) { if (e.key === 'Enter') applyPrRef(); });
+  $('btnPrNext').addEventListener('click', function () { stopPrAuto(); prNext(); });
+  $('btnPrPrev').addEventListener('click', function () { stopPrAuto(); if (P.step > 0) { P.step--; renderPage(); } });
+  $('btnPrAll').addEventListener('click', function () { stopPrAuto(); P.step = P.ref.length; renderPage(); });
+  $('btnPrReset').addEventListener('click', function () { stopPrAuto(); P.step = 0; renderPage(); });
+  $('btnPrAuto').addEventListener('click', prToggleAuto);
+  ['FIFO', 'LRU', 'OPT'].forEach(function (a) {
+    $('prAlgo' + a.charAt(0) + a.slice(1).toLowerCase()).addEventListener('change', function (e) {
+      P.enabled[a] = e.target.checked;
+      if (!P.enabled.FIFO && !P.enabled.LRU && !P.enabled.OPT) prMsg('wait', '請至少勾選一種演算法。');
+      renderPage();
+    });
+  });
+  $('btnPrRandom').addEventListener('click', function () {
+    var len = randInt(20, 28), maxPage = randInt(5, 9);
+    var arr = [];
+    for (var i = 0; i < len; i++) arr.push(randInt(0, maxPage));
+    $('prRef').value = arr.join(',');
+    $('prFrames').value = String(randInt(2, 5));
+    applyPrRef();
+    prMsg('ok', '已隨機產生 ' + len + ' 個參考頁（page 0–' + maxPage + '）、' + $('prFrames').value + ' 個 frames。先自己算前幾步，再按「下一步」對答案。');
+  });
+  $$('[data-pr-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-pr-preset');
+      var map = {
+        slide: { ref: '7,0,1,2,0,3,0,4,2,3,0,3,0,3,2,1,2,0,1,7,0,1', f: 3 },
+        hw108: { ref: '1,2,3,4,2,1,5,6,2,1,2,3,7,6,3,2,1,2,3,6', f: 3 },
+        hw109: { ref: '7,2,3,1,2,5,3,4,6,7,7,1,0,5,4,6,2,3,0,1', f: 3 },
+        belady: { ref: '1,2,3,4,1,2,5,1,2,3,4,5', f: 3 }
+      };
+      var d = map[key];
+      if (!d) return;
+      $('prRef').value = d.ref;
+      $('prFrames').value = String(d.f);
+      applyPrRef();
+    });
+  });
+
+  /* ============================================================
+     EAT / TLB
+     ============================================================ */
+  var eatTimers = [];
+  function clearEatFlow(resetBadge) {
+    eatTimers.forEach(function (t) { clearTimeout(t); });
+    eatTimers = [];
+    $$('#eatFlow .node, #eatFlow .edge').forEach(function (el) { el.classList.remove('active'); });
+    if (resetBadge) {
+      var b = $('eatSimBadge');
+      b.className = 'sim-badge';
+      b.textContent = '數值已更新：按「模擬一次 TLB Hit／Miss」重看路徑。';
+    }
+  }
+  function renderEat() {
+    clearEatFlow(true);
+    var eps = Number($('eatEps').value);
+    var m = Number($('eatMem').value);
+    var hPct = Number($('eatHit').value);
+    var h = hPct / 100;
+    $('eatEpsOut').textContent = fmt(eps) + ' ns';
+    $('eatMemOut').textContent = fmt(m) + ' ns';
+    $('eatHitOut').textContent = fmt(hPct) + '%';
+    var hitT = eps + m;
+    var missT = eps + 2 * m;
+    var eat = h * hitT + (1 - h) * missT;
+    var eatAlt = eps + m * (2 - h);
+    var noTlb = 2 * m;
+
+    $('eatFormula').innerHTML =
+      'EAT = h × (ε + m) + (1 − h) × (ε + 2m) = ε + m(2 − h)' +
+      '<span class="big">= ' + fmt(h) + ' × (' + fmt(eps) + ' + ' + fmt(m) + ') + ' + fmt(1 - h) + ' × (' + fmt(eps) + ' + 2×' + fmt(m) + ')</span>' +
+      '= ' + fmt(h) + ' × ' + fmt(hitT) + ' + ' + fmt(1 - h) + ' × ' + fmt(missT) + ' = ' + fmt(h * hitT) + ' + ' + fmt((1 - h) * missT) + ' = <strong>' + fmt(eat) + ' ns</strong>';
+
+    $('eatSteps').innerHTML =
+      '<p><strong>① 已知量（從哪裡來）：</strong>ε = <code>' + fmt(eps) + ' ns</code>（TLB 查詢時間，滑桿 1）；m = <code>' + fmt(m) + ' ns</code>（記憶體存取時間，滑桿 2）；h = <code>' + fmt(h) + '</code>（hit ratio，' + fmt(hPct) + '% ÷ 100）。</p>' +
+      '<p><strong>② 沒有 TLB 的基準：</strong>查 page table（m）＋讀資料（m）= 2m = ' + fmt(m) + ' + ' + fmt(m) + ' = <code>' + fmt(noTlb) + ' ns</code>。</p>' +
+      '<p><strong>③ TLB Hit 路徑（機率 h）：</strong>查 TLB（ε）找到 frame，再讀記憶體（m）→ ε + m = ' + fmt(eps) + ' + ' + fmt(m) + ' = <code>' + fmt(hitT) + ' ns</code>。為什麼不是 2m？因為不用再查記憶體裡的 page table。</p>' +
+      '<p><strong>④ TLB Miss 路徑（機率 1 − h = ' + fmt(1 - h) + '）：</strong>查 TLB（ε，沒找到）→ 到記憶體查 page table（m）→ 再讀記憶體資料（m）→ ε + 2m = ' + fmt(eps) + ' + 2×' + fmt(m) + ' = <code>' + fmt(missT) + ' ns</code>。為什麼比 hit 多一個 m？因為多了一次「查 page table」的記憶體存取。</p>' +
+      '<p><strong>⑤ 加權平均（EAT）：</strong>EAT = h × hit + (1 − h) × miss = ' + fmt(h) + ' × ' + fmt(hitT) + ' + ' + fmt(1 - h) + ' × ' + fmt(missT) + ' = ' + fmt(h * hitT) + ' + ' + fmt((1 - h) * missT) + ' = <code>' + fmt(eat) + ' ns</code>。</p>' +
+      '<p><strong>⑥ 等價公式驗算：</strong>ε + m(2 − h) = ' + fmt(eps) + ' + ' + fmt(m) + ' × (2 − ' + fmt(h) + ') = ' + fmt(eps) + ' + ' + fmt(m) + ' × ' + fmt(2 - h) + ' = <code>' + fmt(eatAlt) + ' ns</code>。兩種算法一致（小數誤差內）。</p>' +
+      '<p><strong>⑦ 什麼時候停／怎麼檢查合理：</strong>h 必在 0–1，所以 ε + m ≤ EAT ≤ ε + 2m；本題 ' + fmt(hitT) + ' ≤ ' + fmt(eat) + ' ≤ ' + fmt(missT) + ' 成立。h=1 時 EAT = ε+m = ' + fmt(hitT) + ' ns。</p>';
+
+    var cls = (m * h + eps > noTlb) ? 'wait' : 'ok';
+    $('eatSummary').className = 'feedback ' + cls;
+    $('eatSummary').innerHTML = '<strong>EAT = ' + fmt(eat) + ' ns</strong>（ε=' + fmt(eps) + '、m=' + fmt(m) + '、h=' + fmt(h) + '）。TLB hit 一次 ' + fmt(hitT) + ' ns、miss 一次 ' + fmt(missT) + ' ns；無 TLB 要 ' + fmt(noTlb) + ' ns，差距（無 TLB − EAT）= ' + fmt(noTlb - eat) + ' ns。';
+  }
+  function simulateEat(kind) {
+    clearEatFlow(false);
+    var eps = Number($('eatEps').value), m = Number($('eatMem').value), hPct = Number($('eatHit').value), h = hPct / 100;
+    var nodes, edges;
+    if (kind === 'hit') {
+      nodes = ['nCpu', 'nTlb', 'nMem', 'nData'];
+      edges = ['e0', 'eHit', 'eMem'];
+    } else {
+      nodes = ['nCpu', 'nTlb', 'nPT', 'nMem', 'nData'];
+      edges = ['e0', 'eMiss', 'ePt', 'eMem'];
+    }
+    var badge = $('eatSimBadge');
+    badge.className = 'sim-badge ' + kind;
+    badge.textContent = kind === 'hit'
+      ? 'TLB Hit 路徑：查 TLB（ε=' + fmt(eps) + '）→ 讀實體記憶體（m=' + fmt(m) + '）＝ ' + fmt(eps + m) + ' ns；發生機率 h = ' + fmt(h) + '。'
+      : 'TLB Miss 路徑：查 TLB（ε=' + fmt(eps) + '）→ 查記憶體 page table（m=' + fmt(m) + '）→ 讀實體記憶體（m=' + fmt(m) + '）＝ ' + fmt(eps + 2 * m) + ' ns；發生機率 1 − h = ' + fmt(1 - h) + '。';
+    nodes.forEach(function (id, idx) {
+      eatTimers.push(setTimeout(function () { var el = $(id); if (el) el.classList.add('active'); }, idx * 130));
+    });
+    edges.forEach(function (id, idx) {
+      eatTimers.push(setTimeout(function () { var el = $(id); if (el) el.classList.add('active'); }, idx * 130 + 60));
+    });
+  }
+  ['eatEps', 'eatMem', 'eatHit'].forEach(function (id) { $(id).addEventListener('input', renderEat); });
+  $('btnEatSimHit').addEventListener('click', function () { simulateEat('hit'); });
+  $('btnEatSimMiss').addEventListener('click', function () { simulateEat('miss'); });
+  $$('[data-eat-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var k = btn.getAttribute('data-eat-preset');
+      var map = {
+        hw925: { eps: 2, mem: 50, hit: 75 },
+        slide80: { eps: 0, mem: 10, hit: 80 },
+        slide99: { eps: 0, mem: 10, hit: 99 },
+        slow: { eps: 5, mem: 100, hit: 10 }
+      };
+      var d = map[k];
+      if (!d) return;
+      $('eatEps').value = d.eps; $('eatMem').value = d.mem; $('eatHit').value = d.hit;
+      renderEat();
+    });
+  });
+
+  /* ============ INIT ============ */
+  setDiningMode('monitor');
+  loadBankerPreset('p0');
+  applyPrRef();
+  renderEat();
+})();
+</script>
+</body>
+</html>
