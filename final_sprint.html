@@ -287,11 +287,17 @@ tr.hl td{background:#FFF6DE}
 .cd-item.no{border-color:var(--red); background:var(--red-soft)}
 .cd-q{font-size:14.5px; line-height:1.6; margin:0 0 7px}
 .cd-q .cd-no, .cd-sent .cd-no{display:inline-block; margin-right:6px; font-family:var(--font-mono); font-weight:700; font-size:13px; color:var(--muted)}
-.cd-q .zh-block{margin-top:3px; font-size:13px; color:var(--ink2)}
+.cd-zh-btn{display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:4px 12px; min-height:32px; border:1px solid var(--line); border-radius:999px; background:#F7F9FC; font:600 12.5px var(--font-body); color:var(--ink2); cursor:pointer; line-height:1.2}
+.cd-zh-btn:hover{border-color:var(--amber); color:#7A4A00; background:#FFF9EC}
+.cd-zh-btn[aria-expanded="true"]{background:#FFF3D6; border-color:var(--amber); color:#7A4A00}
+.cd-zh-btn .cv{font-size:10px; line-height:1}
+.cd-zh{display:none; margin-top:6px; padding:6px 10px; border-left:3px solid var(--amber); background:#FFF9EC; border-radius:0 6px 6px 0; font-size:13.5px; line-height:1.65; color:var(--ink2)}
+.cd-zh.open{display:block}
+.cd-zh p{margin:0}
 .cd-zhq{margin-top:3px; font-size:14px; line-height:1.6; font-weight:600}
 .cd-tag{display:inline-block; margin-right:6px; padding:0 6px; border:1px solid var(--line); border-radius:3px; background:#F7F9FC; font-size:11.5px; font-weight:700; color:var(--muted); vertical-align:1px; white-space:nowrap}
 .cd-opts{display:flex; gap:6px; flex-wrap:wrap}
-.cd-opt{padding:5px 11px; border:1px solid var(--line); border-radius:999px; background:#fff; font:600 13.5px var(--font-body); color:var(--ink); cursor:pointer; text-align:left; line-height:1.4}
+.cd-opt{padding:6px 13px; min-height:34px; border:1px solid var(--line); border-radius:999px; background:#fff; font:600 13.5px var(--font-body); color:var(--ink); cursor:pointer; text-align:left; line-height:1.4}
 .cd-opt:hover{border-color:var(--blue); background:#F3F7FD}
 .cd-opt.sel{background:var(--ink); border-color:var(--ink); color:#fff}
 .cd-opt.ok{background:var(--green); border-color:var(--green); color:#fff}
@@ -301,7 +307,6 @@ tr.hl td{background:#FFF6DE}
 .cd-item.ok .cd-why, .cd-item.no .cd-why{display:block}
 .cd-why .cd-why-zh{font-size:12.5px; color:var(--ink2); margin-top:2px}
 .cd-sent{line-height:2.15; font-size:14.5px}
-.cd-sent .zh-block{font-size:13px; color:var(--ink2); line-height:1.7; margin-top:2px}
 .cd-sent input{width:150px; height:30px; padding:2px 8px; border:1px solid var(--line); border-bottom:2px solid var(--ink); border-radius:3px; background:#fff; font-family:var(--font-mono); font-size:14px; color:var(--ink); vertical-align:baseline}
 .cd-sent input:focus{outline:2px solid var(--blue); outline-offset:1px; border-color:var(--blue)}
 .cd-sent input.ok{background:var(--green-soft); border-color:var(--green); color:#0E5533; font-weight:700}
@@ -1900,7 +1905,7 @@ function mountConceptDrill(box, topic){
   function render(){
     const matchHtml = matchItems.map((m, qi) => {
       const head = m.lang === 'en'
-        ? `<span class="cd-tag">English clue</span>${esc(m.ref.en)}<div class="zh zh-block">${esc(m.ref.zh)}</div>`
+        ? `<span class="cd-tag">English clue</span>${esc(m.ref.en)}<div><button type="button" class="cd-zh-btn" data-zh="cdZhA-${qi}" aria-expanded="false" aria-controls="cdZhA-${qi}" data-off="顯示中文提示" data-on="隱藏中文提示"><span class="cv">▸</span>顯示中文提示</button></div><div class="cd-zh" id="cdZhA-${qi}">${esc(m.ref.zh)}</div>`
         : `<span class="cd-tag">中 → 英</span>Which term matches this Chinese description?<div class="cd-zhq">${esc(m.ref.zh)}</div>`;
       const opts = m.opts.map(term =>
         `<button type="button" class="cd-opt" data-q="${qi}" data-term="${esc(term)}">${esc(term)}</button>`).join('');
@@ -1916,9 +1921,9 @@ function mountConceptDrill(box, topic){
       const maxLen = Math.max.apply(null, b.ref.ans.map(a => String(a).length));
       const w = Math.max(96, Math.min(230, maxLen * 10 + 36));
       return `<div class="cd-item" data-b="${bi}">
-        <div class="cd-sent"><span class="cd-no">${bi + 1}.</span>${esc(parts[0])}<input type="text" class="cd-input" id="cdIn-${bi}" name="cd-${esc(topic.id)}-${bi}" value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Blank ${bi + 1}" placeholder="type here" style="width:${w}px">${esc(parts[1] || '')}
-          <div class="zh zh-block">${esc(zhParts[0])}<b>＿＿＿</b>${esc(zhParts[1] || '')}</div>
-        </div>
+        <div class="cd-sent"><span class="cd-no">${bi + 1}.</span>${esc(parts[0])}<input type="text" class="cd-input" id="cdIn-${bi}" name="cd-${esc(topic.id)}-${bi}" value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Blank ${bi + 1}" placeholder="type here" style="width:${w}px">${esc(parts[1] || '')}</div>
+        <button type="button" class="cd-zh-btn" data-zh="cdZhB-${bi}" aria-expanded="false" aria-controls="cdZhB-${bi}" data-off="顯示中文提示" data-on="隱藏中文提示"><span class="cv">▸</span>顯示中文提示</button>
+        <div class="cd-zh" id="cdZhB-${bi}">${esc(zhParts[0])}<b>＿＿＿</b>${esc(zhParts[1] || '')}</div>
         <div class="cd-why" id="cdWhyB-${bi}"></div>
       </div>`;
     }).join('');
@@ -1929,11 +1934,13 @@ function mountConceptDrill(box, topic){
         <div class="sim-controls">
           <button type="button" class="btn small primary" id="cdNew">🎲 換一組 New Random</button>
           <button type="button" class="btn small ghost" id="cdRetry">重設作答 Reset answers</button>
+          <button type="button" class="btn small ghost" id="cdZhAll" aria-pressed="false">中文提示：全部顯示</button>
           <span id="cdProg" class="small"></span>
         </div>
         <div class="bk-q">
           <p><b>${esc(d.introEN)}</b></p>
-          <div class="zh zh-block"><p>${esc(d.introZH)}</p></div>
+          <button type="button" class="cd-zh-btn" data-zh="cdZhIntro" aria-expanded="false" aria-controls="cdZhIntro" data-off="顯示中文說明" data-on="隱藏中文說明"><span class="cv">▸</span>顯示中文說明</button>
+          <div class="cd-zh" id="cdZhIntro"><p>${esc(d.introZH)}</p></div>
         </div>
         <div class="bk-sec" id="cdMatchSec" style="border-top:0">
           <div class="bk-sec-head"><span class="stepno">A</span><span class="lab">名詞配對 · Term Matching（每題點一個術語）</span></div>
@@ -1958,7 +1965,24 @@ function mountConceptDrill(box, topic){
     $('#cdRetry', box).addEventListener('click', resetAnswers);
     $('#cdGradeA', box).addEventListener('click', gradeA);
     $('#cdGradeB', box).addEventListener('click', gradeB);
+    $('#cdZhAll', box).addEventListener('click', toggleAllZh);
     updateProg();
+  }
+
+  function setZhBtn(btn, open){
+    const panel = $('#' + btn.dataset.zh, box);
+    if(!panel) return;
+    panel.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.innerHTML = `<span class="cv">${open ? '▾' : '▸'}</span>${open ? btn.dataset.on : btn.dataset.off}`;
+  }
+  function toggleAllZh(){
+    const btn = $('#cdZhAll', box);
+    const all = $$('.cd-zh-btn', box);
+    const anyClosed = all.some(b => b.getAttribute('aria-expanded') !== 'true');
+    all.forEach(b => setZhBtn(b, anyClosed));
+    btn.setAttribute('aria-pressed', anyClosed ? 'true' : 'false');
+    btn.textContent = anyClosed ? '中文提示：全部隱藏' : '中文提示：全部顯示';
   }
 
   function gradeA(){
@@ -2034,6 +2058,8 @@ function mountConceptDrill(box, topic){
   }
 
   box.addEventListener('click', e => {
+    const zb = e.target.closest ? e.target.closest('.cd-zh-btn') : null;
+    if(zb){ setZhBtn(zb, zb.getAttribute('aria-expanded') !== 'true'); return; }
     const btn = e.target.closest ? e.target.closest('.cd-opt') : null;
     if(!btn || gradedA || btn.disabled) return;
     const qi = Number(btn.dataset.q);
@@ -2167,7 +2193,8 @@ function mountBankers(box){
     <div class="bk-q">
       <p><b>Random drill.</b> Consider the following snapshot of a system with five processes T0 through T4 and three resource types A, B, and C.</p>
       <p>(1) Fill in the <b>Need</b> matrix. (2) Give a safe sequence and show your work. (3) <span id="bkQReq"></span> Can the request be granted immediately? Justify your answer.</p>
-      <div class="zh zh-block"><p>五個執行緒 T0–T4、三種資源 A、B、C。Allocation、Max、Available 已給定，Need 自己算完填入空格。(2) 點 T 依序排出安全序列。(3) 判斷這筆申請能不能立即核准（Grant 或 Wait）。</p></div>
+      <button type="button" class="cd-zh-btn" data-zh="bkIntroZh" aria-expanded="false" aria-controls="bkIntroZh" data-off="顯示中文說明" data-on="隱藏中文說明"><span class="cv">▸</span>顯示中文說明</button>
+      <div class="cd-zh" id="bkIntroZh"><p>五個執行緒 T0–T4、三種資源 A、B、C。Allocation、Max、Available 已給定，Need 自己算完填入空格。(2) 點 T 依序排出安全序列。(3) 判斷這筆申請能不能立即核准（Grant 或 Wait）。</p></div>
     </div>
     <div class="bk-avail"><span>Available = <b id="bkDAvail"></b></span><span>Total resources = <b id="bkDTotal"></b></span><span class="small">Allocation、Max、Available 已給定 · Need（黃底格）自己填</span></div>
     <div class="table-wrap"><table class="bk-table banker-grid" id="bkDTable" aria-label="Banker drill table"></table></div>
@@ -2547,6 +2574,16 @@ function mountBankers(box){
   }
   $b('#bkTabDrill').addEventListener('click', () => setMode('drill'));
   $b('#bkTabSim').addEventListener('click', () => setMode('sim'));
+  box.addEventListener('click', e => {
+    const zb = e.target.closest ? e.target.closest('.cd-zh-btn') : null;
+    if(!zb) return;
+    const panel = $b('#' + zb.dataset.zh);
+    if(!panel) return;
+    const open = zb.getAttribute('aria-expanded') !== 'true';
+    panel.classList.toggle('open', open);
+    zb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    zb.innerHTML = `<span class="cv">${open ? '▾' : '▸'}</span>${open ? zb.dataset.on : zb.dataset.off}`;
+  });
 
   drawGrid();
   renderDrill();
