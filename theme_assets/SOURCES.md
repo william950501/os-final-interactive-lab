@@ -13,8 +13,12 @@
 > （Tenor 搜尋下載，來源見 §16），配置 25 個貼圖槽位（考卷 E1–E12、複習頁 R2–R14，另把既有側欄探頭與完成搖擺加框）；
 > 複習頁（13 題 Topic Review）改為深色酒紅主題；考卷篩選工具列改為可折疊（預設展開，狀態記在 localStorage
 > 鍵 `osFinalSprint_epBarCollapsed_v1`）。
-> 目前大小：`games/final_sprint.html` 與 `_ghpages_lab/final_sprint.html` 皆 2,819,945 bytes（兩份位元組相同），
-> `_ghpages_lab/index.html` 582,693 bytes（第四批未動）。實際內嵌素材清單與尺寸見 `_ghpages_lab/README.md`；重建方式見本檔 §15。
+> 第五批「e-hentai 畫集素材」（2026-12-22，只改 final_sprint，不動實驗室首頁）：新增 8 張靜態素材與 10 張動態 WebP
+> （e-hentai 畫集《[Alliance Arts, WHO YOU] Drunken Goddess Reflux - DIGITAL ARTWORKS》p1–p242，來源見 §17），
+> 配置考卷 E13–E21、複習頁 R15–R22 共 17 個新槽位（R21 覆蓋既有 R5 小貼圖），並新增「休息區 Artbook」畫廊
+> （頂欄按鈕＋左下浮動鈕，開啟後可看全部 242 張素材，含 73 張動態 WebP；圖檔放 `theme_assets/artbook_web/`，不內嵌）。
+> 目前大小：`games/final_sprint.html` 與 `_ghpages_lab/final_sprint.html` 皆 2,977,911 bytes（兩份位元組相同），
+> `_ghpages_lab/index.html` 582,693 bytes（第四、五批未動）。實際內嵌素材清單與尺寸見 `_ghpages_lab/README.md`；重建方式見本檔 §15。
 
 - Steam App ID：4150720（Store 頁：https://store.steampowered.com/app/4150720/ ）
 - 官方商店資料名稱：酒鬼女神的酒诡（簡中）／PUKEY GODDESS SHOT TRICK（英文頁）
@@ -550,3 +554,129 @@ PYTHONIOENCODING=utf-8 python notes/_source/build_lab_theme.py
 - **複習頁深色酒紅主題**：`#viewReview` 全面改深色（底色 `#120814`、字 `#F4E9EC`、金 `#F5C451`、桃紅 `#FF5C8A`、薄荷 `#3FE0D0`、綠 `#4FE0A0`），側欄、主題卡、解答卡、中文注解框、表格、所有模擬器（Banker、Address Translation、EAT、Working-Set、RSA、Concept Drill、Page Replacement）與按鈕一併套用；列印時還原為淺色白底。
 - 第四批只改 `games/final_sprint.html` 與 `_ghpages_lab/final_sprint.html`（兩份位元組相同），未動 `_ghpages_lab/index.html`。
 - 重建：改完 `theme.css` 或 `build_theme.py` 後執行 `PYTHONIOENCODING=utf-8 python notes/_source/build_theme.py`；注意此腳本只覆寫兩份 HTML 的 `/*THEME_IMG_START*/`–`/*THEME_JS_END*/` 區段，不會同步區段以外的 HTML／JS，若另一份檔案的內文有落差需手動複製整份。
+
+## 17. 第五批：e-hentai 畫集素材（2026-12-22）
+
+### 17.1 來源與授權
+
+- 畫集：**`[Alliance Arts, WHO YOU] Drunken Goddess Reflux - DIGITAL ARTWORKS`**，來源頁 <https://e-hentai.org/g/4391111/8f447f1524/>，2026-12-22 下載，共 242 頁（p1–p169 靜態、p170–p242 動態 APNG）。
+- 下載方式：未登入的匿名下載，e-hentai 提供的是畫廊顯示尺寸（1280 寬或頁面顯示尺寸）；原始全尺寸 PNG 需登入 e-hentai 才能取得，本批**沒有**取得原始全尺寸檔。
+- 原始檔保存在專案根目錄 `ehentai_4391111_Drunken_Goddess_Reflux/`（未修改）：`_info.txt`、`page_001.png`–`page_242.png`（全部 1280×720；169 張靜態 PNG＋73 張動態 APNG）、`_originals/`（73 個 GIF、39 個 PNG、130 個 WebP），合計約 745 MB。另有一份備份在使用者 C 槽圖片區 `C:\Users\willi\Pictures\ehentai_4391111_Drunken_Goddess_Reflux\`，不進 git。
+- 依使用者 2026-12-22 裁決：畫集素材放進期末考刷題卷（`games/final_sprint.html`）做兩用途——(1) 精選 18 張（8 靜態＋10 動態）內嵌到考卷／複習頁的裝飾槽位；(2) 新增「休息區 Artbook」畫廊，讀累了就點開看全部 242 張（含 73 張動態）。使用者並裁決「兩份同步」、「不限制大小」、「直接上傳 GitHub」。
+- 授權與用途：僅個人複習自用、非商業用途；版權歸原作者（Alliance Arts、WHO YOU）與原畫集製作方所有；若任何權利人認為使用不當，將立即刪除相關檔案、內嵌內容與線上頁面中的素材（`_ghpages_lab/README.md` 附 GitHub Issue 聯絡方式）。
+- 畫廊保留畫集原頁內容，未另行合成中文字；內嵌的 18 張素材皆取自無中文字畫面（像素圖示、Q 版表情、手勢動畫）。
+
+### 17.2 畫廊圖（242 張，不內嵌，放 `theme_assets/artbook_web/`）
+
+- 輸出：`theme_assets/artbook_web/p001.webp`–`p242.webp`，共 242 檔、合計 **10,730,164 B**（約 10.23 MiB）。`_ghpages_lab/theme_assets/artbook_web/` 是給 GitHub Pages 用的相同副本（242 檔、位元組相同），因為線上 `final_sprint.html` 用相對路徑讀圖，圖檔必須跟著上傳。
+- 靜態 169 頁（p1–p169）：合計 7,041,446 B，單檔 278 B（p144）～712,262 B（p102）。轉檔規則：帶透明／調色盤的 RGBA 圖且寬 ≤1080、寬度為 256 或 1080 者 → 無損 WebP（method=6）；其餘靜態頁縮到最寬 800（LANCZOS）→ WebP q68（method=6）。
+- 動態 73 頁（p170–p242）：合計 3,688,718 B，單檔 7,314 B（p215）～273,710 B（p208）。轉檔指令（本機 FFmpeg）：
+  ```bash
+  ffmpeg -y -loglevel error -i page_NNN.png -vf "scale=480:-2:flags=lanczos,fps=12" \
+    -c:v libwebp_anim -loop 0 -q:v 50 -compression_level 4 -an pNNN.webp
+  ```
+  即 480 寬動態 WebP、12 fps、無限循環、無音軌。
+- 畫廊圖片**沒有**用 base64 內嵌進 HTML（242 張全內嵌會多出約 14 MB）；卡片用 `<img loading="lazy" decoding="async">`，開啟畫廊後才依捲動位置延遲載入。依路徑自動選基底：`games/final_sprint.html` 用 `../theme_assets/artbook_web/`，`_ghpages_lab/final_sprint.html` 用 `theme_assets/artbook_web/`；載入失敗自動試另一個基底，再失敗卡片顯示「找不到圖片（artbook_web）」。
+
+### 17.3 靜態素材（8 張，內嵌變數 `--img-px-*`／`--img-ch-*`）
+
+原檔在 `theme_assets/artbook_2026-12-22/`（8 檔、合計 33,320 B）；`build_theme.py` 的 SPEC 以指定寬度＋品質重新編碼成內嵌用 WebP（method=6），內嵌 bytes 如下表。
+
+| 輸出檔 | 來源頁 | 畫面內容 | 原檔尺寸 | 原檔 bytes | 內嵌尺寸／品質 | 內嵌 bytes | 內嵌變數 |
+|---|---|---|---|---|---|---|---|
+| `px_art_potion.webp` | p133（`page_133.png`） | 像素粉紅藥水瓶 | 256×256 | 346 | 256×256 / q92 | 916 | `--img-px-potion` |
+| `px_art_cat.webp` | p143（`page_143.png`） | 像素灰貓 | 256×256 | 500 | 256×256 / q92 | 1,366 | `--img-px-cat` |
+| `px_art_key.webp` | p141（`page_141.png`） | 像素金色日輪鑰匙 | 256×256 | 428 | 256×256 / q92 | 1,400 | `--img-px-key` |
+| `px_art_cocktail.webp` | p139（`page_139.png`） | 像素「99」雞尾酒杯 | 256×256 | 368 | 256×256 / q92 | 1,238 | `--img-px-cocktail` |
+| `px_art_chalice.webp` | p128（`page_128.png`） | 像素粉紅聖杯 | 256×256 | 430 | 256×256 / q92 | 1,126 | `--img-px-chalice` |
+| `st_art_worried.webp` | p14（`page_014.png` 第 1 格，左上） | Q 版無奈表情（白底，自動裁掉周圍白邊） | 240×240 | 10,484 | 240×240 / q84 | 10,280 | `--img-ch-worried` |
+| `st_art_shock.webp` | p15（`page_015.png` 第 2 格，中上） | Q 版震驚表情（白底） | 240×240 | 10,418 | 240×240 / q84 | 10,264 | `--img-ch-shock` |
+| `st_art_smile.webp` | p15（`page_015.png` 第 3 格，右上） | Q 版閉眼笑（白底） | 240×240 | 10,346 | 240×240 / q84 | 10,156 | `--img-ch-smile` |
+
+- 5 張 `px_art_*` 是從 p128／p133／p139／p141／p143 的像素道具頁面直接取出的 256×256 方圖（原檔 RGB 無損 WebP）。
+- 3 張 `st_art_*` 是從 p14、p15 的 Q 版表情格自動偵測白底網格切格、裁掉外圍空白後貼到 240×240 白底方圖。
+- 靜態 8 張內嵌 raw 合計 **36,746 B**，base64 約 49,012 B。
+
+### 17.4 動態素材（10 張，內嵌變數 `--img-art-*`）
+
+原始頁 `ehentai_4391111_Drunken_Goddess_Reflux/page_NNN.png`（動態 APNG，1280×720）→ 本機 FFmpeg 轉成 `notes/_source/theme_src/art_*.webp`，`build_theme.py` 的 ANIM 原樣以 base64 內嵌。轉檔指令（10 張相同）：
+
+```bash
+ffmpeg -y -loglevel error -i page_NNN.png -vf "scale=170:-2:flags=lanczos,fps=15" \
+  -c:v libwebp_anim -loop 0 -q:v 55 -compression_level 6 -an art_XXX.webp
+```
+
+| 輸出檔（`notes/_source/theme_src/`） | 來源頁 | 畫面內容 | 尺寸 | 格數 | 內嵌 bytes | 內嵌變數 |
+|---|---|---|---|---|---|---|
+| `art_toast.webp` | p170（`page_170.png`） | 戴手套的手舉粉紅酒杯 | 170×96 | 7 | 5,554 | `--img-art-toast` |
+| `art_finger.webp` | p171（`page_171.png`） | 手指指向左上的手勢 | 170×96 | 10 | 8,012 | `--img-art-finger` |
+| `art_cheer.webp` | p199（`page_199.png`） | Q 版女神近臉微笑 | 170×96 | 5 | 8,680 | `--img-art-cheer` |
+| `art_present.webp` | p202（`page_202.png`） | Q 版女神側身展示手勢 | 170×96 | 4 | 7,488 | `--img-art-present` |
+| `art_flip.webp` | p238（`page_238.png`） | Q 版女神轉身背對 | 170×96 | 3 | 4,548 | `--img-art-flip` |
+| `art_peek.webp` | p236（`page_236.png`） | Q 版女神從下緣探頭 | 170×96 | 3 | 3,742 | `--img-art-peek` |
+| `art_point.webp` | p239（`page_239.png`） | 手指向上指、旁有星形閃光 | 170×96 | 8 | 4,226 | `--img-art-point` |
+| `art_spark.webp` | p240（`page_240.png`） | 手指向上指、旁有粉紅光點 | 170×96 | 7 | 3,350 | `--img-art-spark` |
+| `art_melt.webp` | p241（`page_241.png`） | Q 版女神融化成一灘 | 170×96 | 8 | 5,448 | `--img-art-melt` |
+| `art_tada.webp` | p242（`page_242.png`） | Q 版女神張開雙手歡呼 | 170×96 | 4 | 8,694 | `--img-art-tada` |
+
+動態 10 張內嵌 raw 合計 **59,742 B**，base64 約 79,668 B；新增 18 張合計 raw 96,488 B、base64 128,680 B。`final_sprint.html` 內嵌圖總計 **31 張靜態＋24 個動態 WebP**（55 個 `--img-*` 變數），raw 合計 1,661,378 B、base64 約 2,215,236 B，HTML 大小 2,977,911 B（兩份相同）。
+
+### 17.5 第五批槽位（17 處新配置：考卷 E13–E21、複習 R15–R22；R21 覆蓋既有 R5）
+
+全部是 CSS `::before`／`::after` 裝飾層：`pointer-events:none`（不擋點擊）、列印一律隱藏、動態素材在系統開啟「減少動態」時隱藏；部分在寬度 ≤600px 時縮小。像素圖示（`px-*`）加 `image-rendering:pixelated` 保持銳利；動態圖示放在白底圓角小卡或金框小卡內。
+
+| 編號 | 位置（CSS 選擇器） | 素材（動態與否） | 顯示尺寸（px） | 顯示條件 |
+|---|---|---|---|---|
+| E13 | `#viewExam .ep-legend::before` | `px-potion` | 24×24 像素 | 考卷圖例列開頭；列印隱藏 |
+| E14 | `#viewExam .ep-legend::after` | `px-cat` | 24×24 像素 | 考卷圖例列尾端（`margin-left:auto`）；列印隱藏 |
+| E15 | `#viewExam .ep-actions::before` | `art-finger`（動態） | 64×36（≤600px 46×28） | 作答區動作列左側；列印與減少動態時隱藏 |
+| E16 | `#viewExam .ep-q-head::after` | `art-peek`（動態） | 54×38 金框白底（≤600px 42×30） | 每題題目列右端；列印與減少動態時隱藏 |
+| E17 | `#viewExam .ep-ans-alt>summary::after` | `px-key` | 20×20 像素 | 英文解答摺疊列尾端；列印隱藏 |
+| E18 | `#viewExam .ep-empty::before` | `art-melt`（動態） | 76×62 金框白底（≤600px 54×44） | 「篩選後沒有題目」空狀態左側；列印與減少動態時隱藏 |
+| E19 | `#viewExam .ep-toggle::before` | `art-point`（動態） | 28×20 白底圓角 | 「顯示詳解」按鈕文字前；列印與減少動態時隱藏 |
+| E20 | `#viewExam .ep-instr strong::before` | `ch-shock` | 24×24 金框白底 | 考場提示框 Instructions 標題文字前；列印隱藏 |
+| E21 | `#viewExam .ep-foot::before` | `art-toast`（動態） | 64×46 金框白底（≤600px 52×38） | 頁尾品牌列開頭；列印與減少動態時隱藏 |
+| R15 | `#viewReview .side .prog::before` | `px-cocktail` | 20×20 像素 | 複習側欄進度文字前；列印隱藏 |
+| R16 | `#viewReview .topic-head h2::before` | `art-tada`（動態） | 42×34 金框白底（≤600px 32×26） | 複習主題標題前；列印與減少動態時隱藏 |
+| R17 | `#viewReview .sim-head::after` | `art-present`（動態） | 40×30 白底圓角（≤600px 30×24） | 模擬器標題列右端；列印與減少動態時隱藏 |
+| R18 | `#viewReview .done-bar .btn-row:first-child::before` | `px-chalice` | 24×24 像素 | 複習完成列按鈕組前；列印隱藏 |
+| R19 | `#viewReview .bk-res.ok::after` ／ `.bk-res.no::after` | `art-spark`（動態，ok）／ `ch-worried`（no） | 48×38 綠框白底／42×40 紅框白底 | Banker 模擬器判定結果列尾端，JS 依判定切換 `.bk-res` 的 `ok`／`no` 類別；列印兩者都隱藏，減少動態時只隱藏 `ok` 分支（`no` 為靜態，保留） |
+| R20 | `#viewReview .done-state::after` | `art-flip`（動態） | 26×22 金框白底 | 複習完成狀態文字後；列印與減少動態時隱藏 |
+| R21（覆蓋 R5） | `#viewReview .topic-body>.tsec:nth-of-type(2) .tsec-title::before` | `ch-smile`（靜態，覆蓋 R5 的 `st-q2`） | 沿用 R5：28×21 金框白底（≤600px 隱藏） | 「標準解答」區塊標題；該區塊以外的區塊標題仍用 R5；列印隱藏 |
+| R22 | `#viewReview .sim-head .tag::before` | `art-cheer`（動態） | 20×18 白底圓角 | 模擬器標籤文字前；列印與減少動態時隱藏 |
+
+- 第五批動態位置共 10 處：考卷 E15、E16、E18、E19、E21；複習 R16、R17、R19（答對分支 `art-spark`）、R20、R22。連同前四批的 8 個動態位置（E1、E2、E5、R3、R9、側欄探頭 `slide`、完成搖擺 `done-sway`、小幫手 `mascot`）共 18 個動態位置。
+- R21 以相同特異度但較晚出現的規則覆蓋 R5 的 `background`，只改「標準解答」那一個區塊標題的圖，不動 R5 本身。
+- ≤600px 時縮小的 6 處：E15、E16、E18、E21（考卷 4 處）與 R16、R17（複習 2 處），其餘新槽位尺寸不變（E13、E14、E17、E19、E20、R15、R18、R19、R20、R22）；新槽位沒有在 ≤600px 整塊隱藏的（R21 例外，沿用 R5 的 `display:none` 在 ≤600px 隱藏）。
+
+### 17.6 休息區 Artbook 畫廊（`notes/_source/theme_motion.js` 內嵌）
+
+使用者需求：「設立一區，如果我讀累了就點開，那裡看到所有素材，包括 GIF」。實作在 `notes/_source/theme_motion.js` 最前面的獨立 IIFE（`window.__epBreakInit` 防重複初始化），放在小幫手 `prefers-reduced-motion` 早退之前，因此系統開啟「減少動態」時**仍可**開啟休息區。`build_theme.py` 的 `build_js_inner()` 會檢查不得含 `</script`（實際 JS 內文 19,595 字元）。
+
+- **兩個入口**：
+  - 頂欄按鈕 `#epBreakBtn`（文字「休息區」＋18×18 像素雞尾酒杯 `--img-px-cocktail`，插在 `#zhToggle` 之前，樣式沿用 `.tool-btn`，加 `.ep-break-btn` 與 `.no-print`）。
+  - 左下角固定浮動鈕 `#epBreakFab.ep-break-fab`（金框深酒紅膠囊、20×20 像素雞尾酒杯，`left:14px; bottom:14px; z-index:46`，`no-print`；≤600px 縮成 `left:10px; bottom:10px`、12px 字）。
+- **原生 `<dialog>` 畫廊** `#epBreakDialog.ep-break-dialog.no-print`：第一次點擊才建立 DOM（`buildDialog()`）並 `showModal()`（不支援時退回 `open` 屬性），`aria-labelledby="epBreakTitle"`。外觀：金框 `#F5C451`、圓角 14px、`width:min(1180px,96vw)`、`height:min(88vh,900px)`、深色漸層底 `#1B0A14`→`#12060E`、`::backdrop` 深色模糊（`rgba(8,2,10,.84)`＋blur 3px）；≤600px 時 `width:96vw; height:90vh`。
+  - 頂部 `.ep-break-top`：小標「DRUNKEN GODDESS REFLUX · DIGITAL ARTWORKS」、標題 `<h2 id="epBreakTitle">休息區 Artbook</h2>`、說明「讀累了就點開這裡。全部 242 張素材（169 張靜態＋73 張動態 GIF），點縮圖可放大看動畫。」、右上關閉鈕 `#epBreakX`（✕，38×38）。
+  - 分類列 `.ep-break-filters#epBreakFilters`：9 個 chip（`data-f`、`aria-pressed`、選中加 `.is-on` 金色漸層）＋右側即時計數 `#epBreakCount`（`aria-live="polite"`，≤600px 換行至整列）。
+  - 縮圖格 `.ep-break-grid#epBreakGrid`：`display:grid; grid-template-columns:repeat(auto-fill,minmax(128px,1fr)); grid-auto-rows:max-content; gap:10px`（≤600px `minmax(104px,1fr)`、gap 8px），格內捲動、`align-content:start`、`overscroll-behavior:contain`；桌機 1920 寬實測每列 8 張、卡片約 131×131px，手機 390 寬每列 3 張。每張卡是 `<button class="ep-break-card" data-page="N">`：`<img loading="lazy" decoding="async" width="400" height="300" alt="酒鬼女神畫集 第 N 頁（動態）">`（`aspect-ratio:4/3; object-fit:contain; height:auto`）＋底部 `.ep-break-cap`（`#NNN` 頁號＋徽章「動態 GIF」粉紅框／「靜態」金框）。載入失敗先換另一個基底再試一次，仍失敗加 `.is-missing` 顯示「找不到圖片（artbook_web）」。
+  - 頁尾 `.ep-break-foot`：素材來源連結 <https://e-hentai.org/g/4391111/8f447f1524/>（新分頁開啟、`rel="noopener noreferrer"`）＋「[Alliance Arts, WHO YOU] Drunken Goddess Reflux - DIGITAL ARTWORKS」＋「僅個人複習自用、非商業用途；版權歸原作者所有，如有侵權立即刪除。」
+  - 放大檢視器 `.ep-break-viewer#epBreakViewer.on`（覆蓋 dialog 內部 `position:absolute; inset:0`、`rgba(10,3,9,.975)` 底）：頂列 `#epBreakViewerCap`（例如「第 187 頁 · 動態 GIF · 1 / 56」，序號是**目前篩選結果內**的序號）、`#epBreakPrev`「← 上一張」、`#epBreakNext`「下一張 →」（到頭／到尾 `disabled`）、`#epBreakBack`「返回畫廊」；中央 `.ep-break-stage` 放 `#epBreakViewerImg`（`max-width:100%; max-height:100%; object-fit:contain`，金框圓角，動態 WebP 直接播放）；底部提示「← → 換張　·　Esc 返回畫廊　·　再按 Esc 或點右上角關閉回考卷」。
+- **操作**：點任一縮圖 → 在目前篩選清單中開啟檢視器；`←`／`→` 鍵換張（檢視器開啟時）；`Esc` 第一次返回畫廊、第二次關閉 dialog；點右上 ✕ 或點 dialog 外背景關閉（檢視器開啟時點背景只返回畫廊）；關閉後焦點回到剛才的卡片（`lastPage`）。原生 `<dialog>` 的 `cancel` 事件被攔截做兩段式返回。
+- **篩選分類（互斥，合計剛好涵蓋 242 頁）**：
+
+| chip（`data-f`） | 顯示文字 | 頁數 | 頁碼規則（`catOf`） |
+|---|---|---|---|
+| `all` | 全部 | 242 | p1–p242 |
+| `animall` | 動態 GIF | 73 | p170–p242（`ANIM_FROM=170`） |
+| `static` | 靜態 | 169 | p1–p169 |
+| `chibi` | 貼圖・表情 | 21 | p8–p27（20 頁）＋p150（1 頁） |
+| `char` | 角色設定 | 21 | p1–p7、p40–p45、p58–p60、p66–p70 |
+| `cg` | CG・插畫 | 40 | p28–p39、p61–p65、p146–p149、p151–p169 |
+| `items` | 道具・像素 | 87 | p46–p57、p71–p145 |
+| `hands` | 手勢動畫 | 17 | p170–p186 |
+| `anim` | Q 版動畫 | 56 | p187–p242 |
+
+  （`static` 169 = chibi 21＋char 21＋cg 40＋items 87；`animall` 73 = hands 17＋anim 56。）
+- 畫廊 CSS 全部在 `notes/_source/theme.css` 尾端第五批區塊（`#epBreakBtn`、`.ep-break-fab`、`#epBreakDialog` 開頭）；`@media print` 隱藏 `#epBreakDialog,#epBreakBtn,#epBreakFab` 與全部第五批槽位；`@media (prefers-reduced-motion:reduce)` 只隱藏 10 個新動態槽位並停用 dialog 內過場，**不隱藏**休息區入口與畫廊。
+- 重建：畫廊圖改動時重跑 FFmpeg／PIL 轉檔寫入 `theme_assets/artbook_web/`，再整份複製到 `_ghpages_lab/theme_assets/artbook_web/`；選用素材改動時更新 `theme_assets/artbook_2026-12-22/` 與 `notes/_source/theme_src/art_*.webp`，改 `build_theme.py` 的 SPEC／ANIM，再跑 `PYTHONIOENCODING=utf-8 python notes/_source/build_theme.py`（一次同步兩份 `final_sprint.html`）。
