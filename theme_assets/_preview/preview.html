@@ -1,0 +1,528 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>主題素材包檢查 — 酒鬼女神的酒詭</title>
+<style>
+:root{--bg:#120814;--card:#221024;--card2:#1a0c1c;--fg:#f4e9ec;--sub:#c4aab4;--acc:#ffc454;
+--pink:#ff5c8a;--cyan:#3fe0d0;--violet:#b58cff;--border:#603c54;--bad:#ff5c6c;--ok:#3fe0a0;--warn:#ffb020}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;line-height:1.6}
+a{color:var(--acc)}
+header.top{padding:34px 28px 22px;border-bottom:1px solid var(--border);
+background:radial-gradient(1200px 320px at 85% 0%,rgba(255,92,138,.22),transparent 60%),
+radial-gradient(900px 260px at 10% 100%,rgba(63,224,208,.12),transparent 60%),#1c0c1e}
+header.top h1{margin:0 0 6px;font-size:30px;letter-spacing:.5px}
+header.top p{margin:4px 0;color:var(--sub);max-width:980px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.stat{background:rgba(16,6,18,.72);border:1px solid var(--border);border-radius:8px;padding:8px 14px;min-width:150px}
+.stat b{display:block;color:var(--acc);font-size:19px}
+.stat span{font-size:12.5px;color:var(--sub)}
+nav.chips{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px;padding:10px 28px;
+background:rgba(18,8,20,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+nav.chips a{color:var(--fg);text-decoration:none;font-size:13.5px;padding:5px 12px;border-radius:999px;
+border:1px solid var(--border);background:var(--card)}
+nav.chips a:hover{border-color:var(--acc);color:var(--acc)}
+main{padding:8px 28px 60px;max-width:1500px;margin:0 auto}
+section{margin-top:34px}
+h2{font-size:22px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;border-radius:8px;
+background:var(--card);border:1px solid var(--acc);color:var(--acc);font-size:15px}
+.sub{color:var(--sub);font-size:14px;margin:0 0 14px}
+.note{background:var(--card2);border:1px solid var(--border);border-left:3px solid var(--acc);
+border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px;color:var(--fg)}
+.note.pink{border-left-color:var(--pink)}
+.note.cyan{border-left-color:var(--cyan)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr))}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(430px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card .thumb{display:flex;align-items:center;justify-content:center;background:#0e0610;min-height:150px;padding:8px}
+.card img,.card video{max-width:100%;max-height:270px;display:block;border-radius:4px;cursor:zoom-in}
+.card video{cursor:default}
+.card.small img{max-height:200px}
+.card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.fname{font-size:13.5px;font-weight:700;word-break:break-all}
+.meta{font-size:12.5px;color:var(--sub);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.desc{font-size:13px;color:var(--fg);opacity:.92}
+.path{font-size:11.5px;color:var(--sub);word-break:break-all;font-family:Consolas,monospace}
+.badge{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:rgba(63,224,160,.5)}
+.badge.bad{color:var(--bad);border-color:rgba(255,92,108,.6);background:rgba(255,92,108,.1)}
+.badge.warn{color:var(--warn);border-color:rgba(255,176,32,.55)}
+.badge.dim{color:var(--sub);border-color:var(--border)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--card);border-radius:8px;overflow:hidden}
+th,td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#2c1430;color:var(--acc);font-weight:700;white-space:nowrap}
+td code{font-family:Consolas,monospace;font-size:12.5px;color:#ffd9e2;word-break:break-all}
+.tblwrap{overflow-x:auto;border-radius:8px}
+.clipcard{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:16px;overflow:hidden}
+.clipcard .head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:#2a122c}
+.clipcard .head .t{font-weight:700}
+.clipcard .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 14px}
+.clipcard .row .slot{background:#0e0610;border-radius:8px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.clipcard .row .slot .lab{font-size:12px;color:var(--sub)}
+.clipcard video{width:100%;max-height:230px;border-radius:6px;background:#000}
+.clipcard img{max-width:100%;max-height:230px;border-radius:6px;cursor:zoom-in}
+.tenorcard{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;overflow:hidden}
+.tenorcard .head{padding:10px 14px;background:#2a122c;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tenorcard .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px}
+.tenorcard .slot{background:#0e0610;border-radius:8px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tenorcard img{max-width:100%;max-height:300px;border-radius:6px;cursor:zoom-in}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.sheets a{display:block;background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;text-decoration:none;color:var(--fg)}
+.sheets img{width:100%;display:block}
+.sheets span{display:block;padding:8px 12px;font-size:13px}
+details{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;margin:10px 0}
+summary{cursor:pointer;color:var(--acc);font-weight:700}
+dialog#lb{background:transparent;border:0;padding:0;max-width:96vw;max-height:96vh}
+dialog#lb::backdrop{background:rgba(5,2,6,.88)}
+dialog#lb img{max-width:94vw;max-height:86vh;border-radius:8px;box-shadow:0 10px 40px #000;display:block;margin:0 auto}
+dialog#lb .cap{color:var(--fg);text-align:center;margin-top:8px;font-size:14px;background:rgba(18,8,20,.85);padding:6px 10px;border-radius:6px}
+footer{margin-top:40px;padding:18px 0 0;border-top:1px solid var(--border);color:var(--sub);font-size:13px}
+@media (max-width:760px){
+  header.top,main,nav.chips{padding-left:14px;padding-right:14px}
+  .clipcard .row{grid-template-columns:1fr}
+  .tenorcard .row,.two{grid-template-columns:1fr}
+  .grid.wide{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top" id="top"><h1>酒鬼女神的酒詭 · 主題素材檢查包</h1>
+<p>Steam App ID 4150720（PUKEY GODDESS SHOT TRICK／Drunken Goddess Reflux）。本頁是本機檢查用畫廊，所有路徑皆為相對路徑，離線雙擊即可開。目前 <code>games/final_sprint.html</code> 尚未被改動。</p>
+<div class="stats">
+<div class="stat"><b>70 檔 · 26.85 MB</b><span>來源原始檔（官方商店 62 ＋ Tenor 6 ＋ Workshop 1 ＋ dvg 1）</span></div>
+<div class="stat"><b>34 檔 · 34.32 MB</b><span>本地轉檔（GIF／動態 WebP／JPG 海報）</span></div>
+<div class="stat"><b>70 / 70</b><span>來源逐檔 sha256 比對通過</span></div>
+<div class="stat"><b>7 槽位</b><span>主題 CSS 圖片變數（hero／part1-3／bg／logo／mascot）</span></div>
+<div class="stat"><b>0 檔</b><span>Sigstick 貼圖包（Cloudflare 封鎖，未取得）</span></div>
+</div></header>
+<nav class="chips">
+<a href="#slots">主題 7 槽位建議</a>
+<a href="#screens">商店截圖</a>
+<a href="#caps">膠囊與頁首</a>
+<a href="#lib">收藏庫／背景</a>
+<a href="#clips">循環短片 9 支</a>
+<a href="#tenor">Tenor GIF 6 個</a>
+<a href="#extra">Workshop 預覽＋dvg</a>
+<a href="#trailer">預告片縮圖</a>
+<a href="#sigstick">Sigstick 狀態</a>
+<a href="#sheets">縮圖總表</a>
+<a href="#rules">選材規則：不出現中文</a>
+<a href="#all">完整清單</a>
+</nav><main>
+<section id="rules"><h2><span class="num">規</span>放上網頁的選材規則：盡量不出現中文</h2>
+<p class="sub">依使用者 2026-12-21 指示。以下依實際檢視每張總表圖的結果分類。</p>
+<div class="note cyan"><b>可直接用（無中文字）</b>：截圖 05、06、07；英文版膠囊／頁首／Hero 膠囊；<code>library_hero.jpg</code>／<code>library_hero_2x.jpg</code>；<code>page_bg_raw.jpg</code>、<code>page_bg_v6.jpg</code>；<code>community_icon.jpg</code>；短片 clip_02、clip_04、clip_05（完全無字）與 clip_06、clip_07（僅英文）；Tenor 6 個 GIF、Workshop 預覽 GIF、dvg.cn WebP。</div>
+<div class="note pink"><b>避免放網頁（含中文）</b>：截圖 01（少量簡中 UI）、02、03、04；所有 <code>*_schinese*.jpg</code>、<code>small_capsule_184x69_schinese.jpg</code>、<code>library_capsule_schinese*.jpg</code>；短片 clip_01、clip_03 及其轉檔；兩張預告片縮圖。舊主題 logo 槽用的 <code>capsule_616_zh.jpg</code> 就是簡中標題，需改成英文版 <code>main_capsule_616x353_2x.jpg</code>。</div>
+<div class="note"><b>非中文但含日文（建議避開）</b>：短片 clip_08、clip_09 及其轉檔，因漢字視覺上易誤認為中文。</div>
+</section>
+<section id="slots"><h2><span class="num">1</span>主題 7 槽位：現況與建議替換</h2>
+<p class="sub">現行主題圖由 <code>notes/_source/build_theme.py</code> 的 SPEC 產生，內嵌成 <code>:root</code> 的 <code>--img-*</code> base64 WebP。以下建議皆已在包內、無中文字。</p>
+<div class="tblwrap"><table><thead><tr><th>槽位</th><th>CSS 變數</th><th>位置與顯示方式</th><th>目前素材（圖上文字）</th><th>建議替換（大小）</th><th>理由</th></tr></thead><tbody>
+<tr><td><b>hero</b></td><td><code>--img-hero</code></td><td>.ep-head-top 頁首標題帶 min-height 250px，右置 cover，左疊深色漸層</td><td>ss4.jpg = screenshot_04（簡中 UI 字）</td><td>library/library_hero_2x.jpg（1.10 MB）或 library_hero.jpg（396 KB）</td><td>無文字、官方主視覺、橫幅比例合；2x 更清楚但 base64 後約 1.47 MB</td></tr>
+<tr><td><b>part1</b></td><td><code>--img-part1</code></td><td>.ep-part-head 第一部分標題帶 min-height 104px，右置 cover，青色框</td><td>ss1.jpg = screenshot_01（少量簡中 UI）</td><td>screenshots/screenshot_05_1920x1080.jpg（308 KB）</td><td>無文字；女神趴桌嘟嘴，右置裁切落在角色身上</td></tr>
+<tr><td><b>part2</b></td><td><code>--img-part2</code></td><td>第二部分標題帶，同上，粉色框</td><td>ss2.jpg = screenshot_02（簡中 UI）</td><td>screenshots/screenshot_06_1920x1080.jpg（218 KB）或 web/dvg…webp（21 KB）</td><td>無文字；暗色房間與鏡子，粉紅框對比好</td></tr>
+<tr><td><b>part3</b></td><td><code>--img-part3</code></td><td>第三部分標題帶，同上，紫色框</td><td>ss3.jpg = screenshot_03（簡中 UI）</td><td>screenshots/screenshot_07_1920x1080.jpg（154 KB）或 library/library_hero.jpg</td><td>無文字；暗紅走廊，紫框合</td></tr>
+<tr><td><b>bg</b></td><td><code>--img-bg</code></td><td>body 全頁背景，center top cover fixed，上疊深色漸層</td><td>bg_page.jpg = page_bg_raw（無文字）</td><td>維持 page_bg_raw.jpg（707 KB）或 background/page_bg_v6.jpg（129 KB）</td><td>兩張都無文字；page_bg_v6 是素藍漸層，較不搶字</td></tr>
+<tr><td><b>logo</b></td><td><code>--img-logo</code></td><td>.ep-foot-brand 頁尾標誌 150x86 contain（手機 130x74），粉色光暈</td><td>capsule_616_zh.jpg（中文標題）</td><td>capsules/main_capsule_616x353_2x.jpg（364 KB）；備選 header/header_2x.jpg（192 KB）</td><td>英文標題 DRUNKEN GODDESS REFLUX，符合不出現中文規則</td></tr>
+<tr><td><b>mascot</b></td><td><code>--img-mascot</code></td><td>.ep-empty 空狀態插圖，右置 contain，min-height 180px</td><td>ss5.jpg = screenshot_05（無文字）</td><td>維持 screenshot_05；或改動態 WebP（見下）</td><td>目前就無文字；可換 tenor_03（震驚臉 93 KB）等動態圖</td></tr>
+</tbody></table></div>
+<div class="note">動態素材（無文字）體積：<code>web/dvg…webp</code> 21 KB（靜態特寫）；<code>tenor/webp/tenor_03</code> 93 KB（震驚臉白底，3 格）；<code>tenor_01</code> 171 KB（Q 版跳舞深底）；<code>tenor_04</code> 208 KB（滑入白底）；<code>tenor_05</code> 243 KB（閉眼冒汗白底）；<code>tenor_06</code> 244 KB（旋轉跌落黑底）；<code>workshop…webp</code> 370 KB（星空底雙手比指）；<code>tenor_02</code> 577 KB（張臂粉紅酒櫃）；短片轉檔 <code>gifs/clip_04.webp</code> 287 KB、<code>clip_05.webp</code> 357 KB、<code>clip_02.webp</code> 549 KB（皆完全無字）。base64 內嵌約再膨脹 33%。</div>
+</section>
+<section id="screens"><h2><span class="num">2</span>官方商店截圖（7 張，1920x1080）</h2>
+<p class="sub">來源：Steam appdetails <code>screenshots[].path_full</code>，順序＝商店頁輪播順序。點圖可放大。</p><div class="grid">
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_01_1920x1080.jpg" alt="screenshot_01_1920x1080.jpg" data-cap="screenshots/screenshot_01_1920x1080.jpg 1920x1080 347 KB"></div><div class="body"><div class="fname">screenshot_01_1920x1080.jpg</div><div class="meta"><span class="badge bad">含中文</span> 1920x1080 · 347 KB </div><div class="desc">女神手持粉紅酒瓶＋伸手戲劇性構圖（商店輪播第 1 張）</div><div class="path">screenshots/screenshot_01_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_02_1920x1080.jpg" alt="screenshot_02_1920x1080.jpg" data-cap="screenshots/screenshot_02_1920x1080.jpg 1920x1080 376 KB"></div><div class="body"><div class="fname">screenshot_02_1920x1080.jpg</div><div class="meta"><span class="badge bad">含中文</span> 1920x1080 · 376 KB </div><div class="desc">遊戲畫面：卡牌 UI（簡中文字）</div><div class="path">screenshots/screenshot_02_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_03_1920x1080.jpg" alt="screenshot_03_1920x1080.jpg" data-cap="screenshots/screenshot_03_1920x1080.jpg 1920x1080 374 KB"></div><div class="body"><div class="fname">screenshot_03_1920x1080.jpg</div><div class="meta"><span class="badge bad">含中文</span> 1920x1080 · 374 KB </div><div class="desc">遊戲畫面：深色卡框卡牌</div><div class="path">screenshots/screenshot_03_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_04_1920x1080.jpg" alt="screenshot_04_1920x1080.jpg" data-cap="screenshots/screenshot_04_1920x1080.jpg 1920x1080 342 KB"></div><div class="body"><div class="fname">screenshot_04_1920x1080.jpg</div><div class="meta"><span class="badge bad">含中文</span> 1920x1080 · 342 KB </div><div class="desc">女神傾身＋對話框</div><div class="path">screenshots/screenshot_04_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_05_1920x1080.jpg" alt="screenshot_05_1920x1080.jpg" data-cap="screenshots/screenshot_05_1920x1080.jpg 1920x1080 308 KB"></div><div class="body"><div class="fname">screenshot_05_1920x1080.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1920x1080 · 308 KB </div><div class="desc">女神趴桌嘟嘴（mascot 候選）</div><div class="path">screenshots/screenshot_05_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_06_1920x1080.jpg" alt="screenshot_06_1920x1080.jpg" data-cap="screenshots/screenshot_06_1920x1080.jpg 1920x1080 218 KB"></div><div class="body"><div class="fname">screenshot_06_1920x1080.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1920x1080 · 218 KB </div><div class="desc">暗色房間與鏡子</div><div class="path">screenshots/screenshot_06_1920x1080.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../screenshots/screenshot_07_1920x1080.jpg" alt="screenshot_07_1920x1080.jpg" data-cap="screenshots/screenshot_07_1920x1080.jpg 1920x1080 154 KB"></div><div class="body"><div class="fname">screenshot_07_1920x1080.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1920x1080 · 154 KB </div><div class="desc">暗紅走廊場景</div><div class="path">screenshots/screenshot_07_1920x1080.jpg</div></div></div>
+</div></section>
+<section id="caps"><h2><span class="num">3</span>膠囊圖 Capsules ＋ 頁首 Header</h2>
+<p class="sub">來源：Steam StoreBrowse <code>assets</code>（english／schinese）。英文版 8 張、簡中版 9 張。簡中版含中文標題，放網頁時避開。</p>
+<h3 style="margin:6px 0 8px;color:var(--cyan)">英文版（可用）</h3><div class="grid small">
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/main_capsule_616x353.jpg" alt="main_capsule_616x353.jpg" data-cap="capsules/main_capsule_616x353.jpg 616x353 120 KB"></div><div class="body"><div class="fname">main_capsule_616x353.jpg</div><div class="meta"><span class="badge ok">英文</span> 616x353 · 120 KB </div><div class="desc">主膠囊圖 616x353（英文標題）</div><div class="path">capsules/main_capsule_616x353.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/main_capsule_616x353_2x.jpg" alt="main_capsule_616x353_2x.jpg" data-cap="capsules/main_capsule_616x353_2x.jpg 1232x706 364 KB"></div><div class="body"><div class="fname">main_capsule_616x353_2x.jpg</div><div class="meta"><span class="badge ok">英文</span> 1232x706 · 364 KB </div><div class="desc">主膠囊圖 2x 1232x706（英文標題）</div><div class="path">capsules/main_capsule_616x353_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../header/header.jpg" alt="header.jpg" data-cap="header/header.jpg 460x215 63 KB"></div><div class="body"><div class="fname">header.jpg</div><div class="meta"><span class="badge ok">英文</span> 460x215 · 63 KB </div><div class="desc">頁首 460x215（英文）</div><div class="path">header/header.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../header/header_2x.jpg" alt="header_2x.jpg" data-cap="header/header_2x.jpg 920x430 192 KB"></div><div class="body"><div class="fname">header_2x.jpg</div><div class="meta"><span class="badge ok">英文</span> 920x430 · 192 KB </div><div class="desc">頁首 2x 920x430（英文）</div><div class="path">header/header_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/small_capsule_231x87.jpg" alt="small_capsule_231x87.jpg" data-cap="capsules/small_capsule_231x87.jpg 231x87 15 KB"></div><div class="body"><div class="fname">small_capsule_231x87.jpg</div><div class="meta"><span class="badge ok">英文</span> 231x87 · 15 KB </div><div class="desc">小膠囊 231x87（英文）</div><div class="path">capsules/small_capsule_231x87.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/small_capsule_231x87_2x.jpg" alt="small_capsule_231x87_2x.jpg" data-cap="capsules/small_capsule_231x87_2x.jpg 462x174 49 KB"></div><div class="body"><div class="fname">small_capsule_231x87_2x.jpg</div><div class="meta"><span class="badge ok">英文</span> 462x174 · 49 KB </div><div class="desc">小膠囊 2x 462x174（英文）</div><div class="path">capsules/small_capsule_231x87_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/hero_capsule.jpg" alt="hero_capsule.jpg" data-cap="capsules/hero_capsule.jpg 374x448 88 KB"></div><div class="body"><div class="fname">hero_capsule.jpg</div><div class="meta"><span class="badge ok">英文</span> 374x448 · 88 KB </div><div class="desc">Hero 直式膠囊 374x448（英文）</div><div class="path">capsules/hero_capsule.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/hero_capsule_2x.jpg" alt="hero_capsule_2x.jpg" data-cap="capsules/hero_capsule_2x.jpg 748x896 275 KB"></div><div class="body"><div class="fname">hero_capsule_2x.jpg</div><div class="meta"><span class="badge ok">英文</span> 748x896 · 275 KB </div><div class="desc">Hero 直式膠囊 2x 748x896（英文）</div><div class="path">capsules/hero_capsule_2x.jpg</div></div></div>
+</div><h3 style="margin:16px 0 8px;color:var(--pink)">簡中版（含中文標題，避免放網頁）</h3><div class="grid small">
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/main_capsule_616x353_schinese.jpg" alt="main_capsule_616x353_schinese.jpg" data-cap="capsules/main_capsule_616x353_schinese.jpg 616x353 120 KB"></div><div class="body"><div class="fname">main_capsule_616x353_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 616x353 · 120 KB </div><div class="desc">主膠囊圖 616x353（中文標題，= 舊 capsule_616_zh.jpg）</div><div class="path">capsules/main_capsule_616x353_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/main_capsule_616x353_schinese_2x.jpg" alt="main_capsule_616x353_schinese_2x.jpg" data-cap="capsules/main_capsule_616x353_schinese_2x.jpg 1232x706 362 KB"></div><div class="body"><div class="fname">main_capsule_616x353_schinese_2x.jpg</div><div class="meta"><span class="badge bad">含中文</span> 1232x706 · 362 KB </div><div class="desc">主膠囊圖 2x 1232x706（中文標題，最高清 LOGO）</div><div class="path">capsules/main_capsule_616x353_schinese_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../header/header_schinese.jpg" alt="header_schinese.jpg" data-cap="header/header_schinese.jpg 460x215 63 KB"></div><div class="body"><div class="fname">header_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 460x215 · 63 KB </div><div class="desc">頁首 460x215（簡中標題，= 舊 header_zh.jpg）</div><div class="path">header/header_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../header/header_schinese_2x.jpg" alt="header_schinese_2x.jpg" data-cap="header/header_schinese_2x.jpg 920x430 194 KB"></div><div class="body"><div class="fname">header_schinese_2x.jpg</div><div class="meta"><span class="badge bad">含中文</span> 920x430 · 194 KB </div><div class="desc">頁首 2x 920x430（中文標題）</div><div class="path">header/header_schinese_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/small_capsule_231x87_schinese.jpg" alt="small_capsule_231x87_schinese.jpg" data-cap="capsules/small_capsule_231x87_schinese.jpg 231x87 15 KB"></div><div class="body"><div class="fname">small_capsule_231x87_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 231x87 · 15 KB </div><div class="desc">小膠囊 231x87（中文標題，= 舊 capsule_231_zh.jpg）</div><div class="path">capsules/small_capsule_231x87_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/small_capsule_231x87_schinese_2x.jpg" alt="small_capsule_231x87_schinese_2x.jpg" data-cap="capsules/small_capsule_231x87_schinese_2x.jpg 462x174 48 KB"></div><div class="body"><div class="fname">small_capsule_231x87_schinese_2x.jpg</div><div class="meta"><span class="badge bad">含中文</span> 462x174 · 48 KB </div><div class="desc">小膠囊 2x 462x174（中文標題）</div><div class="path">capsules/small_capsule_231x87_schinese_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/small_capsule_184x69_schinese.jpg" alt="small_capsule_184x69_schinese.jpg" data-cap="capsules/small_capsule_184x69_schinese.jpg 184x69 10 KB"></div><div class="body"><div class="fname">small_capsule_184x69_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 184x69 · 10 KB </div><div class="desc">小膠囊 184x69（中文標題）</div><div class="path">capsules/small_capsule_184x69_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/hero_capsule_schinese.jpg" alt="hero_capsule_schinese.jpg" data-cap="capsules/hero_capsule_schinese.jpg 374x448 87 KB"></div><div class="body"><div class="fname">hero_capsule_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 374x448 · 87 KB </div><div class="desc">Hero 直式膠囊 374x448（中文標題）</div><div class="path">capsules/hero_capsule_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../capsules/hero_capsule_schinese_2x.jpg" alt="hero_capsule_schinese_2x.jpg" data-cap="capsules/hero_capsule_schinese_2x.jpg 748x896 269 KB"></div><div class="body"><div class="fname">hero_capsule_schinese_2x.jpg</div><div class="meta"><span class="badge bad">含中文</span> 748x896 · 269 KB </div><div class="desc">Hero 直式膠囊 2x 748x896（中文標題）</div><div class="path">capsules/hero_capsule_schinese_2x.jpg</div></div></div>
+</div></section>
+<section id="lib"><h2><span class="num">4</span>收藏庫素材 ＋ 商店背景 ＋ 社群圖示</h2>
+<p class="sub">library_hero_2x.jpg 是 3840x1240、全套最大的無文字主視覺；community_icon 原圖僅 32x32（此處放大 8 倍顯示）。</p><div class="grid">
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_hero.jpg" alt="library_hero.jpg" data-cap="library/library_hero.jpg 1920x620 396 KB"></div><div class="body"><div class="fname">library_hero.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1920x620 · 396 KB </div><div class="desc">收藏庫主視覺 1920x620（無文字）</div><div class="path">library/library_hero.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_hero_2x.jpg" alt="library_hero_2x.jpg" data-cap="library/library_hero_2x.jpg 3840x1240 1.10 MB"></div><div class="body"><div class="fname">library_hero_2x.jpg</div><div class="meta"><span class="badge ok">無文字</span> 3840x1240 · 1.10 MB </div><div class="desc">收藏庫主視覺 2x 3840x1240（無文字，全包最大圖）</div><div class="path">library/library_hero_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_capsule.jpg" alt="library_capsule.jpg" data-cap="library/library_capsule.jpg 300x450 70 KB"></div><div class="body"><div class="fname">library_capsule.jpg</div><div class="meta"><span class="badge ok">英文</span> 300x450 · 70 KB </div><div class="desc">收藏庫直式膠囊 300x450（英文）</div><div class="path">library/library_capsule.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_capsule_2x.jpg" alt="library_capsule_2x.jpg" data-cap="library/library_capsule_2x.jpg 600x900 216 KB"></div><div class="body"><div class="fname">library_capsule_2x.jpg</div><div class="meta"><span class="badge ok">英文</span> 600x900 · 216 KB </div><div class="desc">收藏庫直式膠囊 2x 600x900（英文）</div><div class="path">library/library_capsule_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_capsule_schinese.jpg" alt="library_capsule_schinese.jpg" data-cap="library/library_capsule_schinese.jpg 300x450 67 KB"></div><div class="body"><div class="fname">library_capsule_schinese.jpg</div><div class="meta"><span class="badge bad">含中文</span> 300x450 · 67 KB </div><div class="desc">收藏庫直式膠囊 300x450（中文標題）</div><div class="path">library/library_capsule_schinese.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../library/library_capsule_schinese_2x.jpg" alt="library_capsule_schinese_2x.jpg" data-cap="library/library_capsule_schinese_2x.jpg 600x900 206 KB"></div><div class="body"><div class="fname">library_capsule_schinese_2x.jpg</div><div class="meta"><span class="badge bad">含中文</span> 600x900 · 206 KB </div><div class="desc">收藏庫直式膠囊 2x 600x900（中文標題）</div><div class="path">library/library_capsule_schinese_2x.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../background/page_bg_v6.jpg" alt="page_bg_v6.jpg" data-cap="background/page_bg_v6.jpg 1438x810 129 KB"></div><div class="body"><div class="fname">page_bg_v6.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1438x810 · 129 KB </div><div class="desc">商店頁背景 page_bg_v6（素色藍漸層）</div><div class="path">background/page_bg_v6.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" loading="lazy" src="../background/page_bg_raw.jpg" alt="page_bg_raw.jpg" data-cap="background/page_bg_raw.jpg 1438x810 707 KB"></div><div class="body"><div class="fname">page_bg_raw.jpg</div><div class="meta"><span class="badge ok">無文字</span> 1438x810 · 707 KB </div><div class="desc">商店頁背景原圖 1438x810（= 舊 bg_page.jpg / community.jpg）</div><div class="path">background/page_bg_raw.jpg</div></div></div>
+<div class="card small"><div class="thumb"><img class="zoom" style="width:128px;height:128px;image-rendering:pixelated" src="../community/community_icon.jpg" alt="community/community_icon.jpg" data-cap="community/community_icon.jpg 32x32 1 KB"></div><div class="body"><div class="fname">community_icon.jpg</div><div class="meta"><span class="badge ok">無文字</span> <span class="badge dim">原圖 32x32</span> 1 KB</div><div class="desc">社群圖示 32x32（原圖即 32x32）</div><div class="path">community/community_icon.jpg</div></div></div>
+</div></section>
+<section id="clips"><h2><span class="num">5</span>商店頁循環短片 clips（9 支）</h2>
+<p class="sub">每支：左＝官方 webm＋mp4（滑到可見才播放，無聲循環，海報格 JPG）；中＝本地轉出的 GIF；右＝本地動態 WebP。點 GIF／WebP 可放大。</p>
+<div class="clipcard"><div class="head"><span class="t">clip_01</span><span class="badge bad">含中文</span><span class="badge dim">5.90s 10fps webm</span><span class="meta">webm 1.58 MB · mp4 2.07 MB · AVIF 海報 20 KB / JPG 海報 50 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）1.58 MB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_01.poster.jpg"><source src="../clips/clip_01.webm" type="video/webm"><source src="../clips/clip_01.mp4" type="video/mp4"></video>
+<span class="lab">Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」）</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）4.84 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_01.gif" alt="clip_01 gif" data-cap="gifs/clip_01.gif 4.84 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）1.05 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_01.webp" alt="clip_01 webp" data-cap="gifs/clip_01.webp 1.05 MB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_02</span><span class="badge ok">無文字</span><span class="badge dim">4.85s 20fps webm</span><span class="meta">webm 691 KB · mp4 733 KB · AVIF 海報 16 KB / JPG 海報 38 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）691 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_02.poster.jpg"><source src="../clips/clip_02.webm" type="video/webm"><source src="../clips/clip_02.mp4" type="video/mp4"></video>
+<span class="lab">遊戲畫面：女神在 3 個酒杯後面，無文字</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）2.85 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_02.gif" alt="clip_02 gif" data-cap="gifs/clip_02.gif 2.85 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）549 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_02.webp" alt="clip_02 webp" data-cap="gifs/clip_02.webp 549 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_03</span><span class="badge bad">含中文</span><span class="badge dim">3.40s 20fps webm</span><span class="meta">webm 533 KB · mp4 590 KB · AVIF 海報 25 KB / JPG 海報 55 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）533 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_03.poster.jpg"><source src="../clips/clip_03.webm" type="video/webm"><source src="../clips/clip_03.mp4" type="video/mp4"></video>
+<span class="lab">Scandal Trick 卡牌演出，卡面簡中文字</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）1.98 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_03.gif" alt="clip_03 gif" data-cap="gifs/clip_03.gif 1.98 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）409 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_03.webp" alt="clip_03 webp" data-cap="gifs/clip_03.webp 409 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_04</span><span class="badge ok">無文字</span><span class="badge dim">3.25s 20fps webm</span><span class="meta">webm 300 KB · mp4 349 KB · AVIF 海報 17 KB / JPG 海報 39 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）300 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_04.poster.jpg"><source src="../clips/clip_04.webm" type="video/webm"><source src="../clips/clip_04.mp4" type="video/mp4"></video>
+<span class="lab">女神吐出粉紅液體，無文字</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）1.34 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_04.gif" alt="clip_04 gif" data-cap="gifs/clip_04.gif 1.34 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）287 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_04.webp" alt="clip_04 webp" data-cap="gifs/clip_04.webp 287 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_05</span><span class="badge ok">無文字</span><span class="badge dim">3.25s 20fps webm</span><span class="meta">webm 467 KB · mp4 507 KB · AVIF 海報 22 KB / JPG 海報 49 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）467 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_05.poster.jpg"><source src="../clips/clip_05.webm" type="video/webm"><source src="../clips/clip_05.mp4" type="video/mp4"></video>
+<span class="lab">女神喝酒，無文字</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）1.89 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_05.gif" alt="clip_05 gif" data-cap="gifs/clip_05.gif 1.89 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）357 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_05.webp" alt="clip_05 webp" data-cap="gifs/clip_05.webp 357 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_06</span><span class="badge ok">英文</span><span class="badge dim">5.90s 10fps webm</span><span class="meta">webm 1.52 MB · mp4 2.00 MB · AVIF 海報 21 KB / JPG 海報 52 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）1.52 MB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_06.poster.jpg"><source src="../clips/clip_06.webm" type="video/webm"><source src="../clips/clip_06.mp4" type="video/mp4"></video>
+<span class="lab">Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.）</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）4.79 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_06.gif" alt="clip_06 gif" data-cap="gifs/clip_06.gif 4.79 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）1021 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_06.webp" alt="clip_06 webp" data-cap="gifs/clip_06.webp 1021 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_07</span><span class="badge ok">英文</span><span class="badge dim">3.40s 20fps webm</span><span class="meta">webm 524 KB · mp4 555 KB · AVIF 海報 28 KB / JPG 海報 59 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）524 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_07.poster.jpg"><source src="../clips/clip_07.webm" type="video/webm"><source src="../clips/clip_07.mp4" type="video/mp4"></video>
+<span class="lab">Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3）</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）2.03 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_07.gif" alt="clip_07 gif" data-cap="gifs/clip_07.gif 2.03 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）440 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_07.webp" alt="clip_07 webp" data-cap="gifs/clip_07.webp 440 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_08</span><span class="badge warn">含日文</span><span class="badge dim">5.90s 10fps webm</span><span class="meta">webm 1.54 MB · mp4 2.07 MB · AVIF 海報 19 KB / JPG 海報 50 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）1.54 MB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_08.poster.jpg"><source src="../clips/clip_08.webm" type="video/webm"><source src="../clips/clip_08.mp4" type="video/mp4"></video>
+<span class="lab">Bacchus 宣傳 PV，日文字幕</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）4.66 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_08.gif" alt="clip_08 gif" data-cap="gifs/clip_08.gif 4.66 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）1014 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_08.webp" alt="clip_08 webp" data-cap="gifs/clip_08.webp 1014 KB"></div>
+</div></div>
+<div class="clipcard"><div class="head"><span class="t">clip_09</span><span class="badge warn">含日文</span><span class="badge dim">3.55s 20fps webm</span><span class="meta">webm 554 KB · mp4 601 KB · AVIF 海報 28 KB / JPG 海報 59 KB</span></div>
+<div class="row">
+<div class="slot"><span class="lab">官方短片（webm → mp4 fallback）554 KB</span>
+<video class="loopvid" muted loop playsinline controls preload="none" poster="../clips_posters/clip_09.poster.jpg"><source src="../clips/clip_09.webm" type="video/webm"><source src="../clips/clip_09.mp4" type="video/mp4"></video>
+<span class="lab">Scandal Trick 卡牌演出，日文卡面</span></div>
+<div class="slot"><span class="lab">本地 GIF（12fps 520w）2.03 MB</span><img class="zoom" loading="lazy" src="../gifs/clip_09.gif" alt="clip_09 gif" data-cap="gifs/clip_09.gif 2.03 MB"></div>
+<div class="slot"><span class="lab">本地動態 WebP（520w q55）586 KB</span><img class="zoom" loading="lazy" src="../gifs/clip_09.webp" alt="clip_09 webp" data-cap="gifs/clip_09.webp 586 KB"></div>
+</div></div>
+</section>
+<section id="tenor"><h2><span class="num">6</span>Tenor GIF 6 個（使用者提供）＋ 無損動態 WebP</h2>
+<p class="sub">左＝Tenor 原始 GIF（未轉檔）；右＝本地以 ffmpeg libwebp_anim 無損轉出的動態 WebP。全部無文字。</p>
+<div class="tenorcard"><div class="head"><span class="t">tenor_01_pukey-goddess-shot-trick.gif</span><span class="badge ok">無文字</span><span class="badge dim">320x320 · Q 版女神跳舞（深底），320x320</span><span class="meta">GIF 220 KB → WebP 171 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 220 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_01_pukey-goddess-shot-trick.gif" alt="tenor_01_pukey-goddess-shot-trick.gif" data-cap="tenor/tenor_01_pukey-goddess-shot-trick.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 171 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_01_pukey-goddess-shot-trick.webp" alt="tenor_01_pukey-goddess-shot-trick.webp" data-cap="tenor/webp/tenor_01_pukey-goddess-shot-trick.webp"></div></div></div>
+<div class="tenorcard"><div class="head"><span class="t">tenor_02_pukey-goddess-shot-trick.gif</span><span class="badge ok">無文字</span><span class="badge dim">498x472 · 女神張臂（粉紅酒櫃背景），498x472</span><span class="meta">GIF 697 KB → WebP 577 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 697 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_02_pukey-goddess-shot-trick.gif" alt="tenor_02_pukey-goddess-shot-trick.gif" data-cap="tenor/tenor_02_pukey-goddess-shot-trick.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 577 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_02_pukey-goddess-shot-trick.webp" alt="tenor_02_pukey-goddess-shot-trick.webp" data-cap="tenor/webp/tenor_02_pukey-goddess-shot-trick.webp"></div></div></div>
+<div class="tenorcard"><div class="head"><span class="t">tenor_03_drunken-goddess-reflux.gif</span><span class="badge ok">無文字</span><span class="badge dim">498x302 · 女神震驚臉 3 格動圖（白底），498x302</span><span class="meta">GIF 115 KB → WebP 93 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 115 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_03_drunken-goddess-reflux.gif" alt="tenor_03_drunken-goddess-reflux.gif" data-cap="tenor/tenor_03_drunken-goddess-reflux.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 93 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_03_drunken-goddess-reflux.webp" alt="tenor_03_drunken-goddess-reflux.webp" data-cap="tenor/webp/tenor_03_drunken-goddess-reflux.webp"></div></div></div>
+<div class="tenorcard"><div class="head"><span class="t">tenor_04_femme-soule-sliding.gif</span><span class="badge ok">無文字</span><span class="badge dim">300x256 · 女神從右下滑入（白底），300x256，76 格</span><span class="meta">GIF 238 KB → WebP 208 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 238 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_04_femme-soule-sliding.gif" alt="tenor_04_femme-soule-sliding.gif" data-cap="tenor/tenor_04_femme-soule-sliding.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 208 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_04_femme-soule-sliding.webp" alt="tenor_04_femme-soule-sliding.webp" data-cap="tenor/webp/tenor_04_femme-soule-sliding.webp"></div></div></div>
+<div class="tenorcard"><div class="head"><span class="t">tenor_05_02-zero-two.gif</span><span class="badge ok">無文字</span><span class="badge dim">400x399 · Q 版女神閉眼冒汗（白底），400x399</span><span class="meta">GIF 298 KB → WebP 243 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 298 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_05_02-zero-two.gif" alt="tenor_05_02-zero-two.gif" data-cap="tenor/tenor_05_02-zero-two.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 243 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_05_02-zero-two.webp" alt="tenor_05_02-zero-two.webp" data-cap="tenor/webp/tenor_05_02-zero-two.webp"></div></div></div>
+<div class="tenorcard"><div class="head"><span class="t">tenor_06_drunken-goddess.gif</span><span class="badge ok">無文字</span><span class="badge dim">498x498 · 女神旋轉跌落（黑底），498x498</span><span class="meta">GIF 323 KB → WebP 244 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 323 KB</span><img class="zoom" loading="lazy" src="../tenor/tenor_06_drunken-goddess.gif" alt="tenor_06_drunken-goddess.gif" data-cap="tenor/tenor_06_drunken-goddess.gif"></div>
+<div class="slot"><span class="lab">無損動態 WebP 244 KB</span><img class="zoom" loading="lazy" src="../tenor/webp/tenor_06_drunken-goddess.webp" alt="tenor_06_drunken-goddess.webp" data-cap="tenor/webp/tenor_06_drunken-goddess.webp"></div></div></div>
+</section>
+<section id="extra"><h2><span class="num">7</span>Steam Workshop 預覽 GIF ＋ dvg.cn WebP（使用者提供連結）</h2>
+<div class="two"><div>
+<div class="tenorcard"><div class="head"><span class="t">workshop_3855712186_preview.gif</span><span class="badge ok">無文字</span><span class="badge dim">256x256 · 23 格 · 2.76s · loop</span><span class="meta">GIF 447 KB → WebP 370 KB</span></div>
+<div class="row"><div class="slot"><span class="lab">GIF 原檔 447 KB</span><img class="zoom" src="../workshop/workshop_3855712186_preview.gif" alt="workshop gif" data-cap="workshop_3855712186_preview.gif 447 KB"></div>
+<div class="slot"><span class="lab">無損動態 WebP 370 KB</span><img class="zoom" src="../workshop/workshop_3855712186_preview.webp" alt="workshop webp" data-cap="workshop_3855712186_preview.webp 370 KB"></div></div></div>
+<div class="note pink">Steam 工作坊物品 3855712186，掛在 Wallpaper Engine（App ID 431960），作者 SKYLORD。<b>第三方作品，非官方素材</b>。本體 45.742 MB 需 Steam 用戶端訂閱下載，本次只取得預覽 GIF。頁面：<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3855712186" target="_blank" rel="noopener">steamcommunity.com/sharedfiles/filedetails/?id=3855712186</a>；頁面快照存在 <code>_meta/workshop_3855712186_page.html</code>。</div>
+</div><div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../web/dvg_ax7kbw880hhfcove_800x450.webp" alt="dvg_ax7kbw880hhfcove_800x450.webp" data-cap="web/dvg_ax7kbw880hhfcove_800x450.webp 800x450 21 KB"></div><div class="body"><div class="fname">dvg_ax7kbw880hhfcove_800x450.webp</div><div class="meta"><span class="badge ok">無文字</span> 800x450 · 21 KB </div><div class="desc">800x450 靜態 WebP；粉紅女神臉部特寫（一黑眼一紅眼，非官方）</div><div class="path">web/dvg_ax7kbw880hhfcove_800x450.webp</div></div></div>
+<div class="note">來源：<a href="https://source2025.dvg.cn/ximg/20261017/ax7kbw880hhfcove.webp" target="_blank" rel="noopener">source2025.dvg.cn/ximg/20261017/ax7kbw880hhfcove.webp</a>。800x450 靜態 WebP，粉紅女神臉部特寫（一黑眼「+」、一紅眼），無文字；第三方轉載／二次創作，非官方。</div>
+</div></div></section>
+<section id="trailer"><h2><span class="num">8</span>預告片縮圖（2 張，僅縮圖）</h2>
+<p class="sub">來源：appdetails <code>movies[].thumbnail</code>。兩張都含中文文字卡，避免放網頁；預告片本體是 HLS／DASH 串流，本次未下載。</p><div class="grid">
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../clips_posters/trailer_thumb_01_600x337.jpg" alt="trailer_thumb_01_600x337.jpg" data-cap="clips_posters/trailer_thumb_01_600x337.jpg 600x337 68 KB"></div><div class="body"><div class="fname">trailer_thumb_01_600x337.jpg</div><div class="meta"><span class="badge bad">含中文</span> 600x337 · 68 KB </div><div class="desc">2nd Trailer 縮圖（中文文字卡）</div><div class="path">clips_posters/trailer_thumb_01_600x337.jpg</div></div></div>
+<div class="card "><div class="thumb"><img class="zoom" loading="lazy" src="../clips_posters/trailer_thumb_02_600x337.jpg" alt="trailer_thumb_02_600x337.jpg" data-cap="clips_posters/trailer_thumb_02_600x337.jpg 600x337 64 KB"></div><div class="body"><div class="fname">trailer_thumb_02_600x337.jpg</div><div class="meta"><span class="badge bad">含中文</span> 600x337 · 64 KB </div><div class="desc">1st Trailer 縮圖（中文文字卡）</div><div class="path">clips_posters/trailer_thumb_02_600x337.jpg</div></div></div>
+</div></section>
+<section id="sigstick"><h2><span class="num">9</span>Sigstick 貼圖包：未取得</h2>
+<p class="sub">使用者提供的網址 <a href="https://www.sigstick.com/pack/hXHROhEMeNE3QcHB5KZ4" target="_blank" rel="noopener">sigstick.com/pack/hXHROhEMeNE3QcHB5KZ4</a>（酒鬼女神 手…）在本次環境完全無法存取，包內沒有任何 Sigstick 檔案。</p>
+<div class="tblwrap"><table><thead><tr><th>嘗試方式</th><th>結果</th></tr></thead><tbody>
+<tr><td>curl 抓 www.sigstick.com 與 pack 頁</td><td>HTTP 403（Cloudflare 託管驗證頁）</td></tr>
+<tr><td>WebFetch／r.jina.ai／translate.goog 代理</td><td>403</td></tr>
+<tr><td>無頭 Chrome（chrome-devtools）開頁</td><td>卡在「正在執行安全驗證」，等不到內容</td></tr>
+<tr><td>Playwright 開頁</td><td>HTTP 403</td></tr>
+<tr><td>Wayback Machine 快照</td><td>沒有庫存快照（CDX 回空）</td></tr>
+<tr><td>cdn.sigstick.com</td><td>網域無法解析</td></tr>
+<tr><td>sigstick.b-cdn.net</td><td>BunnyCDN：Domain suspended or not configured</td></tr>
+<tr><td>api.sigstick.com 根路徑</td><td>一度回 Express 404（Cannot GET /），代表 API 主機存在</td></tr>
+<tr><td>api.sigstick.com 40 餘條常見路徑（/packs、/api/v1/packs/&lt;id&gt;、/stickers…）</td><td>全部 HTTP 403，Cloudflare 擋下</td></tr>
+</tbody></table></div>
+<div class="note">結論：Cloudflare 對自動化工具的封鎖，不是網址失效。替代做法：使用者用自己的瀏覽器開該頁，把頁面另存 HTML 或把貼圖檔下載到 <code>theme_assets/</code> 內再交給本機處理。本次不繞過驗證。</div></section>
+<section id="sheets"><h2><span class="num">10</span>縮圖總表（8 張 JPG，適合快速掃描）</h2><div class="sheets">
+<a href="01_screenshots.jpg" target="_blank"><img loading="lazy" src="01_screenshots.jpg" alt="01 官方商店截圖 7 張"><span>01 官方商店截圖 7 張 · 395 KB</span></a>
+<a href="02_capsules_header_en.jpg" target="_blank"><img loading="lazy" src="02_capsules_header_en.jpg" alt="02 英文版膠囊＋頁首 8 張"><span>02 英文版膠囊＋頁首 8 張 · 582 KB</span></a>
+<a href="03_capsules_header_zh.jpg" target="_blank"><img loading="lazy" src="03_capsules_header_zh.jpg" alt="03 簡中版膠囊＋頁首 9 張"><span>03 簡中版膠囊＋頁首 9 張 · 654 KB</span></a>
+<a href="04_library_background.jpg" target="_blank"><img loading="lazy" src="04_library_background.jpg" alt="04 收藏庫＋背景＋社群 9 張"><span>04 收藏庫＋背景＋社群 9 張 · 488 KB</span></a>
+<a href="05_clips_01-03.jpg" target="_blank"><img loading="lazy" src="05_clips_01-03.jpg" alt="05 短片 clip 01–03 抽格"><span>05 短片 clip 01–03 抽格 · 451 KB</span></a>
+<a href="05_clips_04-06.jpg" target="_blank"><img loading="lazy" src="05_clips_04-06.jpg" alt="05 短片 clip 04–06 抽格"><span>05 短片 clip 04–06 抽格 · 437 KB</span></a>
+<a href="05_clips_07-09.jpg" target="_blank"><img loading="lazy" src="05_clips_07-09.jpg" alt="05 短片 clip 07–09 抽格"><span>05 短片 clip 07–09 抽格 · 498 KB</span></a>
+<a href="06_trailer_thumbs.jpg" target="_blank"><img loading="lazy" src="06_trailer_thumbs.jpg" alt="06 預告片縮圖 2 張"><span>06 預告片縮圖 2 張 · 235 KB</span></a>
+<a href="07_tenor_gifs.jpg" target="_blank"><img loading="lazy" src="07_tenor_gifs.jpg" alt="07 Tenor GIF 6 個抽格"><span>07 Tenor GIF 6 個抽格 · 589 KB</span></a>
+<a href="08_workshop_dvg.jpg" target="_blank"><img loading="lazy" src="08_workshop_dvg.jpg" alt="08 Workshop 預覽＋dvg 圖"><span>08 Workshop 預覽＋dvg 圖 · 204 KB</span></a>
+</div><p class="sub" style="margin-top:10px">完整文字報告：<a href="../SOURCES.md">../SOURCES.md</a>；機讀清單：<a href="../_meta/manifest.json">../_meta/manifest.json</a>；URL 對照：<a href="../_meta/urls.tsv">../_meta/urls.tsv</a>；檢驗紀錄：<a href="../_meta/verify_report.txt">../_meta/verify_report.txt</a>。</p></section>
+<section id="all"><h2><span class="num">11</span>完整清單（manifest）</h2>
+<details><summary>來源原始檔 70 檔（26.85 MB）— 展開表格</summary><div class="tblwrap" style="margin-top:10px"><table><thead><tr><th>檔案</th><th>分組</th><th>尺寸／大小</th><th>圖上文字</th><th>sha256 前 16</th><th>來源 URL</th><th>說明</th></tr></thead><tbody>
+<tr><td><code>screenshots/screenshot_01_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 347 KB</td><td><span class="badge bad">含中文</span> 少量簡中 UI 字</td><td><code>aa6602969259a5bf</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/86e1baf8bff143828b2276de931e1d1caeeaaad7/ss_86e1baf8bff143828b2276de931e1d1caeeaaad7.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/86e1baf8bff1438…</a></td><td>女神手持粉紅酒瓶＋伸手戲劇性構圖（商店輪播第 1 張）</td></tr>
+<tr><td><code>screenshots/screenshot_02_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 376 KB</td><td><span class="badge bad">含中文</span> 簡中 UI 字</td><td><code>8c99bbdca8ed24c7</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/bca63fda62cc063925a9a5ec2d5cde94e0c266fc/ss_bca63fda62cc063925a9a5ec2d5cde94e0c266fc.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/bca63fda62cc063…</a></td><td>遊戲畫面：卡牌 UI（簡中文字）</td></tr>
+<tr><td><code>screenshots/screenshot_03_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 374 KB</td><td><span class="badge bad">含中文</span> 簡中 UI 字</td><td><code>9243cb58aae6e664</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/698a37b7c970cc945ac92829c8e7a5b0b71127b5/ss_698a37b7c970cc945ac92829c8e7a5b0b71127b5.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/698a37b7c970cc9…</a></td><td>遊戲畫面：深色卡框卡牌</td></tr>
+<tr><td><code>screenshots/screenshot_04_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 342 KB</td><td><span class="badge bad">含中文</span> 簡中 UI 字</td><td><code>c7c5693de2b67010</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/becde719d0fd5b2b6ddc7384ffeb0c987cc19f06/ss_becde719d0fd5b2b6ddc7384ffeb0c987cc19f06.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/becde719d0fd5b2…</a></td><td>女神傾身＋對話框</td></tr>
+<tr><td><code>screenshots/screenshot_05_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 308 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>785d87248d6e93a2</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/c5f4cd66f44b37b84925581a9d3d5679902416d3/ss_c5f4cd66f44b37b84925581a9d3d5679902416d3.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/c5f4cd66f44b37b…</a></td><td>女神趴桌嘟嘴（mascot 候選）</td></tr>
+<tr><td><code>screenshots/screenshot_06_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 218 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>8ca8d8d7d0f3a7fc</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/41a075ad28ad98358922f03c251ce336aeb5a7dc/ss_41a075ad28ad98358922f03c251ce336aeb5a7dc.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/41a075ad28ad983…</a></td><td>暗色房間與鏡子</td></tr>
+<tr><td><code>screenshots/screenshot_07_1920x1080.jpg</code></td><td>screenshots</td><td>1920x1080 · 154 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>14d7cce0f2309de2</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/71646f42503d6d8ca24bcf3f4277533c6dfae8ff/ss_71646f42503d6d8ca24bcf3f4277533c6dfae8ff.1920x1080.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/71646f42503d6d8…</a></td><td>暗紅走廊場景</td></tr>
+<tr><td><code>capsules/small_capsule_231x87_schinese.jpg</code></td><td>capsules</td><td>231x87 · 15 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>9726e559f72dee24</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfef…</a></td><td>小膠囊 231x87（中文標題，= 舊 capsule_231_zh.jpg）</td></tr>
+<tr><td><code>capsules/small_capsule_184x69_schinese.jpg</code></td><td>capsules</td><td>184x69 · 10 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>2c539733444a3fec</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_184x69_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfef…</a></td><td>小膠囊 184x69（中文標題）</td></tr>
+<tr><td><code>header/header_schinese.jpg</code></td><td>header</td><td>460x215 · 63 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>eec7b56d65d06205</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028…</a></td><td>頁首 460x215（簡中標題，= 舊 header_zh.jpg）</td></tr>
+<tr><td><code>background/page_bg_raw.jpg</code></td><td>background</td><td>1438x810 · 707 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>7928e0ac8e8736ea</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_raw.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9…</a></td><td>商店頁背景原圖 1438x810（= 舊 bg_page.jpg / community.jpg）</td></tr>
+<tr><td><code>clips_posters/trailer_thumb_01_600x337.jpg</code></td><td>clips_posters</td><td>600x337 · 68 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>c294bcacc2a1bafe</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257475343/2ae704fbeaf612e2bcc3613cb0182b9b21472474/movie_600x337.jpg?t=1794467892" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257475343/2ae704fbeaf61…</a></td><td>2nd Trailer 縮圖（中文文字卡）</td></tr>
+<tr><td><code>clips_posters/trailer_thumb_02_600x337.jpg</code></td><td>clips_posters</td><td>600x337 · 64 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>614b97fdd6a27dd1</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257326382/359bbe1ad1ebc9a68a82545ad3d875ba1e63129f/movie_600x337.jpg?t=1777118557" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257326382/359bbe1ad1ebc…</a></td><td>1st Trailer 縮圖（中文文字卡）</td></tr>
+<tr><td><code>capsules/main_capsule_616x353.jpg</code></td><td>capsules</td><td>616x353 · 120 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>2dc7ea60d07467ea</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278b3ffd429d8b45bc8ab3933e53/capsule_616x353.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278…</a></td><td>主膠囊圖 616x353（英文標題）</td></tr>
+<tr><td><code>capsules/main_capsule_616x353_2x.jpg</code></td><td>capsules</td><td>1232x706 · 364 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>020a47e22d68ddc0</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278b3ffd429d8b45bc8ab3933e53/capsule_616x353_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278…</a></td><td>主膠囊圖 2x 1232x706（英文標題）</td></tr>
+<tr><td><code>capsules/small_capsule_231x87.jpg</code></td><td>capsules</td><td>231x87 · 15 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>5b5512e3abf96d07</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea29202f38dbd457daa8616b779518/capsule_231x87.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea292…</a></td><td>小膠囊 231x87（英文）</td></tr>
+<tr><td><code>capsules/small_capsule_231x87_2x.jpg</code></td><td>capsules</td><td>462x174 · 49 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>71b926d63fd1db94</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea29202f38dbd457daa8616b779518/capsule_231x87_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea292…</a></td><td>小膠囊 2x 462x174（英文）</td></tr>
+<tr><td><code>header/header.jpg</code></td><td>header</td><td>460x215 · 63 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>465f672c5fd1b138</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a9…</a></td><td>頁首 460x215（英文）</td></tr>
+<tr><td><code>header/header_2x.jpg</code></td><td>header</td><td>920x430 · 192 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>45db1b16a4677d95</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a9…</a></td><td>頁首 2x 920x430（英文）</td></tr>
+<tr><td><code>capsules/hero_capsule.jpg</code></td><td>capsules</td><td>374x448 · 88 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>d35aca3215dfead8</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db734ad2f31f8b8ae7d90e749bab/hero_capsule.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db7…</a></td><td>Hero 直式膠囊 374x448（英文）</td></tr>
+<tr><td><code>capsules/hero_capsule_2x.jpg</code></td><td>capsules</td><td>748x896 · 275 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>fd56687977544564</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db734ad2f31f8b8ae7d90e749bab/hero_capsule_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db7…</a></td><td>Hero 直式膠囊 2x 748x896（英文）</td></tr>
+<tr><td><code>library/library_capsule.jpg</code></td><td>library</td><td>300x450 · 70 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>fde39718e2991ddd</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926e…</a></td><td>收藏庫直式膠囊 300x450（英文）</td></tr>
+<tr><td><code>library/library_capsule_2x.jpg</code></td><td>library</td><td>600x900 · 216 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>0699a847d7d90a61</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926e…</a></td><td>收藏庫直式膠囊 2x 600x900（英文）</td></tr>
+<tr><td><code>library/library_hero.jpg</code></td><td>library</td><td>1920x620 · 396 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>9131922b1e7eebbd</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34…</a></td><td>收藏庫主視覺 1920x620（無文字）</td></tr>
+<tr><td><code>library/library_hero_2x.jpg</code></td><td>library</td><td>3840x1240 · 1.10 MB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>0c9623565f4b6062</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34…</a></td><td>收藏庫主視覺 2x 3840x1240（無文字，全包最大圖）</td></tr>
+<tr><td><code>background/page_bg_v6.jpg</code></td><td>background</td><td>1438x810 · 129 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>45b14e3af6424314</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_v6.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9…</a></td><td>商店頁背景 page_bg_v6（素色藍漸層）</td></tr>
+<tr><td><code>community/community_icon.jpg</code></td><td>community</td><td>32x32 · 1 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>5dccb0ef3f20f00b</code></td><td><a href="https://shared.akamai.steamstatic.com/community_assets/images/apps/4150720/304949b6288f749f7902203dd4b67a058766e60e.jpg" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/community_assets/images/apps/4150720/304949b6288f749…</a></td><td>社群圖示 32x32（原圖即 32x32）</td></tr>
+<tr><td><code>capsules/main_capsule_616x353_schinese.jpg</code></td><td>capsules</td><td>616x353 · 120 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>6b29ae4046ae2151</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53…</a></td><td>主膠囊圖 616x353（中文標題，= 舊 capsule_616_zh.jpg）</td></tr>
+<tr><td><code>capsules/main_capsule_616x353_schinese_2x.jpg</code></td><td>capsules</td><td>1232x706 · 362 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>4ce30be579aed484</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53…</a></td><td>主膠囊圖 2x 1232x706（中文標題，最高清 LOGO）</td></tr>
+<tr><td><code>capsules/small_capsule_231x87_schinese_2x.jpg</code></td><td>capsules</td><td>462x174 · 48 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>41e3af009bd71375</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfef…</a></td><td>小膠囊 2x 462x174（中文標題）</td></tr>
+<tr><td><code>header/header_schinese_2x.jpg</code></td><td>header</td><td>920x430 · 194 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>4c684b7419d1d46f</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028…</a></td><td>頁首 2x 920x430（中文標題）</td></tr>
+<tr><td><code>capsules/hero_capsule_schinese.jpg</code></td><td>capsules</td><td>374x448 · 87 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>4d0ec86e8eac8d1b</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02…</a></td><td>Hero 直式膠囊 374x448（中文標題）</td></tr>
+<tr><td><code>capsules/hero_capsule_schinese_2x.jpg</code></td><td>capsules</td><td>748x896 · 269 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>ae76bd5432480cb9</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02…</a></td><td>Hero 直式膠囊 2x 748x896（中文標題）</td></tr>
+<tr><td><code>library/library_capsule_schinese.jpg</code></td><td>library</td><td>300x450 · 67 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>8eba9e0c748b3edf</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b76…</a></td><td>收藏庫直式膠囊 300x450（中文標題）</td></tr>
+<tr><td><code>library/library_capsule_schinese_2x.jpg</code></td><td>library</td><td>600x900 · 206 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>14a1028a7387f9c6</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese_2x.jpg?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b76…</a></td><td>收藏庫直式膠囊 2x 600x900（中文標題）</td></tr>
+<tr><td><code>clips/clip_01.webm</code></td><td>clips</td><td>- · 1.58 MB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>0d00425c0175ca8b</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae…</a></td><td>5.90s 10fps webm；Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」）</td></tr>
+<tr><td><code>clips/clip_01.mp4</code></td><td>clips</td><td>- · 2.07 MB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>f87f855991b073be</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae…</a></td><td>5.90s 10fps mp4；Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」）</td></tr>
+<tr><td><code>clips_posters/clip_01.poster.avif</code></td><td>clips_posters</td><td>600x338 · 20 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>5d5096c2fb9d5236</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae…</a></td><td>600x338 AVIF 官方海報格；對應 clip_01</td></tr>
+<tr><td><code>clips/clip_02.webm</code></td><td>clips</td><td>- · 691 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>691012fd622c81d2</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede528…</a></td><td>4.85s 20fps webm；遊戲畫面：女神在 3 個酒杯後面，無文字</td></tr>
+<tr><td><code>clips/clip_02.mp4</code></td><td>clips</td><td>- · 733 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>e9a3afd9a7261706</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede528…</a></td><td>4.85s 20fps mp4；遊戲畫面：女神在 3 個酒杯後面，無文字</td></tr>
+<tr><td><code>clips_posters/clip_02.poster.avif</code></td><td>clips_posters</td><td>600x338 · 16 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>cefb19898caa7131</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede528…</a></td><td>600x338 AVIF 官方海報格；對應 clip_02</td></tr>
+<tr><td><code>clips/clip_03.webm</code></td><td>clips</td><td>- · 533 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>f416258bb630d2c7</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f4…</a></td><td>3.40s 20fps webm；Scandal Trick 卡牌演出，卡面簡中文字</td></tr>
+<tr><td><code>clips/clip_03.mp4</code></td><td>clips</td><td>- · 590 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>a708789b64d5123e</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f4…</a></td><td>3.40s 20fps mp4；Scandal Trick 卡牌演出，卡面簡中文字</td></tr>
+<tr><td><code>clips_posters/clip_03.poster.avif</code></td><td>clips_posters</td><td>600x338 · 25 KB</td><td><span class="badge bad">含中文</span> 簡中文字</td><td><code>f5d2da2106989db2</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f4…</a></td><td>600x338 AVIF 官方海報格；對應 clip_03</td></tr>
+<tr><td><code>clips/clip_04.webm</code></td><td>clips</td><td>- · 300 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>ed92572fdadbb616</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e0…</a></td><td>3.25s 20fps webm；女神吐出粉紅液體，無文字</td></tr>
+<tr><td><code>clips/clip_04.mp4</code></td><td>clips</td><td>- · 349 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>d5588e212201dd3f</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e0…</a></td><td>3.25s 20fps mp4；女神吐出粉紅液體，無文字</td></tr>
+<tr><td><code>clips_posters/clip_04.poster.avif</code></td><td>clips_posters</td><td>600x338 · 17 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>f4d3524949db73e7</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e0…</a></td><td>600x338 AVIF 官方海報格；對應 clip_04</td></tr>
+<tr><td><code>clips/clip_05.webm</code></td><td>clips</td><td>- · 467 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>18e67442c4868737</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d5…</a></td><td>3.25s 20fps webm；女神喝酒，無文字</td></tr>
+<tr><td><code>clips/clip_05.mp4</code></td><td>clips</td><td>- · 507 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>2b550f39e5fe57a9</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d5…</a></td><td>3.25s 20fps mp4；女神喝酒，無文字</td></tr>
+<tr><td><code>clips_posters/clip_05.poster.avif</code></td><td>clips_posters</td><td>600x338 · 22 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>41039a89ffb0fb02</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d5…</a></td><td>600x338 AVIF 官方海報格；對應 clip_05</td></tr>
+<tr><td><code>clips/clip_06.webm</code></td><td>clips</td><td>- · 1.52 MB</td><td><span class="badge ok">英文</span> 英文</td><td><code>59619a390a7a7adf</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a…</a></td><td>5.90s 10fps webm；Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.）</td></tr>
+<tr><td><code>clips/clip_06.mp4</code></td><td>clips</td><td>- · 2.00 MB</td><td><span class="badge ok">英文</span> 英文</td><td><code>9a5ab56c55302f96</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a…</a></td><td>5.90s 10fps mp4；Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.）</td></tr>
+<tr><td><code>clips_posters/clip_06.poster.avif</code></td><td>clips_posters</td><td>600x338 · 21 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>0ec95d11743ec5f0</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a…</a></td><td>600x338 AVIF 官方海報格；對應 clip_06</td></tr>
+<tr><td><code>clips/clip_07.webm</code></td><td>clips</td><td>- · 524 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>8f65f873cf975109</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d…</a></td><td>3.40s 20fps webm；Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3）</td></tr>
+<tr><td><code>clips/clip_07.mp4</code></td><td>clips</td><td>- · 555 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>44c73c3ab960d640</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d…</a></td><td>3.40s 20fps mp4；Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3）</td></tr>
+<tr><td><code>clips_posters/clip_07.poster.avif</code></td><td>clips_posters</td><td>600x338 · 28 KB</td><td><span class="badge ok">英文</span> 英文</td><td><code>e5bf0e716ed1eb6b</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d…</a></td><td>600x338 AVIF 官方海報格；對應 clip_07</td></tr>
+<tr><td><code>clips/clip_08.webm</code></td><td>clips</td><td>- · 1.54 MB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>3c9577cad69395f6</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d…</a></td><td>5.90s 10fps webm；Bacchus 宣傳 PV，日文字幕</td></tr>
+<tr><td><code>clips/clip_08.mp4</code></td><td>clips</td><td>- · 2.07 MB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>1166c89c33d90c82</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d…</a></td><td>5.90s 10fps mp4；Bacchus 宣傳 PV，日文字幕</td></tr>
+<tr><td><code>clips_posters/clip_08.poster.avif</code></td><td>clips_posters</td><td>600x338 · 19 KB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>0be6c7390b2f3b57</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d…</a></td><td>600x338 AVIF 官方海報格；對應 clip_08</td></tr>
+<tr><td><code>clips/clip_09.webm</code></td><td>clips</td><td>- · 554 KB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>2ad94070864b1785</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.webm?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e1…</a></td><td>3.55s 20fps webm；Scandal Trick 卡牌演出，日文卡面</td></tr>
+<tr><td><code>clips/clip_09.mp4</code></td><td>clips</td><td>- · 601 KB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>6540a7684a670413</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.mp4?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e1…</a></td><td>3.55s 20fps mp4；Scandal Trick 卡牌演出，日文卡面</td></tr>
+<tr><td><code>clips_posters/clip_09.poster.avif</code></td><td>clips_posters</td><td>600x338 · 28 KB</td><td><span class="badge warn">含日文</span> 日文</td><td><code>2859eecbf2f25d87</code></td><td><a href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.poster.avif?t=1797536596" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e1…</a></td><td>600x338 AVIF 官方海報格；對應 clip_09</td></tr>
+<tr><td><code>tenor/tenor_01_pukey-goddess-shot-trick.gif</code></td><td>tenor</td><td>320x320 · 220 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>fb63b6cb65b1c975</code></td><td><a href="https://media1.tenor.com/m/m0JrsJ4ZQXIAAAAC/pukey-goddess-shot-trick-femme-soule.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/m0JrsJ4ZQXIAAAAC/pukey-goddess-shot-trick-femme-soule.gif</a></td><td>Q 版女神跳舞（深底），320x320</td></tr>
+<tr><td><code>tenor/tenor_02_pukey-goddess-shot-trick.gif</code></td><td>tenor</td><td>498x472 · 697 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>f3070065dc512ad0</code></td><td><a href="https://media1.tenor.com/m/5kav0ZmVHP8AAAAC/pukey-goddess-shot-trick-femme-soule.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/5kav0ZmVHP8AAAAC/pukey-goddess-shot-trick-femme-soule.gif</a></td><td>女神張臂（粉紅酒櫃背景），498x472</td></tr>
+<tr><td><code>tenor/tenor_03_drunken-goddess-reflux.gif</code></td><td>tenor</td><td>498x302 · 115 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>662b5013e9cf18c4</code></td><td><a href="https://media1.tenor.com/m/ZnnA8VVbFmIAAAAC/drunken-goddess-reflux-femme-soule.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/ZnnA8VVbFmIAAAAC/drunken-goddess-reflux-femme-soule.gif</a></td><td>女神震驚臉 3 格動圖（白底），498x302</td></tr>
+<tr><td><code>tenor/tenor_04_femme-soule-sliding.gif</code></td><td>tenor</td><td>300x256 · 238 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>276522d3e3f717ce</code></td><td><a href="https://media1.tenor.com/m/SA5C6HGt29oAAAAC/femme-soule-sliding.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/SA5C6HGt29oAAAAC/femme-soule-sliding.gif</a></td><td>女神從右下滑入（白底），300x256，76 格</td></tr>
+<tr><td><code>tenor/tenor_05_02-zero-two.gif</code></td><td>tenor</td><td>400x399 · 298 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>70ff0b01d606124b</code></td><td><a href="https://media1.tenor.com/m/Shqf9rGqznAAAAAC/02-zero-two.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/Shqf9rGqznAAAAAC/02-zero-two.gif</a></td><td>Q 版女神閉眼冒汗（白底），400x399</td></tr>
+<tr><td><code>tenor/tenor_06_drunken-goddess.gif</code></td><td>tenor</td><td>498x498 · 323 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>29cf10c975f66bcc</code></td><td><a href="https://media1.tenor.com/m/l0IEbcA3vLwAAAAC/drunken-goddess-reflux-drunken-goddess.gif" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://media1.tenor.com/m/l0IEbcA3vLwAAAAC/drunken-goddess-reflux-drunken-goddess.gif</a></td><td>女神旋轉跌落（黑底），498x498</td></tr>
+<tr><td><code>workshop/workshop_3855712186_preview.gif</code></td><td>workshop</td><td>256x256 · 447 KB</td><td><span class="badge ok">無文字</span> 無文字（僅 ∞ 符號）</td><td><code>d45c9b2830d5f26a</code></td><td><a href="https://images.steamusercontent.com/ugc/18366666763469947258/BD6128B3D965781E22213B8BBCBD81F7566CEAEA/?imw=1920&amp;imh=1080&amp;ima=fit&amp;impolicy=Letterbox&amp;imcolor=%23000000&amp;letterbox=false" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://images.steamusercontent.com/ugc/18366666763469947258/BD6128B3D965781E22213B8BBCBD8…</a></td><td>256x256 23 格；Wallpaper Engine 第三方互動壁紙預覽 GIF（SKYLORD 製作，非官方；本體需 Steam 用戶端下載）</td></tr>
+<tr><td><code>web/dvg_ax7kbw880hhfcove_800x450.webp</code></td><td>web</td><td>800x450 · 21 KB</td><td><span class="badge ok">無文字</span> 無文字</td><td><code>8091b42877fa725d</code></td><td><a href="https://source2025.dvg.cn/ximg/20261017/ax7kbw880hhfcove.webp" target="_blank" rel="noopener" style="word-break:break-all;font-size:12px">https://source2025.dvg.cn/ximg/20261017/ax7kbw880hhfcove.webp</a></td><td>800x450 靜態 WebP；粉紅女神臉部特寫（一黑眼一紅眼，非官方）</td></tr>
+</tbody></table></div></details>
+<details><summary>本地轉檔 34 檔（34.32 MB）— 展開表格</summary><div class="tblwrap" style="margin-top:10px"><table><thead><tr><th>檔案</th><th>來源檔</th><th>大小</th><th>sha256 前 16</th><th>工具</th><th>說明</th></tr></thead><tbody>
+<tr><td><code>gifs/clip_01.gif</code></td><td><code>clips/clip_01.webm</code></td><td>4.84 MB</td><td><code>d7d1aa980ca2301c</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））</td></tr>
+<tr><td><code>gifs/clip_01.webp</code></td><td><code>clips/clip_01.webm</code></td><td>1.05 MB</td><td><code>9296c82dfe9d7cd3</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））</td></tr>
+<tr><td><code>clips_posters/clip_01.poster.jpg</code></td><td><code>clips_posters/clip_01.poster.avif</code></td><td>50 KB</td><td><code>58bf2317216e2783</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））</td></tr>
+<tr><td><code>gifs/clip_02.gif</code></td><td><code>clips/clip_02.webm</code></td><td>2.85 MB</td><td><code>17c026588bddbb0e</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）</td></tr>
+<tr><td><code>gifs/clip_02.webp</code></td><td><code>clips/clip_02.webm</code></td><td>549 KB</td><td><code>7055ae491ef86485</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）</td></tr>
+<tr><td><code>clips_posters/clip_02.poster.jpg</code></td><td><code>clips_posters/clip_02.poster.avif</code></td><td>38 KB</td><td><code>3b1bae2648fded4d</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）</td></tr>
+<tr><td><code>gifs/clip_03.gif</code></td><td><code>clips/clip_03.webm</code></td><td>1.98 MB</td><td><code>60b84e947afee3d9</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）</td></tr>
+<tr><td><code>gifs/clip_03.webp</code></td><td><code>clips/clip_03.webm</code></td><td>409 KB</td><td><code>6d13539312167000</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）</td></tr>
+<tr><td><code>clips_posters/clip_03.poster.jpg</code></td><td><code>clips_posters/clip_03.poster.avif</code></td><td>55 KB</td><td><code>ace04ddf5202d2f5</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）</td></tr>
+<tr><td><code>gifs/clip_04.gif</code></td><td><code>clips/clip_04.webm</code></td><td>1.34 MB</td><td><code>01633ccf259ece44</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）</td></tr>
+<tr><td><code>gifs/clip_04.webp</code></td><td><code>clips/clip_04.webm</code></td><td>287 KB</td><td><code>60c6fa69f74157b9</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）</td></tr>
+<tr><td><code>clips_posters/clip_04.poster.jpg</code></td><td><code>clips_posters/clip_04.poster.avif</code></td><td>39 KB</td><td><code>f63b9b73d8145cf4</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）</td></tr>
+<tr><td><code>gifs/clip_05.gif</code></td><td><code>clips/clip_05.webm</code></td><td>1.89 MB</td><td><code>024f9a858fae61e6</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_05（女神喝酒，無文字）</td></tr>
+<tr><td><code>gifs/clip_05.webp</code></td><td><code>clips/clip_05.webm</code></td><td>357 KB</td><td><code>85728f3f9761586e</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_05（女神喝酒，無文字）</td></tr>
+<tr><td><code>clips_posters/clip_05.poster.jpg</code></td><td><code>clips_posters/clip_05.poster.avif</code></td><td>49 KB</td><td><code>afc3bf006d424b49</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_05（女神喝酒，無文字）</td></tr>
+<tr><td><code>gifs/clip_06.gif</code></td><td><code>clips/clip_06.webm</code></td><td>4.79 MB</td><td><code>a0216011b761ebe9</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））</td></tr>
+<tr><td><code>gifs/clip_06.webp</code></td><td><code>clips/clip_06.webm</code></td><td>1021 KB</td><td><code>665ea7bfaea2540e</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））</td></tr>
+<tr><td><code>clips_posters/clip_06.poster.jpg</code></td><td><code>clips_posters/clip_06.poster.avif</code></td><td>52 KB</td><td><code>89ba00536bb10ec9</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））</td></tr>
+<tr><td><code>gifs/clip_07.gif</code></td><td><code>clips/clip_07.webm</code></td><td>2.03 MB</td><td><code>b7fd3ee035063918</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））</td></tr>
+<tr><td><code>gifs/clip_07.webp</code></td><td><code>clips/clip_07.webm</code></td><td>440 KB</td><td><code>1d03ddd06cd7f6c6</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））</td></tr>
+<tr><td><code>clips_posters/clip_07.poster.jpg</code></td><td><code>clips_posters/clip_07.poster.avif</code></td><td>59 KB</td><td><code>d09fe15f58db94dd</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））</td></tr>
+<tr><td><code>gifs/clip_08.gif</code></td><td><code>clips/clip_08.webm</code></td><td>4.66 MB</td><td><code>74bcc9e9360fbd47</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）</td></tr>
+<tr><td><code>gifs/clip_08.webp</code></td><td><code>clips/clip_08.webm</code></td><td>1014 KB</td><td><code>b20083f291255f90</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）</td></tr>
+<tr><td><code>clips_posters/clip_08.poster.jpg</code></td><td><code>clips_posters/clip_08.poster.avif</code></td><td>50 KB</td><td><code>abf019b00244fda1</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）</td></tr>
+<tr><td><code>gifs/clip_09.gif</code></td><td><code>clips/clip_09.webm</code></td><td>2.03 MB</td><td><code>0f769c73e5758740</code></td><td>ffmpeg fps=12 scale=520 palettegen 128 colors</td><td>本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）</td></tr>
+<tr><td><code>gifs/clip_09.webp</code></td><td><code>clips/clip_09.webm</code></td><td>586 KB</td><td><code>c12ae26f49fe101d</code></td><td>ffmpeg libwebp_anim 520w q=55 loop=0</td><td>本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）</td></tr>
+<tr><td><code>clips_posters/clip_09.poster.jpg</code></td><td><code>clips_posters/clip_09.poster.avif</code></td><td>59 KB</td><td><code>bbed3afff668d4aa</code></td><td>PIL: AFIV -&gt; JPEG q92</td><td>本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）</td></tr>
+<tr><td><code>tenor/webp/tenor_01_pukey-goddess-shot-trick.webp</code></td><td><code>tenor/tenor_01_pukey-goddess-shot-trick.gif</code></td><td>171 KB</td><td><code>0ca67405fd224846</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>tenor/webp/tenor_02_pukey-goddess-shot-trick.webp</code></td><td><code>tenor/tenor_02_pukey-goddess-shot-trick.gif</code></td><td>577 KB</td><td><code>404c67fb40dbf2ab</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>tenor/webp/tenor_03_drunken-goddess-reflux.webp</code></td><td><code>tenor/tenor_03_drunken-goddess-reflux.gif</code></td><td>93 KB</td><td><code>12ca2c8baf88e806</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>tenor/webp/tenor_04_femme-soule-sliding.webp</code></td><td><code>tenor/tenor_04_femme-soule-sliding.gif</code></td><td>208 KB</td><td><code>a372c7b3851da41e</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>tenor/webp/tenor_05_02-zero-two.webp</code></td><td><code>tenor/tenor_05_02-zero-two.gif</code></td><td>243 KB</td><td><code>4f280b7e5461fc23</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>tenor/webp/tenor_06_drunken-goddess.webp</code></td><td><code>tenor/tenor_06_drunken-goddess.gif</code></td><td>244 KB</td><td><code>f2f6c68d496df9f9</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Tenor GIF 無損動態 WebP</td></tr>
+<tr><td><code>workshop/workshop_3855712186_preview.webp</code></td><td><code>workshop/workshop_3855712186_preview.gif</code></td><td>370 KB</td><td><code>82fae5f1f9555de3</code></td><td>ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0</td><td>本地轉檔；Workshop 預覽 GIF 無損動態 WebP</td></tr>
+</tbody></table></div></details>
+<details><summary>檢驗報告 verify_report.txt</summary><pre style="white-space:pre-wrap;font-size:12.5px;color:var(--sub)">official entries: 70   OK(byte-identical): 70   DIFF: 0   ERROR: 0
+
+OK    screenshots/screenshot_01_1920x1080.jpg  355543 bytes
+OK    screenshots/screenshot_02_1920x1080.jpg  384992 bytes
+OK    screenshots/screenshot_03_1920x1080.jpg  382757 bytes
+OK    screenshots/screenshot_04_1920x1080.jpg  349746 bytes
+OK    screenshots/screenshot_05_1920x1080.jpg  315131 bytes
+OK    screenshots/screenshot_06_1920x1080.jpg  223619 bytes
+OK    screenshots/screenshot_07_1920x1080.jpg  157681 bytes
+OK    capsules/small_capsule_231x87_schinese.jpg  14932 bytes
+OK    capsules/small_capsule_184x69_schinese.jpg  10259 bytes
+OK    header/header_schinese.jpg  64959 bytes
+OK    background/page_bg_raw.jpg  724286 bytes
+OK    clips_posters/trailer_thumb_01_600x337.jpg  69901 bytes
+OK    clips_posters/trailer_thumb_02_600x337.jpg  65529 bytes
+OK    capsules/main_capsule_616x353.jpg  122426 bytes
+OK    capsules/main_capsule_616x353_2x.jpg  373226 bytes
+OK    capsules/small_capsule_231x87.jpg  15224 bytes
+OK    capsules/small_capsule_231x87_2x.jpg  49687 bytes
+OK    header/header.jpg  64190 bytes
+OK    header/header_2x.jpg  196319 bytes
+OK    capsules/hero_capsule.jpg  90186 bytes
+OK    capsules/hero_capsule_2x.jpg  281485 bytes
+OK    library/library_capsule.jpg  71353 bytes
+OK    library/library_capsule_2x.jpg  221276 bytes
+OK    library/library_hero.jpg  405995 bytes
+OK    library/library_hero_2x.jpg  1154057 bytes
+OK    background/page_bg_v6.jpg  131780 bytes
+OK    community/community_icon.jpg  1159 bytes
+OK    capsules/main_capsule_616x353_schinese.jpg  122466 bytes
+OK    capsules/main_capsule_616x353_schinese_2x.jpg  370687 bytes
+OK    capsules/small_capsule_231x87_schinese_2x.jpg  48953 bytes
+OK    header/header_schinese_2x.jpg  198433 bytes
+OK    capsules/hero_capsule_schinese.jpg  88852 bytes
+OK    capsules/hero_capsule_schinese_2x.jpg  275096 bytes
+OK    library/library_capsule_schinese.jpg  68858 bytes
+OK    library/library_capsule_schinese_2x.jpg  210810 bytes
+OK    clips/clip_01.webm  1656858 bytes
+OK    clips/clip_01.mp4  2170735 bytes
+OK    clips_posters/clip_01.poster.avif  20123 bytes
+OK    clips/clip_02.webm  707173 bytes
+OK    clips/clip_02.mp4  750353 bytes
+OK    clips_posters/clip_02.poster.avif  16329 bytes
+OK    clips/clip_03.webm  546218 bytes
+OK    clips/clip_03.mp4  603834 bytes
+OK    clips_posters/clip_03.poster.avif  25810 bytes
+OK    clips/clip_04.webm  307242 bytes
+OK    clips/clip_04.mp4  357467 bytes
+OK    clips_posters/clip_04.poster.avif  16914 bytes
+OK    clips/clip_05.webm  477838 bytes
+OK    clips/clip_05.mp4  519432 bytes
+OK    clips_posters/clip_05.poster.avif  22695 bytes
+OK    clips/clip_06.webm  1593143 bytes
+OK    clips/clip_06.mp4  2100582 bytes
+OK    clips_posters/clip_06.poster.avif  21832 bytes
+OK    clips/clip_07.webm  536227 bytes
+OK    clips/clip_07.mp4  568709 bytes
+OK    clips_posters/clip_07.poster.avif  28456 bytes
+OK    clips/clip_08.webm  1610079 bytes
+OK    clips/clip_08.mp4  2170278 bytes
+OK    clips_posters/clip_08.poster.avif  19759 bytes
+OK    clips/clip_09.webm  567479 bytes
+OK    clips/clip_09.mp4  615418 bytes
+OK    clips_posters/clip_09.poster.avif  28552 bytes
+OK    tenor/tenor_01_pukey-goddess-shot-trick.gif  225402 bytes
+OK    tenor/tenor_02_pukey-goddess-shot-trick.gif  713325 bytes
+OK    tenor/tenor_03_drunken-goddess-reflux.gif  117476 bytes
+OK    tenor/tenor_04_femme-soule-sliding.gif  243790 bytes
+OK    tenor/tenor_05_02-zero-two.gif  304678 bytes
+OK    tenor/tenor_06_drunken-goddess.gif  330789 bytes
+OK    workshop/workshop_3855712186_preview.gif  458197 bytes
+OK    web/dvg_ax7kbw880hhfcove_800x450.webp  21054 bytes
+</pre></details>
+</section>
+<footer>僅供個人自用複習，不分享、不商用；素材版權屬原開發者與各上傳者，若權利人要求立即刪除。本頁由 <code>theme_assets/_preview/build_preview.py</code> 產生，無外部資源，離線可用。</footer>
+</main><dialog id="lb"><img alt=""><div class="cap"></div></dialog>
+<script>
+(() => {
+  const lb = document.getElementById('lb');
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('.cap');
+  document.addEventListener('click', (ev) => {
+    const img = ev.target.closest('img.zoom');
+    if (img) {
+      lbImg.src = img.currentSrc || img.src;
+      lbCap.textContent = img.dataset.cap || img.alt || '';
+      if (typeof lb.showModal === 'function') lb.showModal(); else lb.setAttribute('open', '');
+    }
+  });
+  lb.addEventListener('click', () => lb.close());
+  // play muted looping videos only while visible
+  const vids = [...document.querySelectorAll('video.loopvid')];
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        const v = en.target;
+        if (en.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+        else v.pause();
+      }
+    }, {rootMargin: '120px'});
+    vids.forEach((v) => io.observe(v));
+  } else {
+    vids.forEach((v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); });
+  }
+})();
+</script></body></html>

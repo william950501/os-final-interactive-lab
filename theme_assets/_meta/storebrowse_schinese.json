@@ -1,0 +1,64 @@
+{
+ "item_type": 0,
+ "id": 4150720,
+ "success": 1,
+ "visible": true,
+ "name": "酒鬼女神的酒诡",
+ "store_url_path": "app/4150720/酒鬼女神的酒诡",
+ "store_url_slug": "酒鬼女神的酒诡",
+ "appid": 4150720,
+ "type": 0,
+ "content_descriptorids": [
+  5
+ ],
+ "categories": {
+  "supported_player_categoryids": [
+   2
+  ],
+  "feature_categoryids": [
+   22,
+   23,
+   62
+  ],
+  "controller_categoryids": [
+   28,
+   55,
+   56,
+   57,
+   58,
+   59
+  ]
+ },
+ "assets": {
+  "asset_url_format": "steam/apps/4150720/${FILENAME}?t=1797536596",
+  "main_capsule": "680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese.jpg",
+  "main_capsule_2x": "680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese_2x.jpg",
+  "small_capsule": "aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese.jpg",
+  "small_capsule_2x": "aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese_2x.jpg",
+  "header": "20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese.jpg",
+  "header_2x": "20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese_2x.jpg",
+  "page_background": "26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_v6.jpg",
+  "hero_capsule": "2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese.jpg",
+  "hero_capsule_2x": "2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese_2x.jpg",
+  "library_capsule": "9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese.jpg",
+  "library_capsule_2x": "9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese_2x.jpg",
+  "library_hero": "0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero.jpg",
+  "library_hero_2x": "0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero_2x.jpg",
+  "community_icon": "304949b6288f749f7902203dd4b67a058766e60e",
+  "page_background_path": "app/4150720?t=1797536596",
+  "raw_page_background": "26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_raw.jpg",
+  "last_modified": 1797536596
+ },
+ "best_purchase_option": {
+  "packageid": 1454230,
+  "purchase_option_name": "酒鬼女神的酒诡",
+  "final_price_in_cents": "9900",
+  "formatted_final_price": "NT$ 99.00",
+  "user_can_purchase_as_gift": true,
+  "hide_discount_pct_for_compliance": false,
+  "included_game_count": 1,
+  "must_purchase_as_set": false,
+  "package_group": "default",
+  "price_cannot_be_displayed_as_discount": false
+ }
+}

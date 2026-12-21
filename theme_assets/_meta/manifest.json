@@ -1,0 +1,1242 @@
+{
+ "appid": 4150720,
+ "name": "酒鬼女神的酒诡",
+ "last_modified": 1797536596,
+ "cdn_base": "https://shared.akamai.steamstatic.com/store_item_assets/",
+ "official": [
+  {
+   "path": "screenshots/screenshot_01_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[0].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/86e1baf8bff143828b2276de931e1d1caeeaaad7/ss_86e1baf8bff143828b2276de931e1d1caeeaaad7.1920x1080.jpg?t=1797536596",
+   "bytes": 355543,
+   "sha256": "aa6602969259a5bf888e16bbc8dd02afcc2bc74b6b75676a03db9b108c971f00",
+   "note": "女神手持粉紅酒瓶＋伸手戲劇性構圖（商店輪播第 1 張）",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_02_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[1].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/bca63fda62cc063925a9a5ec2d5cde94e0c266fc/ss_bca63fda62cc063925a9a5ec2d5cde94e0c266fc.1920x1080.jpg?t=1797536596",
+   "bytes": 384992,
+   "sha256": "8c99bbdca8ed24c73843c061148a448b928a3983d42b865fd05fa95a4eef6ac2",
+   "note": "遊戲畫面：卡牌 UI（簡中文字）",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_03_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[2].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/698a37b7c970cc945ac92829c8e7a5b0b71127b5/ss_698a37b7c970cc945ac92829c8e7a5b0b71127b5.1920x1080.jpg?t=1797536596",
+   "bytes": 382757,
+   "sha256": "9243cb58aae6e664dfaf6400539f2117d7ab17dcb01158535cf15025ea73e861",
+   "note": "遊戲畫面：深色卡框卡牌",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_04_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[3].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/becde719d0fd5b2b6ddc7384ffeb0c987cc19f06/ss_becde719d0fd5b2b6ddc7384ffeb0c987cc19f06.1920x1080.jpg?t=1797536596",
+   "bytes": 349746,
+   "sha256": "c7c5693de2b670102bafc6afdfc6ddcc34a14c2cf60f661603fd3d9f4a1a76c5",
+   "note": "女神傾身＋對話框",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_05_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[4].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/c5f4cd66f44b37b84925581a9d3d5679902416d3/ss_c5f4cd66f44b37b84925581a9d3d5679902416d3.1920x1080.jpg?t=1797536596",
+   "bytes": 315131,
+   "sha256": "785d87248d6e93a2d50ca488ab07f805f31c9274ae226a5567448ee42dd5e8f9",
+   "note": "女神趴桌嘟嘴（mascot 候選）",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_06_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[5].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/41a075ad28ad98358922f03c251ce336aeb5a7dc/ss_41a075ad28ad98358922f03c251ce336aeb5a7dc.1920x1080.jpg?t=1797536596",
+   "bytes": 223619,
+   "sha256": "8ca8d8d7d0f3a7fc7a02033b273e27402f5db8397f40849fc038a93b2528f4a6",
+   "note": "暗色房間與鏡子",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "screenshots/screenshot_07_1920x1080.jpg",
+   "group": "screenshots",
+   "lang": "neutral",
+   "source": "appdetails.screenshots[6].path_full",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/71646f42503d6d8ca24bcf3f4277533c6dfae8ff/ss_71646f42503d6d8ca24bcf3f4277533c6dfae8ff.1920x1080.jpg?t=1797536596",
+   "bytes": 157681,
+   "sha256": "14d7cce0f2309de2e7eadad1ad602dd58e766786faa097dd7ac931c337b5d6f9",
+   "note": "暗紅走廊場景",
+   "width": 1920,
+   "height": 1080
+  },
+  {
+   "path": "capsules/small_capsule_231x87_schinese.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "appdetails.capsule_image",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese.jpg?t=1797536596",
+   "bytes": 14932,
+   "sha256": "9726e559f72dee24ed7b370f10e2b5ff4f2f57a69e50d7dbc391deeb7ca23d88",
+   "note": "小膠囊 231x87（中文標題，= 舊 capsule_231_zh.jpg）",
+   "width": 231,
+   "height": 87
+  },
+  {
+   "path": "capsules/small_capsule_184x69_schinese.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "appdetails.capsule_imagev5",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_184x69_schinese.jpg?t=1797536596",
+   "bytes": 10259,
+   "sha256": "2c539733444a3fec9f18d8bd3bec17d937c63f28c0193404e7037abae7d7d2f7",
+   "note": "小膠囊 184x69（中文標題）",
+   "width": 184,
+   "height": 69
+  },
+  {
+   "path": "header/header_schinese.jpg",
+   "group": "header",
+   "lang": "schinese",
+   "source": "appdetails.header_image",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese.jpg?t=1797536596",
+   "bytes": 64959,
+   "sha256": "eec7b56d65d06205db879e97c379200c2223106dae2fc30be6256b3db63a9923",
+   "note": "頁首 460x215（簡中標題，= 舊 header_zh.jpg）",
+   "width": 460,
+   "height": 215
+  },
+  {
+   "path": "background/page_bg_raw.jpg",
+   "group": "background",
+   "lang": "neutral",
+   "source": "appdetails.background_raw",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_raw.jpg?t=1797536596",
+   "bytes": 724286,
+   "sha256": "7928e0ac8e8736ea4c69ae3eb329d02cc70e86c65bed257d742483ee8d8dfe5f",
+   "note": "商店頁背景原圖 1438x810（= 舊 bg_page.jpg / community.jpg）",
+   "width": 1438,
+   "height": 810
+  },
+  {
+   "path": "clips_posters/trailer_thumb_01_600x337.jpg",
+   "group": "clips_posters",
+   "lang": "schinese",
+   "source": "appdetails.movies[0].thumbnail (id 257475343)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257475343/2ae704fbeaf612e2bcc3613cb0182b9b21472474/movie_600x337.jpg?t=1794467892",
+   "bytes": 69901,
+   "sha256": "c294bcacc2a1bafe46f002672e8f44938e3c12e651e7afd32bb9bbfeeb479716",
+   "note": "2nd Trailer 縮圖（中文文字卡）",
+   "width": 600,
+   "height": 337
+  },
+  {
+   "path": "clips_posters/trailer_thumb_02_600x337.jpg",
+   "group": "clips_posters",
+   "lang": "schinese",
+   "source": "appdetails.movies[1].thumbnail (id 257326382)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/257326382/359bbe1ad1ebc9a68a82545ad3d875ba1e63129f/movie_600x337.jpg?t=1777118557",
+   "bytes": 65529,
+   "sha256": "614b97fdd6a27dd111a0f538d905e6970ae1e70c48da59563e5b52827f3631e1",
+   "note": "1st Trailer 縮圖（中文文字卡）",
+   "width": 600,
+   "height": 337
+  },
+  {
+   "path": "capsules/main_capsule_616x353.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.main_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278b3ffd429d8b45bc8ab3933e53/capsule_616x353.jpg?t=1797536596",
+   "bytes": 122426,
+   "sha256": "2dc7ea60d07467eac621b4c66a49f5730d30aa00614af04cd3670af6e56edacd",
+   "note": "主膠囊圖 616x353（英文標題）",
+   "width": 616,
+   "height": 353
+  },
+  {
+   "path": "capsules/main_capsule_616x353_2x.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.main_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/3ca56a2811ea278b3ffd429d8b45bc8ab3933e53/capsule_616x353_2x.jpg?t=1797536596",
+   "bytes": 373226,
+   "sha256": "020a47e22d68ddc0efa21ef50d83f52a7158b720dfcf2091c99d1dbdae097009",
+   "note": "主膠囊圖 2x 1232x706（英文標題）",
+   "width": 1232,
+   "height": 706
+  },
+  {
+   "path": "capsules/small_capsule_231x87.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.small_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea29202f38dbd457daa8616b779518/capsule_231x87.jpg?t=1797536596",
+   "bytes": 15224,
+   "sha256": "5b5512e3abf96d07f46f1df957157e16d5d3872d2d1e3f96ad389afee87228f1",
+   "note": "小膠囊 231x87（英文）",
+   "width": 231,
+   "height": 87
+  },
+  {
+   "path": "capsules/small_capsule_231x87_2x.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.small_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/91de414170ea29202f38dbd457daa8616b779518/capsule_231x87_2x.jpg?t=1797536596",
+   "bytes": 49687,
+   "sha256": "71b926d63fd1db94b40ac083a2f6151f17cb13e4804c08c056f7f92bf1ddc79e",
+   "note": "小膠囊 2x 462x174（英文）",
+   "width": 462,
+   "height": 174
+  },
+  {
+   "path": "header/header.jpg",
+   "group": "header",
+   "lang": "english",
+   "source": "storebrowse(english).assets.header",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header.jpg?t=1797536596",
+   "bytes": 64190,
+   "sha256": "465f672c5fd1b1384aed66aac995f0e3dbe39f3100135e87344309a821de67ff",
+   "note": "頁首 460x215（英文）",
+   "width": 460,
+   "height": 215
+  },
+  {
+   "path": "header/header_2x.jpg",
+   "group": "header",
+   "lang": "english",
+   "source": "storebrowse(english).assets.header_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/7d4ab50bd6073a912094cb2b17d0617415e002d3/header_2x.jpg?t=1797536596",
+   "bytes": 196319,
+   "sha256": "45db1b16a4677d958d1d94924ab4769fc43ed9ce310c2475e7ebe6d700bf8d3c",
+   "note": "頁首 2x 920x430（英文）",
+   "width": 920,
+   "height": 430
+  },
+  {
+   "path": "capsules/hero_capsule.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.hero_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db734ad2f31f8b8ae7d90e749bab/hero_capsule.jpg?t=1797536596",
+   "bytes": 90186,
+   "sha256": "d35aca3215dfead8cc5fef89c5bcf7caf4442aca7453ee1eddcf53ea24f2b3ff",
+   "note": "Hero 直式膠囊 374x448（英文）",
+   "width": 374,
+   "height": 448
+  },
+  {
+   "path": "capsules/hero_capsule_2x.jpg",
+   "group": "capsules",
+   "lang": "english",
+   "source": "storebrowse(english).assets.hero_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/66a9c119f0a4db734ad2f31f8b8ae7d90e749bab/hero_capsule_2x.jpg?t=1797536596",
+   "bytes": 281485,
+   "sha256": "fd56687977544564ebfc6344149359c8ee915b3ac4d0a80c4092f8ad24ce9b45",
+   "note": "Hero 直式膠囊 2x 748x896（英文）",
+   "width": 748,
+   "height": 896
+  },
+  {
+   "path": "library/library_capsule.jpg",
+   "group": "library",
+   "lang": "english",
+   "source": "storebrowse(english).assets.library_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule.jpg?t=1797536596",
+   "bytes": 71353,
+   "sha256": "fde39718e2991ddd6de44d2df0d3cf8a3b6c95de823320318ee3f9f2a9aee366",
+   "note": "收藏庫直式膠囊 300x450（英文）",
+   "width": 300,
+   "height": 450
+  },
+  {
+   "path": "library/library_capsule_2x.jpg",
+   "group": "library",
+   "lang": "english",
+   "source": "storebrowse(english).assets.library_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2115f81764d926edd8bf36ad837495c2adce1f10/library_capsule_2x.jpg?t=1797536596",
+   "bytes": 221276,
+   "sha256": "0699a847d7d90a61e8093646bfd1d647cbc619614a5174841a42bb8ae35e3ad7",
+   "note": "收藏庫直式膠囊 2x 600x900（英文）",
+   "width": 600,
+   "height": 900
+  },
+  {
+   "path": "library/library_hero.jpg",
+   "group": "library",
+   "lang": "english",
+   "source": "storebrowse(english).assets.library_hero",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero.jpg?t=1797536596",
+   "bytes": 405995,
+   "sha256": "9131922b1e7eebbd18c197c9fcb0f858d06daedd569501da5bbcbad7ed245d16",
+   "note": "收藏庫主視覺 1920x620（無文字）",
+   "width": 1920,
+   "height": 620
+  },
+  {
+   "path": "library/library_hero_2x.jpg",
+   "group": "library",
+   "lang": "english",
+   "source": "storebrowse(english).assets.library_hero_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/0b2e119f292fa34eb765f05684715f3a8cb5812e/library_hero_2x.jpg?t=1797536596",
+   "bytes": 1154057,
+   "sha256": "0c9623565f4b6062cf1dcc2feaf3b4fbf7cf221faf01db26d965ce4904cd9a19",
+   "note": "收藏庫主視覺 2x 3840x1240（無文字，全包最大圖）",
+   "width": 3840,
+   "height": 1240
+  },
+  {
+   "path": "background/page_bg_v6.jpg",
+   "group": "background",
+   "lang": "english",
+   "source": "storebrowse(english).assets.page_background",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/26c47eaf07ba6e9b51fd7f0065a17a3617ada8c8/page_bg_v6.jpg?t=1797536596",
+   "bytes": 131780,
+   "sha256": "45b14e3af64243149ff6f65c9458c77160d1b478d83a4f52a92af0f6128f3d81",
+   "note": "商店頁背景 page_bg_v6（素色藍漸層）",
+   "width": 1438,
+   "height": 810
+  },
+  {
+   "path": "community/community_icon.jpg",
+   "group": "community",
+   "lang": "neutral",
+   "source": "storebrowse.assets.community_icon",
+   "url": "https://shared.akamai.steamstatic.com/community_assets/images/apps/4150720/304949b6288f749f7902203dd4b67a058766e60e.jpg",
+   "bytes": 1159,
+   "sha256": "5dccb0ef3f20f00b241255256849a89e889ba94113f90b2d0a6542350533d8f6",
+   "note": "社群圖示 32x32（原圖即 32x32）",
+   "width": 32,
+   "height": 32
+  },
+  {
+   "path": "capsules/main_capsule_616x353_schinese.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.main_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese.jpg?t=1797536596",
+   "bytes": 122466,
+   "sha256": "6b29ae4046ae2151c2df6c707ab687811f72719fcc6a378495525cd5d40b1cdf",
+   "note": "主膠囊圖 616x353（中文標題，= 舊 capsule_616_zh.jpg）",
+   "width": 616,
+   "height": 353
+  },
+  {
+   "path": "capsules/main_capsule_616x353_schinese_2x.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.main_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/680f00e1575ab53ae8c25e27c019fa442f68e25b/capsule_616x353_schinese_2x.jpg?t=1797536596",
+   "bytes": 370687,
+   "sha256": "4ce30be579aed48430fd2972a85fcb8e8ce67904c059d08e22841fab2a6a0c05",
+   "note": "主膠囊圖 2x 1232x706（中文標題，最高清 LOGO）",
+   "width": 1232,
+   "height": 706
+  },
+  {
+   "path": "capsules/small_capsule_231x87_schinese_2x.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.small_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/aa8fc8fc919dfefefffa5cfc218bb30703ede66a/capsule_231x87_schinese_2x.jpg?t=1797536596",
+   "bytes": 48953,
+   "sha256": "41e3af009bd71375b2230235f0637597c8feb641c013b82ccd8697400ebc3fff",
+   "note": "小膠囊 2x 462x174（中文標題）",
+   "width": 462,
+   "height": 174
+  },
+  {
+   "path": "header/header_schinese_2x.jpg",
+   "group": "header",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.header_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/20a0f0a6f33f028e6879ac73efccc9cd506e0589/header_schinese_2x.jpg?t=1797536596",
+   "bytes": 198433,
+   "sha256": "4c684b7419d1d46fa3dc635d2db5a4b4b078ef69a26de181b446efdd05d35af4",
+   "note": "頁首 2x 920x430（中文標題）",
+   "width": 920,
+   "height": 430
+  },
+  {
+   "path": "capsules/hero_capsule_schinese.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.hero_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese.jpg?t=1797536596",
+   "bytes": 88852,
+   "sha256": "4d0ec86e8eac8d1b4c23bc39894748b1eff1625ac5a09ac731b0de50d4bdda12",
+   "note": "Hero 直式膠囊 374x448（中文標題）",
+   "width": 374,
+   "height": 448
+  },
+  {
+   "path": "capsules/hero_capsule_schinese_2x.jpg",
+   "group": "capsules",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.hero_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/2774f0e8a940d02bdae334fcb39c23d89e24aa7f/hero_capsule_schinese_2x.jpg?t=1797536596",
+   "bytes": 275096,
+   "sha256": "ae76bd5432480cb94848a65360d3b954cdc1e52f2c07409e2381af50e4a21779",
+   "note": "Hero 直式膠囊 2x 748x896（中文標題）",
+   "width": 748,
+   "height": 896
+  },
+  {
+   "path": "library/library_capsule_schinese.jpg",
+   "group": "library",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.library_capsule",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese.jpg?t=1797536596",
+   "bytes": 68858,
+   "sha256": "8eba9e0c748b3edf5284301154007218249d4cb7adb5f07a964a7146622905da",
+   "note": "收藏庫直式膠囊 300x450（中文標題）",
+   "width": 300,
+   "height": 450
+  },
+  {
+   "path": "library/library_capsule_schinese_2x.jpg",
+   "group": "library",
+   "lang": "schinese",
+   "source": "storebrowse(schinese).assets.library_capsule_2x",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/9adbabb3c329b7641e451b53975ec18e6c3e566a/library_capsule_schinese_2x.jpg?t=1797536596",
+   "bytes": 210810,
+   "sha256": "14a1028a7387f9c6cbf75e16cef293affcf972b27e2ccfafc5133ba8fea82170",
+   "note": "收藏庫直式膠囊 2x 600x900（中文標題）",
+   "width": 600,
+   "height": 900
+  },
+  {
+   "path": "clips/clip_01.webm",
+   "group": "clips",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/01_bacchus_sc (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.webm?t=1797536596",
+   "bytes": 1656858,
+   "sha256": "0d00425c0175ca8b645686098440f2c357115a52f20246834ee56b6d4f2bac4e",
+   "note": "5.90s 10fps webm；Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」）"
+  },
+  {
+   "path": "clips/clip_01.mp4",
+   "group": "clips",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/01_bacchus_sc (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.mp4?t=1797536596",
+   "bytes": 2170735,
+   "sha256": "f87f855991b073becf0b4db4a398bd02259487ebe1017f0d93502cad0bd2ad45",
+   "note": "5.90s 10fps mp4；Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」）"
+  },
+  {
+   "path": "clips_posters/clip_01.poster.avif",
+   "group": "clips_posters",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/01_bacchus_sc (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/3fce10ae3f59e750eddef5923ec43b88.poster.avif?t=1797536596",
+   "bytes": 20123,
+   "sha256": "5d5096c2fb9d523668d014fc2a932d3295c9f80ac3efe52316cff53d3297ec9d",
+   "note": "600x338 AVIF 官方海報格；對應 clip_01",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_02.webm",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/02_3つのグラス_ww (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.webm?t=1797536596",
+   "bytes": 707173,
+   "sha256": "691012fd622c81d27e9da811a45c2c8895dcd6228c00ac07f0a4f4fcc614f52d",
+   "note": "4.85s 20fps webm；遊戲畫面：女神在 3 個酒杯後面，無文字"
+  },
+  {
+   "path": "clips/clip_02.mp4",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/02_3つのグラス_ww (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.mp4?t=1797536596",
+   "bytes": 750353,
+   "sha256": "e9a3afd9a7261706286592ad34839c171a8e7c940eb54f60d53cab89cc5d835c",
+   "note": "4.85s 20fps mp4；遊戲畫面：女神在 3 個酒杯後面，無文字"
+  },
+  {
+   "path": "clips_posters/clip_02.poster.avif",
+   "group": "clips_posters",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/02_3つのグラス_ww (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/83ede52881245470cf2161866a3b8f9e.poster.avif?t=1797536596",
+   "bytes": 16329,
+   "sha256": "cefb19898caa71310b7ac8a9262d8d65fa441413ac07d4ad98ae751ae24b3d3b",
+   "note": "600x338 AVIF 官方海報格；對應 clip_02",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_03.webm",
+   "group": "clips",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_sc (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.webm?t=1797536596",
+   "bytes": 546218,
+   "sha256": "f416258bb630d2c7f87ea3008dc3319c6f3a8f650119fac028fb722f36341424",
+   "note": "3.40s 20fps webm；Scandal Trick 卡牌演出，卡面簡中文字"
+  },
+  {
+   "path": "clips/clip_03.mp4",
+   "group": "clips",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_sc (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.mp4?t=1797536596",
+   "bytes": 603834,
+   "sha256": "a708789b64d5123e6fa3b1920b068977e45f71ce6fcdc4f9a20cefaa955b6124",
+   "note": "3.40s 20fps mp4；Scandal Trick 卡牌演出，卡面簡中文字"
+  },
+  {
+   "path": "clips_posters/clip_03.poster.avif",
+   "group": "clips_posters",
+   "lang": "schinese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_sc (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7e65b7f45f9de78987f2f8b04d36ffb0.poster.avif?t=1797536596",
+   "bytes": 25810,
+   "sha256": "f5d2da2106989db281108f3ffb9a1bf509f11c7519f7cd03dbfdbd008eabe2e4",
+   "note": "600x338 AVIF 官方海報格；對應 clip_03",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_04.webm",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/04.ファムが吐く_ww (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.webm?t=1797536596",
+   "bytes": 307242,
+   "sha256": "ed92572fdadbb616a6d65d92b28afe8f2148cc044e51dff5ea123a3832ebd596",
+   "note": "3.25s 20fps webm；女神吐出粉紅液體，無文字"
+  },
+  {
+   "path": "clips/clip_04.mp4",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/04.ファムが吐く_ww (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.mp4?t=1797536596",
+   "bytes": 357467,
+   "sha256": "d5588e212201dd3f64c021aba84769d25ae034d8fb1ae3160ea3ba6c7f431397",
+   "note": "3.25s 20fps mp4；女神吐出粉紅液體，無文字"
+  },
+  {
+   "path": "clips_posters/clip_04.poster.avif",
+   "group": "clips_posters",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/04.ファムが吐く_ww (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ce3469e05a50b15a20488149a3c2b30d.poster.avif?t=1797536596",
+   "bytes": 16914,
+   "sha256": "f4d3524949db73e78a443435d3b460393bd773ae422c7d0f55919e73a74eae44",
+   "note": "600x338 AVIF 官方海報格；對應 clip_04",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_05.webm",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/05_ファム_ww (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.webm?t=1797536596",
+   "bytes": 477838,
+   "sha256": "18e67442c486873797f589d4362baf21c305ff4c75b66d98389a6778b675b81d",
+   "note": "3.25s 20fps webm；女神喝酒，無文字"
+  },
+  {
+   "path": "clips/clip_05.mp4",
+   "group": "clips",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/05_ファム_ww (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.mp4?t=1797536596",
+   "bytes": 519432,
+   "sha256": "2b550f39e5fe57a982a53c6c9745c33df9d7ddb7af1d4e17109aff73316f724d",
+   "note": "3.25s 20fps mp4；女神喝酒，無文字"
+  },
+  {
+   "path": "clips_posters/clip_05.poster.avif",
+   "group": "clips_posters",
+   "lang": "none",
+   "source": "store_tc.html extras key extras/05_ファム_ww (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/4e0302d56709b9f6c595d1bbc2eaa331.poster.avif?t=1797536596",
+   "bytes": 22695,
+   "sha256": "41039a89ffb0fb02511ca1d1fe14c73836286b5009807c0a32a3d756e0a66324",
+   "note": "600x338 AVIF 官方海報格；對應 clip_05",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_06.webm",
+   "group": "clips",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/01_bacchus (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.webm?t=1797536596",
+   "bytes": 1593143,
+   "sha256": "59619a390a7a7adf157c357aab32cc41d27d7099fcbe6eb3aa0cfd43227033d4",
+   "note": "5.90s 10fps webm；Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.）"
+  },
+  {
+   "path": "clips/clip_06.mp4",
+   "group": "clips",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/01_bacchus (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.mp4?t=1797536596",
+   "bytes": 2100582,
+   "sha256": "9a5ab56c55302f9605d6b17b5db4edc2d5a514065a17a173a6b083c830a22354",
+   "note": "5.90s 10fps mp4；Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.）"
+  },
+  {
+   "path": "clips_posters/clip_06.poster.avif",
+   "group": "clips_posters",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/01_bacchus (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/b1a1b02a76b59f65a767367378c8d125.poster.avif?t=1797536596",
+   "bytes": 21832,
+   "sha256": "0ec95d11743ec5f03d3714dfbf636c64080fa59aec4580292e797d4428596877",
+   "note": "600x338 AVIF 官方海報格；對應 clip_06",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_07.webm",
+   "group": "clips",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/03_醜聞トリック (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.webm?t=1797536596",
+   "bytes": 536227,
+   "sha256": "8f65f873cf975109c064cd351b46684735e2d36ed008bbbe278319e9272002fe",
+   "note": "3.40s 20fps webm；Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3）"
+  },
+  {
+   "path": "clips/clip_07.mp4",
+   "group": "clips",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/03_醜聞トリック (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.mp4?t=1797536596",
+   "bytes": 568709,
+   "sha256": "44c73c3ab960d64064cc44f8d7b3a444c5cde03b2015eafad724d75b105d54a4",
+   "note": "3.40s 20fps mp4；Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3）"
+  },
+  {
+   "path": "clips_posters/clip_07.poster.avif",
+   "group": "clips_posters",
+   "lang": "english",
+   "source": "store_tc.html extras key extras/03_醜聞トリック (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/0df7250d592311e528c91f5cdbc41f7f.poster.avif?t=1797536596",
+   "bytes": 28456,
+   "sha256": "e5bf0e716ed1eb6b16ddcf04528bb4b4e1365dcff7249512b2e15575cc151c67",
+   "note": "600x338 AVIF 官方海報格；對應 clip_07",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_08.webm",
+   "group": "clips",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/01_bacchus_jp (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.webm?t=1797536596",
+   "bytes": 1610079,
+   "sha256": "3c9577cad69395f63c7b9c563ecfe7536e7cf2ded882f815b374def8493e1607",
+   "note": "5.90s 10fps webm；Bacchus 宣傳 PV，日文字幕"
+  },
+  {
+   "path": "clips/clip_08.mp4",
+   "group": "clips",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/01_bacchus_jp (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.mp4?t=1797536596",
+   "bytes": 2170278,
+   "sha256": "1166c89c33d90c821c1a1d700f4540aac8011288ba46137c1bf210b3d45066b6",
+   "note": "5.90s 10fps mp4；Bacchus 宣傳 PV，日文字幕"
+  },
+  {
+   "path": "clips_posters/clip_08.poster.avif",
+   "group": "clips_posters",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/01_bacchus_jp (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/7374bb5d80404fa7d3af51567e4f6a8f.poster.avif?t=1797536596",
+   "bytes": 19759,
+   "sha256": "0be6c7390b2f3b576fbeb1e9d4ff4d0235a9170dfeab5b9a5833fa92ac673864",
+   "note": "600x338 AVIF 官方海報格；對應 clip_08",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "clips/clip_09.webm",
+   "group": "clips",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_jp (vp9)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.webm?t=1797536596",
+   "bytes": 567479,
+   "sha256": "2ad94070864b17855e02b4ed8bd016a7a9fecbea6d49d5c04fa9cbe25727bf11",
+   "note": "3.55s 20fps webm；Scandal Trick 卡牌演出，日文卡面"
+  },
+  {
+   "path": "clips/clip_09.mp4",
+   "group": "clips",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_jp (h264)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.mp4?t=1797536596",
+   "bytes": 615418,
+   "sha256": "6540a7684a6704138fd8c123371d9d6917a99d3b251f6c8c2b551aad12175793",
+   "note": "3.55s 20fps mp4；Scandal Trick 卡牌演出，日文卡面"
+  },
+  {
+   "path": "clips_posters/clip_09.poster.avif",
+   "group": "clips_posters",
+   "lang": "japanese",
+   "source": "store_tc.html extras key extras/03_醜聞トリック_jp (poster.avif)",
+   "url": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4150720/extras/ae8359e18052831b4e90ce2925c370ff.poster.avif?t=1797536596",
+   "bytes": 28552,
+   "sha256": "2859eecbf2f25d8763ae178e23a988f189539b76a82ed90cd90a7b6623902317",
+   "note": "600x338 AVIF 官方海報格；對應 clip_09",
+   "width": 600,
+   "height": 338
+  },
+  {
+   "path": "tenor/tenor_01_pukey-goddess-shot-trick.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/m0JrsJ4ZQXIAAAAC/pukey-goddess-shot-trick-femme-soule.gif",
+   "bytes": 225402,
+   "sha256": "fb63b6cb65b1c9757cf89439c4ec335a12b31a6b28ad91cc8fcb33f88ad52aa9",
+   "note": "Q 版女神跳舞（深底），320x320",
+   "width": 320,
+   "height": 320
+  },
+  {
+   "path": "tenor/tenor_02_pukey-goddess-shot-trick.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/5kav0ZmVHP8AAAAC/pukey-goddess-shot-trick-femme-soule.gif",
+   "bytes": 713325,
+   "sha256": "f3070065dc512ad0566cec51020ddbf6771d8b215bdf6f098a4282f461dc528d",
+   "note": "女神張臂（粉紅酒櫃背景），498x472",
+   "width": 498,
+   "height": 472
+  },
+  {
+   "path": "tenor/tenor_03_drunken-goddess-reflux.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/ZnnA8VVbFmIAAAAC/drunken-goddess-reflux-femme-soule.gif",
+   "bytes": 117476,
+   "sha256": "662b5013e9cf18c436fc8f084d75e96e31c7552941e76675fd8647a9f2064bc8",
+   "note": "女神震驚臉 3 格動圖（白底），498x302",
+   "width": 498,
+   "height": 302
+  },
+  {
+   "path": "tenor/tenor_04_femme-soule-sliding.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/SA5C6HGt29oAAAAC/femme-soule-sliding.gif",
+   "bytes": 243790,
+   "sha256": "276522d3e3f717ce8d0ad497e918e7ee88f8ac50cd67423f5869b65f33470e5d",
+   "note": "女神從右下滑入（白底），300x256，76 格",
+   "width": 300,
+   "height": 256
+  },
+  {
+   "path": "tenor/tenor_05_02-zero-two.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/Shqf9rGqznAAAAAC/02-zero-two.gif",
+   "bytes": 304678,
+   "sha256": "70ff0b01d606124bcfa75ba78714482fa5f33d0f46cf0dc5d41176b8c0ae02a0",
+   "note": "Q 版女神閉眼冒汗（白底），400x399",
+   "width": 400,
+   "height": 399
+  },
+  {
+   "path": "tenor/tenor_06_drunken-goddess.gif",
+   "group": "tenor",
+   "lang": "none",
+   "source": "user-supplied Tenor CDN link",
+   "url": "https://media1.tenor.com/m/l0IEbcA3vLwAAAAC/drunken-goddess-reflux-drunken-goddess.gif",
+   "bytes": 330789,
+   "sha256": "29cf10c975f66bccb2d1e8185a26a3856fb3f661b271109ba8bd1fb8cd2875de",
+   "note": "女神旋轉跌落（黑底），498x498",
+   "width": 498,
+   "height": 498
+  },
+  {
+   "path": "workshop/workshop_3855712186_preview.gif",
+   "group": "workshop",
+   "lang": "none",
+   "source": "Steam Workshop 3855712186 preview (images.steamusercontent.com)",
+   "url": "https://images.steamusercontent.com/ugc/18366666763469947258/BD6128B3D965781E22213B8BBCBD81F7566CEAEA/?imw=1920&imh=1080&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false",
+   "bytes": 458197,
+   "sha256": "d45c9b2830d5f26af74d4af7f6b99eda99d177e4c2303f5f7192f839f0abf136",
+   "note": "256x256 23 格；Wallpaper Engine 第三方互動壁紙預覽 GIF（SKYLORD 製作，非官方；本體需 Steam 用戶端下載）",
+   "width": 256,
+   "height": 256
+  },
+  {
+   "path": "web/dvg_ax7kbw880hhfcove_800x450.webp",
+   "group": "web",
+   "lang": "none",
+   "source": "user-supplied dvg.cn image",
+   "url": "https://source2025.dvg.cn/ximg/20261017/ax7kbw880hhfcove.webp",
+   "bytes": 21054,
+   "sha256": "8091b42877fa725d0ee889667011d9c11f0581d5211b0ffd252f3e2d5e096cd8",
+   "note": "800x450 靜態 WebP；粉紅女神臉部特寫（一黑眼一紅眼，非官方）",
+   "width": 800,
+   "height": 450
+  }
+ ],
+ "derived": [
+  {
+   "path": "gifs/clip_01.gif",
+   "from": "clips/clip_01.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 5079175,
+   "sha256": "d7d1aa980ca2301cc7a823c242d658b8a13d77480f837bec1ccb56e9ea7ab1d1",
+   "note": "本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））"
+  },
+  {
+   "path": "gifs/clip_01.webp",
+   "from": "clips/clip_01.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 1096842,
+   "sha256": "9296c82dfe9d7cd35929dd157cd5082d35c93f59f2fc6cc6ca5955c0f5616609",
+   "note": "本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））"
+  },
+  {
+   "path": "clips_posters/clip_01.poster.jpg",
+   "from": "clips_posters/clip_01.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 51325,
+   "sha256": "58bf2317216e27834cda8ce29b14a2b393084764c9405a26709fc352e4f4843c",
+   "note": "本地轉檔；內容同 clip_01（Bacchus 宣傳 PV，簡中字幕（「与你爱到想杀了你的恶魔一起…」））"
+  },
+  {
+   "path": "gifs/clip_02.gif",
+   "from": "clips/clip_02.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 2984467,
+   "sha256": "17c026588bddbb0ec8c6d20a9c0b91ce7b9f60528efeadaf6186db90ddceb75b",
+   "note": "本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）"
+  },
+  {
+   "path": "gifs/clip_02.webp",
+   "from": "clips/clip_02.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 561768,
+   "sha256": "7055ae491ef86485fc8064bc8f9470c4a73a9d015cefc837b7d8661e33755e20",
+   "note": "本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）"
+  },
+  {
+   "path": "clips_posters/clip_02.poster.jpg",
+   "from": "clips_posters/clip_02.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 38894,
+   "sha256": "3b1bae2648fded4d9e5919d6b160dd7f60b0a20388beeb398201b372ae109a5d",
+   "note": "本地轉檔；內容同 clip_02（遊戲畫面：女神在 3 個酒杯後面，無文字）"
+  },
+  {
+   "path": "gifs/clip_03.gif",
+   "from": "clips/clip_03.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 2081046,
+   "sha256": "60b84e947afee3d96003a9980eac5659d6751c1e24bf9a8ab5561effe7ad3d10",
+   "note": "本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）"
+  },
+  {
+   "path": "gifs/clip_03.webp",
+   "from": "clips/clip_03.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 419042,
+   "sha256": "6d135393121670003baca8505b74ea8ef9def15ce3185d1ad7d1c6b6166150f4",
+   "note": "本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）"
+  },
+  {
+   "path": "clips_posters/clip_03.poster.jpg",
+   "from": "clips_posters/clip_03.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 56381,
+   "sha256": "ace04ddf5202d2f504a657f034cc79f6529e0f8c64aa9a88e6ebc2da9ad710ed",
+   "note": "本地轉檔；內容同 clip_03（Scandal Trick 卡牌演出，卡面簡中文字）"
+  },
+  {
+   "path": "gifs/clip_04.gif",
+   "from": "clips/clip_04.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 1408939,
+   "sha256": "01633ccf259ece4414159153b15643bebadb23c3f7fa3e8ffe0463c10b717c8b",
+   "note": "本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）"
+  },
+  {
+   "path": "gifs/clip_04.webp",
+   "from": "clips/clip_04.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 293774,
+   "sha256": "60c6fa69f74157b92eea5fd677898d9c9309b7c64143910607dd08b04741ed8f",
+   "note": "本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）"
+  },
+  {
+   "path": "clips_posters/clip_04.poster.jpg",
+   "from": "clips_posters/clip_04.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 39663,
+   "sha256": "f63b9b73d8145cf41116c54355bf14fcd2a77703675cfafc45c38746889ea08b",
+   "note": "本地轉檔；內容同 clip_04（女神吐出粉紅液體，無文字）"
+  },
+  {
+   "path": "gifs/clip_05.gif",
+   "from": "clips/clip_05.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 1980669,
+   "sha256": "024f9a858fae61e66026b464d0073a1044762ba25ec0ca0bde2c3f599b16275e",
+   "note": "本地轉檔；內容同 clip_05（女神喝酒，無文字）"
+  },
+  {
+   "path": "gifs/clip_05.webp",
+   "from": "clips/clip_05.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 365566,
+   "sha256": "85728f3f9761586ea3b89321787636ee27daecbcf4ee80e176b852cc898f58fa",
+   "note": "本地轉檔；內容同 clip_05（女神喝酒，無文字）"
+  },
+  {
+   "path": "clips_posters/clip_05.poster.jpg",
+   "from": "clips_posters/clip_05.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 50033,
+   "sha256": "afc3bf006d424b49f089f57b23a931f4af83bef1512e3decd8b1afe3dd7a581a",
+   "note": "本地轉檔；內容同 clip_05（女神喝酒，無文字）"
+  },
+  {
+   "path": "gifs/clip_06.gif",
+   "from": "clips/clip_06.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 5025500,
+   "sha256": "a0216011b761ebe91d73addd90b2d296547e51fb3211d705156d33412c61f27c",
+   "note": "本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））"
+  },
+  {
+   "path": "gifs/clip_06.webp",
+   "from": "clips/clip_06.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 1045946,
+   "sha256": "665ea7bfaea2540e1fdc80aeadd7bbfcdfce57af06b015025c316db7c4f9e40d",
+   "note": "本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））"
+  },
+  {
+   "path": "clips_posters/clip_06.poster.jpg",
+   "from": "clips_posters/clip_06.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 53259,
+   "sha256": "89ba00536bb10ec94b08f0ed38869393c47bf2907298cf15bc451a7b461119ea",
+   "note": "本地轉檔；內容同 clip_06（Bacchus 宣傳 PV，英文字幕（A demon who loves you to death.））"
+  },
+  {
+   "path": "gifs/clip_07.gif",
+   "from": "clips/clip_07.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 2123745,
+   "sha256": "b7fd3ee0350639188abf89f033a44df14d92fcca0a5d68ee338b96843c4907b0",
+   "note": "本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））"
+  },
+  {
+   "path": "gifs/clip_07.webp",
+   "from": "clips/clip_07.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 450672,
+   "sha256": "1d03ddd06cd7f6c6a15cad2efcb0a75e1b0351be5e6c5d88d675cc5e166a9f71",
+   "note": "本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））"
+  },
+  {
+   "path": "clips_posters/clip_07.poster.jpg",
+   "from": "clips_posters/clip_07.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 60205,
+   "sha256": "d09fe15f58db94dd43cb1682ca7f5bebd8abe5531cead53096aa7771ba6183c0",
+   "note": "本地轉檔；內容同 clip_07（Scandal Trick 卡牌演出，英文卡面（Drunken Deduction / Reduces intoxication by 3））"
+  },
+  {
+   "path": "gifs/clip_08.gif",
+   "from": "clips/clip_08.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 4891498,
+   "sha256": "74bcc9e9360fbd476e81adeb208858d9211975dd7f5cbea087bf5a3d98118b70",
+   "note": "本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）"
+  },
+  {
+   "path": "gifs/clip_08.webp",
+   "from": "clips/clip_08.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 1037926,
+   "sha256": "b20083f291255f90d0d280da7491a02a70ed722734a48a31bf250730bbe7438c",
+   "note": "本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）"
+  },
+  {
+   "path": "clips_posters/clip_08.poster.jpg",
+   "from": "clips_posters/clip_08.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 50812,
+   "sha256": "abf019b00244fda1c1427eb1aca338786b65c19682f145cc8eadce592cd8e9b3",
+   "note": "本地轉檔；內容同 clip_08（Bacchus 宣傳 PV，日文字幕）"
+  },
+  {
+   "path": "gifs/clip_09.gif",
+   "from": "clips/clip_09.webm",
+   "tool": "ffmpeg fps=12 scale=520 palettegen 128 colors",
+   "mime": "image/gif",
+   "bytes": 2123663,
+   "sha256": "0f769c73e575874027e34963d47f7f7b5dad3e913189a61ff696f78b9c750040",
+   "note": "本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）"
+  },
+  {
+   "path": "gifs/clip_09.webp",
+   "from": "clips/clip_09.webm",
+   "tool": "ffmpeg libwebp_anim 520w q=55 loop=0",
+   "mime": "image/webp",
+   "bytes": 599990,
+   "sha256": "c12ae26f49fe101dd2d70018287773c371081fac7401c0f7697b60429fec8a0a",
+   "note": "本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）"
+  },
+  {
+   "path": "clips_posters/clip_09.poster.jpg",
+   "from": "clips_posters/clip_09.poster.avif",
+   "tool": "PIL: AFIV -> JPEG q92",
+   "mime": "image/jpeg",
+   "bytes": 60070,
+   "sha256": "bbed3afff668d4aafd7cc63f9b7e8e7d9f92571b1e5c39be30c5e335a448f7cf",
+   "note": "本地轉檔；內容同 clip_09（Scandal Trick 卡牌演出，日文卡面）"
+  },
+  {
+   "path": "tenor/webp/tenor_01_pukey-goddess-shot-trick.webp",
+   "from": "tenor/tenor_01_pukey-goddess-shot-trick.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 174808,
+   "sha256": "0ca67405fd224846c969604e06fc66feda87b5c2461cb187bda1522291aec0c0",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "tenor/webp/tenor_02_pukey-goddess-shot-trick.webp",
+   "from": "tenor/tenor_02_pukey-goddess-shot-trick.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 591162,
+   "sha256": "404c67fb40dbf2ab77cf30a0250a1ce617a1a9d5c652e99060773e578dc3e60d",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "tenor/webp/tenor_03_drunken-goddess-reflux.webp",
+   "from": "tenor/tenor_03_drunken-goddess-reflux.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 95442,
+   "sha256": "12ca2c8baf88e80639f844ae42c32f5c310f5dff16b1be6c705d9313197109b0",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "tenor/webp/tenor_04_femme-soule-sliding.webp",
+   "from": "tenor/tenor_04_femme-soule-sliding.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 212644,
+   "sha256": "a372c7b3851da41eec9ae513c8356f94b38933793394e8dcdbedb046448a5e9b",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "tenor/webp/tenor_05_02-zero-two.webp",
+   "from": "tenor/tenor_05_02-zero-two.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 248588,
+   "sha256": "4f280b7e5461fc23abd0482114329a9ba5eb30b9c6826999aec6bafc21a3e806",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "tenor/webp/tenor_06_drunken-goddess.webp",
+   "from": "tenor/tenor_06_drunken-goddess.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 249986,
+   "sha256": "f2f6c68d496df9f923ccb082cb00f2f8c12d07a460dffe617156808380e376cd",
+   "note": "本地轉檔；Tenor GIF 無損動態 WebP"
+  },
+  {
+   "path": "workshop/workshop_3855712186_preview.webp",
+   "from": "workshop/workshop_3855712186_preview.gif",
+   "tool": "ffmpeg libwebp_anim -lossless 1 -compression_level 6 -loop 0",
+   "mime": "image/webp",
+   "bytes": 378594,
+   "sha256": "82fae5f1f9555de318edcb0b71de58476e9940bb2a7d0a2c9b125c1c8d122829",
+   "note": "本地轉檔；Workshop 預覽 GIF 無損動態 WebP"
+  }
+ ],
+ "meta": [
+  {
+   "path": "_meta/appdetails.json",
+   "bytes": 24495,
+   "sha256": "b4d4905c11a3f3c7e1cbed015651ddd1b1b07ee6907710edd0741501cf41a628"
+  },
+  {
+   "path": "_meta/build_manifest.py",
+   "bytes": 16917,
+   "sha256": "5ecd436828917e3113b070ba3185c09b368cc44591d0c06b80e193f8d371dd31"
+  },
+  {
+   "path": "_meta/build_sources.py",
+   "bytes": 28466,
+   "sha256": "a35b5fe46d150998aaf06f5855675bac497880117b49bf732ec520f4c4ced618"
+  },
+  {
+   "path": "_meta/store_tc.html",
+   "bytes": 175434,
+   "sha256": "389e2bb90f4ce32a4fe5bfd0bf1ae90e3b5bbe98ed11b227e38c3ed29df0eb34"
+  },
+  {
+   "path": "_meta/storebrowse.json",
+   "bytes": 2362,
+   "sha256": "5ee569fad8d18d00187315a7dc9b59210c72898328b877c6bff69810aa1e6a45"
+  },
+  {
+   "path": "_meta/storebrowse_schinese.json",
+   "bytes": 2401,
+   "sha256": "662caa9a36ea191048c1a73945691e1b1b6cb53498288cfb3a34607a66609706"
+  },
+  {
+   "path": "_meta/storebrowse_tchinese.json",
+   "bytes": 2323,
+   "sha256": "c14ecd138c41a8d17eed84d4ef9d43a0ca5ed9bf0ecc0958f1be9b7026e93fb9"
+  },
+  {
+   "path": "_meta/urls.tsv",
+   "bytes": 19080,
+   "sha256": "f139eee1307aa9c98f2d1619b12e84a58b1bf0217f50631acc58ba0f1896c8c3"
+  },
+  {
+   "path": "_meta/verify_report.txt",
+   "bytes": 3627,
+   "sha256": "21454414a3517e3be625ba883c6a4f5d08ce94c5aa350775397522358d29a84a"
+  },
+  {
+   "path": "_meta/verify_sources.py",
+   "bytes": 2012,
+   "sha256": "d1db49837f6ba4ff8461147ad6eaf0d663b5c6e7654f737063dffe7ff783d354"
+  },
+  {
+   "path": "_meta/workshop_3855712186_page.html",
+   "bytes": 97347,
+   "sha256": "afd7af05ec1bef32e8cd4328a8f09a4e677c9089a2449bd543d1f91dd8cef0a0"
+  },
+  {
+   "path": "_preview/01_screenshots.jpg",
+   "bytes": 404065,
+   "sha256": "adf3d5363ad8d4abc6ec76ac42a2e055d045c4a6210f38bfbf10e42c6ade507e"
+  },
+  {
+   "path": "_preview/02_capsules_header_en.jpg",
+   "bytes": 596028,
+   "sha256": "2280cabf1755e46b3796c12bf10c5a6b49b480267c78a789d9392fefeb7a29ca"
+  },
+  {
+   "path": "_preview/03_capsules_header_zh.jpg",
+   "bytes": 669578,
+   "sha256": "2bbacb591e461eb2a4ca518cab11ff494c64040e5ce0b387c2ef2b5c57b7f3b1"
+  },
+  {
+   "path": "_preview/04_library_background.jpg",
+   "bytes": 499305,
+   "sha256": "3214cf38768547fde704c1ad5510f2d44656c6af10f004a6dbabbaaabfce84aa"
+  },
+  {
+   "path": "_preview/05_clips_01-03.jpg",
+   "bytes": 461458,
+   "sha256": "af1e2c3d0a45d040e82ac94ff30c4301338aa9a167199429b35a0d91f37f8904"
+  },
+  {
+   "path": "_preview/05_clips_04-06.jpg",
+   "bytes": 447806,
+   "sha256": "7eb7907b1578321d7bef94ec3925cfc82b2cd26e6e762eac34cc537332a175c1"
+  },
+  {
+   "path": "_preview/05_clips_07-09.jpg",
+   "bytes": 509630,
+   "sha256": "88cd8af4475a25969f11a786ae8d2b0b8b80b776f862929e88057f64c9c23465"
+  },
+  {
+   "path": "_preview/06_trailer_thumbs.jpg",
+   "bytes": 240882,
+   "sha256": "b912cb3d070710ef786dc7f40522364cee4ffb1036a74996d282d1ef279e3f3b"
+  },
+  {
+   "path": "_preview/07_tenor_gifs.jpg",
+   "bytes": 602636,
+   "sha256": "50dcd19c327dfb832ba467c273df8fe5c7382b3bfb6f51904253430cb6bc21a3"
+  },
+  {
+   "path": "_preview/08_workshop_dvg.jpg",
+   "bytes": 208759,
+   "sha256": "9b9da7ee8883fb19e619b5e118b2a3b735476e237d23f2a90b4a4ed8c8735b89"
+  },
+  {
+   "path": "_preview/build_preview.py",
+   "bytes": 34265,
+   "sha256": "88d678fdf4542a843e0ff3b0584f0d8cddf1343d93c99f962c4c39ad33616922"
+  },
+  {
+   "path": "_preview/make_preview.py",
+   "bytes": 18237,
+   "sha256": "95fb258bc428bb614299a148bc1dac167c5881ae7f359621b19816a270ead820"
+  },
+  {
+   "path": "_preview/preview.html",
+   "bytes": 111116,
+   "sha256": "e53e54e6fae286cee68ee4796dd6b1eba2c1b5b2d79cc8be81265e3d61c3c227"
+  }
+ ]
+}
