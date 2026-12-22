@@ -4232,7 +4232,7 @@ function mountPager(box){
     $('#pgSummary', box).innerHTML = `Same string, ${k} frames → <b>FIFO</b> ${fF} · <b>LRU</b> ${fL} · <b>OPT</b> ${fO} page faults. &nbsp;Selected: <b>${alg}</b>.`;
     // chips
     $('#pgChips', box).innerHTML = refs.map((p, i) => {
-      const cls = i === step - 1 ? 'chip cur' : (i < step ? 'chip' : '');
+      const cls = i === step - 1 ? 'chip cur' : 'chip';
       return `<span class="${cls}" title="ref #${i+1}">${p}</span>`;
     }).join('');
     // frames
@@ -4346,6 +4346,7 @@ function mountRsa(box){
 
   function compute(){
     const p = Math.trunc(Number(pIn.value)), q = Math.trunc(Number(qIn.value)), ke = Math.trunc(Number(eIn.value)), m = Math.trunc(Number(mIn.value));
+    if([pIn,qIn,eIn,mIn].some(el => el.value.trim() === '')){ msg('err', 'Enter integers for p, q, k_e, and m.'); outEl.innerHTML = ''; return; }
     if(!isPrime(p) || !isPrime(q)){ msg('err', 'p and q must both be prime numbers (≥ 2).'); outEl.innerHTML = ''; return; }
     if(p === q){ msg('err', 'p and q must be distinct primes; otherwise φ(N) = (p−1)(q−1) does not hold.'); outEl.innerHTML = ''; return; }
     const N = p * q, phi = (p - 1) * (q - 1);
@@ -4370,7 +4371,7 @@ function mountRsa(box){
       <div class="table-wrap"><table class="kv">
         <tr><td>N = p × q</td><td class="mono">${p} × ${q} = <b>${N}</b></td></tr>
         <tr><td>φ(N) = (p−1)(q−1)</td><td class="mono">${p-1} × ${q-1} = <b>${phi}</b></td></tr>
-        <tr><td>k<sub>d</sub> : k<sub>e</sub>·k<sub>d</sub> ≡ 1 (mod φ(N))</td><td class="mono">k<sub>d</sub> = <b>${kd}</b> &nbsp; check: ${ke} × ${kd} = ${ke * Number(kd)} ≡ ${check} (mod ${phi})</td></tr>
+        <tr><td>k<sub>d</sub> : k<sub>e</sub>·k<sub>d</sub> ≡ 1 (mod φ(N))</td><td class="mono">k<sub>d</sub> = <b>${kd}</b> &nbsp; check: ${ke} × ${kd} = ${BigInt(ke) * kd} ≡ ${check} (mod ${phi})</td></tr>
         <tr><td>Public key (k<sub>e</sub>, N)</td><td class="mono">(${ke}, ${N})</td></tr>
         <tr><td>Private key (k<sub>d</sub>, N)</td><td class="mono">(${kd}, ${N})</td></tr>
         <tr class="hl"><td>Encrypt c = m<sup>k<sub>e</sub></sup> mod N</td><td class="mono">${m}<sup>${ke}</sup> mod ${N} = <b>${c}</b></td></tr>
