@@ -2243,7 +2243,7 @@ const TOPICS = [
       <li>It admits another process, which takes frames away from existing processes.</li>
       <li>Every process now has even fewer frames → page faults rise further → CPU utilization drops further.</li>
     </ol>
-    <p><b>Working-set model.</b> Locality is approximated by a <b>working-set window Δ</b>: the last Δ page references, e.g., the last 10,000 memory references.</p>
+    <p><b>Working-set model.</b> Locality is approximated by a <b>working-set window Δ</b>: the last Δ page references, e.g., the last 10,000 page references.</p>
     <ul>
       <li><b>WSS<sub>i</sub></b> (working-set size of process P<sub>i</sub>) = number of <b>distinct pages</b> referenced in the last Δ references. It varies over time and approximates P<sub>i</sub>’s locality.</li>
       <li><b>D = Σ WSS<sub>i</sub></b> = total number of frames needed by all processes.</li>
